@@ -1,0 +1,490 @@
+---
+title: "Post-Test analysis"
+output: html_document
+date: "2025-10-10"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(tidyverse)
+library(rio)
+library(purrr)
+
+overwrite <- FALSE
+```
+
+
+
+# Reading in similarity values
+
+```{r}
+
+sim_beach <- list(
+  pc1 = import("other_data/beaches_similarity_matrix_PC1.xlsx", sheet = 1),
+  pc2 = import("other_data/beaches_similarity_matrix_PC2.xlsx", sheet = 1),
+  vgg_mp1 = import("other_data/10_metrics_similarity_matrix_beaches.xlsx", sheet = 1),
+  vgg_mp3 = import("other_data/10_metrics_similarity_matrix_beaches.xlsx", sheet = 2),
+  vgg_mp5 = import("other_data/10_metrics_similarity_matrix_beaches.xlsx", sheet = 3),
+  memv = import("other_data/10_metrics_similarity_matrix_beaches.xlsx", sheet = 4),
+  per = import("other_data/10_metrics_similarity_matrix_beaches.xlsx", sheet = 5),
+  sem = import("other_data/10_metrics_similarity_matrix_beaches.xlsx", sheet = 6),
+  gist = import("other_data/10_metrics_similarity_matrix_beaches.xlsx", sheet = 7),
+  ssim = import("other_data/10_metrics_similarity_matrix_beaches.xlsx", sheet = 8),
+  clip = import("other_data/10_metrics_similarity_matrix_beaches.xlsx", sheet = 9),
+  alex = import("other_data/10_metrics_similarity_matrix_beaches.xlsx", sheet = 10)
+)
+
+# Here we're transforming this matrix to long format, and we're combining all the measures to a wide format
+sim_beaches <- lapply(seq_along(sim_beach), function(x){
+  
+  measure <- names(sim_beach)[x]
+  sim_beach[[x]] %>%
+    rename(scene1 = beach) %>%
+    pivot_longer(cols = where(is.numeric), names_to = "scene2", values_to = measure)
+  
+}) %>%
+  reduce(left_join)
+
+
+sim_gazebo <- list(
+  pc1 = import("other_data/gazebos_similarity_matrix_PC1.xlsx", sheet = 1),
+  pc2 = import("other_data/gazebos_similarity_matrix_PC2.xlsx", sheet = 1),
+  vgg_mp1 = import("other_data/10_metrics_similarity_matrix_gazebos.xlsx", sheet = 1),
+  vgg_mp3 = import("other_data/10_metrics_similarity_matrix_gazebos.xlsx", sheet = 2),
+  vgg_mp5 = import("other_data/10_metrics_similarity_matrix_gazebos.xlsx", sheet = 3),
+  memv = import("other_data/10_metrics_similarity_matrix_gazebos.xlsx", sheet = 4),
+  per = import("other_data/10_metrics_similarity_matrix_gazebos.xlsx", sheet = 5),
+  sem = import("other_data/10_metrics_similarity_matrix_gazebos.xlsx", sheet = 6),
+  gist = import("other_data/10_metrics_similarity_matrix_gazebos.xlsx", sheet = 7),
+  ssim = import("other_data/10_metrics_similarity_matrix_gazebos.xlsx", sheet = 8),
+  clip = import("other_data/10_metrics_similarity_matrix_gazebos.xlsx", sheet = 9),
+  alex = import("other_data/10_metrics_similarity_matrix_gazebos.xlsx", sheet = 10)
+)
+
+
+sim_gazebos <- lapply(seq_along(sim_gazebo), function(x){
+  
+  measure <- names(sim_gazebo)[x]
+  
+  #soroush's csv had beach column names even though it was supposed to be gazebos - changing names:
+  colnames(sim_gazebo[[x]]) <- gsub("beach", "gazebo", colnames(sim_gazebo[[x]]))
+  
+  sim_gazebo[[x]] %>%
+    rename(scene1 = gazebo) %>%
+    mutate(scene1 = gsub("beach", "gazebo", scene1)) %>% #changing beach to gazebo to correct error
+    pivot_longer(cols = where(is.numeric), names_to = "scene2", values_to = measure)
+  
+}) %>%
+  reduce(left_join)
+
+#soroush names stimuli 1:24, but in the data they are 0:23. Splitting columns into name and number, subtracting 1, then merging these columns.
+sim <- bind_rows(sim_gazebos, sim_beaches) %>%
+  mutate(scene1_string = gsub("[[:digit:]]+", "", scene1),
+         scene1_num = parse_number(scene1)-1,
+         scene1 = paste0(scene1_string, scene1_num),
+         scene2_string = gsub("[[:digit:]]+", "", scene2),
+         scene2_num = parse_number(scene2)-1,
+         scene2 = paste0(scene2_string, scene2_num)) %>%
+  select(-c(scene1_string, scene1_num, scene2_string, scene2_num))
+
+saveRDS(sim, "helper_files/sim.RDS")
+```
+
+
+# Read in data
+
+```{r}
+
+fMRI_files <- list(ca1 = list.files("fMRI_data/", pattern = "ca1_", recursive = TRUE, full.names = TRUE),
+                   ca1_body = list.files("fMRI_data/", pattern = "ca1-body", recursive = TRUE, full.names = TRUE),
+                   ca23dg = list.files("fMRI_data/", pattern = "ca23dg_", recursive = TRUE, full.names = TRUE),
+                   ca23dg_body = list.files("fMRI_data/", pattern = "ca23dg-body", recursive = TRUE, full.names = TRUE),
+                   evc = list.files("fMRI_data/", pattern = "evc", recursive = TRUE, full.names = TRUE),
+                   ppa = list.files("fMRI_data/", pattern = "ppa", recursive = TRUE, full.names = TRUE))
+
+behavior_files <- list(learn = list.files("behavioral_data", pattern = "learn", recursive = TRUE, full.names = TRUE),
+                       train = list.files("behavioral_data", pattern = "test[[:digit:]]+_behav", recursive = TRUE, full.names = TRUE),
+                       exposure = list.files("behavioral_data", pattern = "exposure[[:digit:]]+_behav", recursive = TRUE, full.names = TRUE),
+                       post = list.files("behavioral_data", pattern = "post_behav", recursive = TRUE, full.names = TRUE))
+
+
+exclude_files <- list.files("fMRI_data/", pattern = "donot", recursive = TRUE, full.names = TRUE)
+
+subjects <- str_extract(fMRI_files$ca23dg, "GLACIER[[:digit:]]+")
+subject_ID <- str_extract(subjects, "[[:digit:]]+")
+
+existing_files <- list.files("helper_files/by_subject/")
+existing_IDs <- str_extract(existing_files, "[[:digit:]]+")
+
+if (!overwrite){
+  subject_ID <- subject_ID[!subject_ID %in% existing_IDs]
+}
+
+data <- list()
+for (ID in subject_ID){
+  
+  data[[ID]] <- list(
+    fMRI  = list(),
+    behav = list(train = list(), 
+                 exp = list(), 
+                 post = list()),
+    exclude_trials = list()
+  )
+  
+  fMRI_ID <- paste0("sub-GLACIER", ID, "_")
+  file_fMRI_ca1 <- fMRI_files$ca1[grepl(fMRI_ID, fMRI_files$ca1)]
+  file_fMRI_ca1_body <- fMRI_files$ca1_body[grepl(fMRI_ID, fMRI_files$ca1_body)]
+  file_fMRI_ca23dg <- fMRI_files$ca23dg[grepl(fMRI_ID, fMRI_files$ca23dg)]
+  file_fMRI_ca23dg_body <- fMRI_files$ca23dg_body[grepl(fMRI_ID, fMRI_files$ca23dg_body)]
+  file_fMRI_evc <- fMRI_files$evc[grepl(fMRI_ID, fMRI_files$evc)]
+  file_fMRI_ppa <- fMRI_files$ppa[grepl(fMRI_ID, fMRI_files$ppa)]
+  
+  behav_ID <- paste0("sub",ID, "_")
+  file_behav_learn <- behavior_files$learn[grepl(behav_ID, behavior_files$learn)]
+  file_behav_exp <- behavior_files$exposure[grepl(behav_ID, behavior_files$exposure)]
+  file_behav_train <- behavior_files$train[grepl(behav_ID, behavior_files$train)]
+  file_behav_post <- behavior_files$post[grepl(behav_ID, behavior_files$post)]
+  
+  file_exclude <- exclude_files[grepl(fMRI_ID, exclude_files)]
+  
+  data[[ID]]$fMRI$ca1 <- import(file_fMRI_ca1, header = TRUE, rownames = TRUE) %>% select(-V1)
+  data[[ID]]$fMRI$ca1_body <- import(file_fMRI_ca1_body, header = TRUE) %>% select(-V1)
+  data[[ID]]$fMRI$ca23dg <- import(file_fMRI_ca23dg, header = TRUE) %>% select(-V1)
+  data[[ID]]$fMRI$ca23dg_body <- import(file_fMRI_ca23dg_body, header = TRUE) %>% select(-V1)
+  data[[ID]]$fMRI$evc <- import(file_fMRI_evc, header = TRUE) %>% select(-V1)
+  data[[ID]]$fMRI$ppa <- import(file_fMRI_ppa, header = TRUE) %>% select(-V1)
+
+
+  data[[ID]]$behav$train  <- lapply(file_behav_train,  import)
+  data[[ID]]$behav$exp  <- lapply(file_behav_exp,  import)
+  data[[ID]]$behav$post  <- lapply(file_behav_post,  import)
+  
+  data[[ID]]$subject$ID <- ID
+  
+  if (length(file_exclude) == 1){
+    data[[ID]]$exclude_trials <- import(file_exclude)
+  } else {
+    data[[ID]]$exclude_trials <- NA
+  }
+  
+  #get the key for the scene-object pairs
+  
+  if (length(file_behav_learn) > 0){
+  key  <- lapply(file_behav_learn,  import) %>% 
+    bind_rows() %>%
+    filter(stimli != "fixation") %>%
+    separate(stimli, into = c("scene", "correct_obj"), sep = ",") %>%
+    group_by(scene) %>%
+    slice(1) %>%
+    select(scene, correct_obj) %>%
+    ungroup()
+
+  } else { 
+    key <- NULL
+  }  
+  
+  data[[ID]]$behav$key <- key
+  print(ID)
+  
+}
+
+```
+
+
+# fMRI matrix
+
+```{r}
+
+get_run_mat <- function(df, runs = 1:8){
+#df is the matrix for one ROI in a given subject
+  
+  df <- df %>%
+    mutate(run = parse_number(run) %>% abs()) %>%
+    filter(run %in% runs)
+  
+  id_cols    <- c("sub","roi","run","trial")
+  voxel_cols <- setdiff(names(df), id_cols)
+  X          <- as.matrix(df[, voxel_cols]) 
+  
+  R <- cor(t(X)) %>% atanh()
+  
+  key <- df[,c("run", "trial")]
+  key1 <- key %>% 
+    rename(scene1 = trial,
+           run1 = run) %>%
+    mutate(idx1 = 1:n())
+  
+  key2 <- key %>% 
+    rename(scene2 = trial,
+           run2 = run) %>%
+    mutate(idx2 = 1:n())
+  
+  
+  scenes <- df$trial %>% unique() %>% sort()
+  # pairs <- t(combn(scenes, 2)) %>% 
+  #   as.data.frame() 
+  # 
+  # intra_stimulus <- data.frame(V1 = scenes,
+  #                              V2 = scenes)
+  # 
+  # pairs <- bind_rows(pairs, intra_stimulus)
+  
+  pairs <- expand.grid(scene1 = scenes,
+                       scene2 = scenes)
+  
+  pairs <- pairs %>%
+    #rename(scene1 = V1, scene2 = V2) %>%
+    group_by(scene1, scene2) %>%
+    tidyr::expand(run1 = runs,
+           run2 = runs) %>%
+    filter(run1 != run2) %>%
+    left_join(key1) %>%
+    left_join(key2) %>%
+    mutate(cat1 = gsub("[[:digit:]]+", "", scene1),
+           cat2 = gsub("[[:digit:]]+", "", scene2))
+  
+  pairs$cor <- R[cbind(pairs$idx1, pairs$idx2)]
+  
+  baseline <- pairs %>%
+    group_by(scene1, scene2, cat1, cat2) %>%
+    summarize(M_z = mean(cor)) %>%
+    ungroup() %>%
+    summarize(baseline = mean(M_z[cat1 != cat2], na.rm = TRUE)) 
+  
+  pairs <- pairs %>%
+    mutate(baseline = baseline$baseline) %>%
+    select(-idx1, -idx2)
+  
+  return(pairs)
+}
+
+
+
+
+get_corr_mat_by_run <- function(df, runs = 1:8){
+  df %>%
+    filter(run1 %in% runs & run2 %in% runs) %>%
+    group_by(scene1, scene2, cat1, cat2) %>%
+    summarize(M_z_baselined = mean(cor-baseline, na.rm = TRUE),
+              M_z = mean(cor, na.rm = TRUE))
+}
+  
+
+
+# tag_excluded_trials <- function(df, excluded_df){
+#   df$exclude <- 0
+#   if(length(excluded_df) == 3){
+#     for (i in 1:nrow(excluded_df)){
+#       df$exclude[which((df$run1 == excluded_df$run[i] & df$scene1 == excluded_df$trial[i]) |
+#                          (df$run2 == excluded_df$run[i] & df$scene2 == excluded_df$trial[i]))] <- 1
+#       print(i)
+#     }
+#   }
+#   return(df)
+# }
+
+
+rm_excluded_activity <- function(brain_mat, excluded_df){
+  
+  if(length(excluded_df) == 3){
+    brain_mat$tmp_run <- gsub("run-", "", brain_mat$run) %>% as.numeric()
+    
+    id_cols    <- c("sub","roi","run","trial")
+    voxel_cols <- setdiff(names(brain_mat), id_cols)
+    
+    for (i in 1:nrow(excluded_df)){
+      brain_mat[which((brain_mat$tmp_run == excluded_df$run[i] & brain_mat$trial == excluded_df$trial[i]) |
+                         (brain_mat$tmp_run == excluded_df$run[i] & brain_mat$trial == excluded_df$trial[i])), voxel_cols] <- NA
+    }
+    brain_mat$tmp_run <- NULL
+  }
+  return(brain_mat)
+
+    
+}
+
+# library(foreach)
+# library(doParallel)
+# 
+# cores <- detectCores()
+# cl <- makeCluster(cores - 2)
+# registerDoParallel(cl)
+
+#foreach(i = 1:length(data), .packages = "tidyverse") %dopar% {
+
+
+for(i in 1:length(data)){
+  
+  x <- data[[i]]
+  
+  if (nrow(x$fMRI$ca1) > 0){
+    
+    ca1_run_mat <- x$fMRI$ca1 %>% 
+      rm_excluded_activity(x$exclude_trials) %>%
+      get_run_mat()
+    
+    ca1 = list(
+      ca1_all = get_corr_mat_by_run(ca1_run_mat, runs = 1:8),
+      ca1_12 = get_corr_mat_by_run(ca1_run_mat, runs = 1:2),
+      ca1_34 = get_corr_mat_by_run(ca1_run_mat, runs = 3:4),
+      ca1_56 = get_corr_mat_by_run(ca1_run_mat, runs = 5:6),
+      ca1_78 = get_corr_mat_by_run(ca1_run_mat, runs = 7:8),
+      ca1_1234 = get_corr_mat_by_run(ca1_run_mat, runs = 1:4),
+      ca1_5678 = get_corr_mat_by_run(ca1_run_mat, runs = 5:8)
+    )
+    
+  } else {
+    ca1 = NULL
+  }
+  
+  if (nrow(x$fMRI$ca1_body) > 0){
+    ca1_body_run_mat <- x$fMRI$ca1_body %>% 
+      rm_excluded_activity(x$exclude_trials) %>%
+      get_run_mat()
+    
+    ca1_body = list(
+      ca1_body_all = get_corr_mat_by_run(ca1_body_run_mat, runs = 1:8),
+      ca1_body_12 = get_corr_mat_by_run(ca1_body_run_mat, runs = 1:2),
+      ca1_body_34 = get_corr_mat_by_run(ca1_body_run_mat, runs = 3:4),
+      ca1_body_56 = get_corr_mat_by_run(ca1_body_run_mat, runs = 5:6),
+      ca1_body_78 = get_corr_mat_by_run(ca1_body_run_mat, runs = 7:8),
+      ca1_body_1234 = get_corr_mat_by_run(ca1_body_run_mat, runs = 1:4),
+      ca1_body_5678 = get_corr_mat_by_run(ca1_body_run_mat, runs = 5:8)
+    )
+  } else {
+    ca1_body = NULL
+  }
+  
+  if (nrow(x$fMRI$ca23dg) > 0){
+    ca23dg_run_mat <- x$fMRI$ca23dg %>% 
+      rm_excluded_activity(x$exclude_trials) %>%
+      get_run_mat()
+    
+    ca23dg = list(
+      ca23dg_all = get_corr_mat_by_run(ca23dg_run_mat, runs = 1:8),
+      ca23dg_12 = get_corr_mat_by_run(ca23dg_run_mat, runs = 1:2),
+      ca23dg_34 = get_corr_mat_by_run(ca23dg_run_mat, runs = 3:4),
+      ca23dg_56 = get_corr_mat_by_run(ca23dg_run_mat, runs = 5:6),
+      ca23dg_78 = get_corr_mat_by_run(ca23dg_run_mat, runs = 7:8),
+      ca23dg_1234 = get_corr_mat_by_run(ca23dg_run_mat, runs = 1:4),
+      ca23dg_5678 = get_corr_mat_by_run(ca23dg_run_mat, runs = 5:8)
+    )
+  } else {
+    ca23dg = NULL
+  }
+  
+  if (nrow(x$fMRI$ca23dg_body) > 0){
+    ca23dg_body_run_mat <- x$fMRI$ca23dg_body %>% 
+      rm_excluded_activity(x$exclude_trials) %>%
+      get_run_mat()
+    
+    ca23dg_body = list(
+      ca23dg_body_all = get_corr_mat_by_run(ca23dg_body_run_mat, runs = 1:8),
+      ca23dg_body_12 = get_corr_mat_by_run(ca23dg_body_run_mat, runs = 1:2),
+      ca23dg_body_34 = get_corr_mat_by_run(ca23dg_body_run_mat, runs = 3:4),
+      ca23dg_body_56 = get_corr_mat_by_run(ca23dg_body_run_mat, runs = 5:6),
+      ca23dg_body_78 = get_corr_mat_by_run(ca23dg_body_run_mat, runs = 7:8),
+      ca23dg_body_1234 = get_corr_mat_by_run(ca23dg_body_run_mat, runs = 1:4),
+      ca23dg_body_5678 = get_corr_mat_by_run(ca23dg_body_run_mat, runs = 5:8)
+    )
+  } else {
+    ca23dg_body = NULL
+  }
+  
+  if (nrow(x$fMRI$ppa) > 0){
+    ppa_run_mat <- x$fMRI$ppa %>% 
+      rm_excluded_activity(x$exclude_trials) %>%
+      get_run_mat()
+    
+    ppa = list(
+      ppa_all = get_corr_mat_by_run(ppa_run_mat, runs = 1:8),
+      ppa_12 = get_corr_mat_by_run(ppa_run_mat, runs = 1:2),
+      ppa_34 = get_corr_mat_by_run(ppa_run_mat, runs = 3:4),
+      ppa_56 = get_corr_mat_by_run(ppa_run_mat, runs = 5:6),
+      ppa_78 = get_corr_mat_by_run(ppa_run_mat, runs = 7:8),
+      ppa_1234 = get_corr_mat_by_run(ppa_run_mat, runs = 1:4),
+      ppa_5678 = get_corr_mat_by_run(ppa_run_mat, runs = 5:8)
+    )
+  } else {
+    ppa = NULL
+  }
+  
+  if (nrow(x$fMRI$evc) > 0){
+    evc_run_mat <- x$fMRI$evc %>% 
+      rm_excluded_activity(x$exclude_trials) %>%
+      get_run_mat()
+    
+    evc = list(
+      evc_all = get_corr_mat_by_run(evc_run_mat, runs = 1:8),
+      evc_12 = get_corr_mat_by_run(evc_run_mat, runs = 1:2),
+      evc_34 = get_corr_mat_by_run(evc_run_mat, runs = 3:4),
+      evc_56 = get_corr_mat_by_run(evc_run_mat, runs = 5:6),
+      evc_78 = get_corr_mat_by_run(evc_run_mat, runs = 7:8),
+      evc_1234 = get_corr_mat_by_run(evc_run_mat, runs = 1:4),
+      evc_5678 = get_corr_mat_by_run(evc_run_mat, runs = 5:8)
+    )
+    
+  } else {
+    evc = NULL
+  }
+  
+  data[[i]]$mats$fMRI <- list(ca1 = ca1,
+                              ca1_body = ca1_body,
+                              ca23dg = ca23dg,
+                              ca23dg_body = ca23dg_body,
+                              evc = evc,
+                              ppa = ppa)
+
+}
+
+```
+
+
+# Post test matrix
+
+```{r}
+for(i in 1:length(data)){
+  
+  post <- data[[i]]$behav$post %>% bind_rows()
+  
+  if (nrow(post) > 0){
+    key <- data[[i]]$behav$key
+    
+    post <- left_join(post, key, by = c("resp" = "correct_obj"), suffix = c("", "_resp"))
+    
+    scenes <- unique(post$scene) %>% sort()
+    
+    flat_post_mat <- expand.grid(ID = post$sub[1],
+                                 scene1 = scenes,
+                                 scene2 = scenes)
+    
+    flat_post_mat$confused <- 0
+    
+    confusion <- post %>% 
+      filter(correct == 0)
+    
+    if (nrow(confusion) > 0){
+      for(c in 1:nrow(confusion)){
+        pair1 <- confusion$scene[c]
+        pair2 <- confusion$scene_resp[c]
+        flat_post_mat[flat_post_mat$scene1 == pair1 & flat_post_mat$scene2 == pair2,]$confused <- 1
+        flat_post_mat[flat_post_mat$scene1 == pair2 & flat_post_mat$scene2 == pair1,]$confused <- 1
+      }
+    }
+    
+    data[[i]]$mats$post$confusion <- flat_post_mat
+  }
+}
+
+lapply(names(data), function(x){
+  saveRDS(data[[x]], paste0("helper_files/by_subject/base_data_", x, ".RDS"))
+})
+
+```
+
+```{r}
+
+```

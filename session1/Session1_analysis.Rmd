@@ -1,0 +1,218 @@
+---
+title: "Glacier Session 1 summary"
+output: html_document
+date: "2025-07-15"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(rio)
+library(tidyverse)
+
+
+make_apa_table <- function(df) {
+  # Identify numeric and non-numeric columns
+  numeric_cols <- names(df)[sapply(df, is.numeric)]
+  text_cols <- setdiff(names(df), numeric_cols)
+  
+  flextable::flextable(df) %>%
+    flextable::colformat_double(j = numeric_cols, digits = 2) %>%
+    flextable::set_table_properties(width = 1, layout = "autofit") %>%
+    flextable::fontsize(size = 10, part = "all") %>%
+    flextable::padding(padding = 4, part = "all") %>%
+    flextable::border_remove() %>%
+    flextable::hline_top(part = "header", border = officer::fp_border(color = "black", width = 1)) %>%
+    flextable::hline_bottom(part = "header", border = officer::fp_border(color = "black", width = 1)) %>%
+    flextable::hline_bottom(part = "body", border = officer::fp_border(color = "black", width = 1)) %>%
+    flextable::align(j = text_cols, align = "left", part = "all") %>%
+    flextable::align(j = numeric_cols, align = "right", part = "all")
+}
+
+
+export_flextable_to_word <- function(flextable_obj, filepath, title = NULL, subtitle = NULL) {
+  library(officer)
+  library(flextable)
+  
+  doc <- read_docx()
+  
+  if (!is.null(title)) {
+    doc <- doc %>% body_add_par(title, style = "heading 1")
+  }
+  
+  if (!is.null(subtitle)) {
+    doc <- doc %>% body_add_par(subtitle, style = "Normal")
+  }
+  
+  doc <- doc %>% body_add_flextable(flextable_obj)
+  
+  print(doc, target = filepath)
+}
+
+```
+
+```{r}
+subject_numbers <- parse_number(c("01", "02", "03", "04", "06", "07", "08", "09", "10", "11", "12", "13", "16", "18", "19", "20", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "35", "37", "39", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "65", "66"))
+
+```
+
+```{r}
+data <- read.csv("data/other/Neuropsych Testing Data Entry_July 15, 2025_11.58.csv") %>%
+  slice(-1, -2) %>%
+  select(-(StartDate:UserLanguage)) %>%
+  type.convert() %>%
+  mutate(SubjectID = parse_number(SubjectID))
+
+demo <- rio::import("Glacier Younger.xlsx")
+
+
+demo <- demo %>%
+  rename(SubjectID = `Sub Num`) %>%
+  mutate(SubjectID = parse_number(SubjectID))%>%
+  filter(SubjectID %in% subject_numbers) %>%
+  filter(Study == "Glacier_fMRI") %>%
+  mutate(Age = as.numeric(Age))
+  
+```
+
+
+```{r}
+# ravens_files <- list.files("data/Ravens/", pattern = "txt", full.names = TRUE)
+# ravens <- list()
+# 
+# for (i in 1:length(ravens_files)){
+#   ravens[[i]] <- import(ravens_files[i])
+# }
+# 
+# ravens <- bind_rows(ravens) %>%
+#   filter(PracTrial == 0) %>%
+#   group_by(ID) %>%
+#   summarize(Ravens_fromraw = sum(Error == 0),
+#             NTrial3 = sum(Trial == 3))%>%
+#   rename(SubjectID = ID)
+
+```
+
+
+```{r}
+
+all_participants_young <- data[data$SubjectID < 100,]$SubjectID %>% 
+  unique()
+
+length(all_participants_young)
+
+
+data <- data %>%
+  filter(SubjectID %in% subject_numbers)
+
+data_w_demo <- data %>%
+  left_join(., demo)
+
+write.csv(data_w_demo, "s1_stats_s2_dem_w_9.csv")
+
+```
+
+
+```{r}
+
+session1_stats <- data %>%
+  left_join(., demo) %>%
+  mutate(across(starts_with("CVLT"), ~ parse_number(as.character(.)))) %>%
+  rowwise() %>%
+  mutate(CVLT_SDCR_A = sum(CVLT_SDCR_A_FUR, CVLT_SDCR_A_VEGE, CVLT_SDCR_A_TRAVEL, CVLT_SDCR_A_ANIMAL),
+         CVLT_LDCR_A = sum(CVLT_LDCR_A_FUR, CVLT_LDCR_A_VEGE, CVLT_LDCR_A_TRAVEL, CVLT_LDCR_A_ANIMAL)) %>% 
+  ungroup() %>%
+  summarize(
+    
+    Female_N = length(Sex[Sex == "F"]),
+    Female_prop = Female_N/n(),
+    Male_N = length(Sex[Sex == "M"]),
+    Male_prop = Male_N/n(),
+    
+    White_N = length(Race[Race == "White"]),
+    White_prop = White_N/n(),
+    Asian_N = length(Race[Race == "Asian"]),
+    Asian_prop = Asian_N/n(),
+    Black_N = length(Race[Race == "Black/African American"]),
+    Black_prop = Black_N/n(),
+    Other_more_than_one_N = length(Race[!Race %in% c("White", "Asian", "Black/African American")]),
+    Other_more_than_one_prop = Other_more_than_one_N/n(),
+    
+    Age_M = mean(Age),
+    Age_SD = sd(Age),
+    Age_min = min(Age),
+    Age_max = max(Age),
+    
+    MMSE_M = mean(MMSE),
+    MMSE_SD = sd(MMSE),
+    MMSE_min = min(MMSE),
+    MMSE_max = max(MMSE),
+    
+    Ravens_M = mean(Ravens),
+    Ravens_SD = sd(Ravens),
+    Ravens_min = min(Ravens),
+    Ravens_max = max(Ravens),
+    
+    CVLT_IFR_A_lasttrial_M = mean(CVLT_IFR_A_5),
+    CVLT_IFR_A_lasttrial_SD = sd(CVLT_IFR_A_5),
+    CVLT_IFR_A_lasttrial_min = min(CVLT_IFR_A_5),
+    CVLT_IFR_A_lasttrial_max = max(CVLT_IFR_A_5),
+    
+    CVLT_SDFR_A_M = mean(CVLT_SDFR_A),
+    CVLT_SDFR_A_SD = sd(CVLT_SDFR_A),
+    CVLT_SDFR_A_min = min(CVLT_SDFR_A),
+    CVLT_SDFR_A_max = max(CVLT_SDFR_A),
+    
+    CVLT_SDCR_A_M = mean(CVLT_SDCR_A),
+    CVLT_SDCR_A_SD = sd(CVLT_SDCR_A),
+    CVLT_SDCR_A_min = min(CVLT_SDCR_A),
+    CVLT_SDCR_A_max = max(CVLT_SDCR_A),
+    
+    CVLT_LDFR_A_M = mean(CVLT_LDFR_A),
+    CVLT_LDFR_A_SD = sd(CVLT_LDFR_A),
+    CVLT_LDFR_A_min = min(CVLT_LDFR_A),
+    CVLT_LDFR_A_max = max(CVLT_LDFR_A),
+    
+    CVLT_LDCR_A_M = mean(CVLT_LDCR_A),
+    CVLT_LDCR_A_SD = sd(CVLT_LDCR_A),
+    CVLT_LDCR_A_min = min(CVLT_LDCR_A),
+    CVLT_LDCR_A_max = max(CVLT_LDCR_A),
+    
+    Coding_M = mean(Coding),
+    Coding_SD = sd(Coding),
+    Coding_min = min(Coding),
+    Coding_max = max(Coding),
+    
+    
+    Vocabulary_M = mean(Vocabulary),
+    Vocabulary_SD = sd(Vocabulary),
+    Vocabulary_min = min(Vocabulary),
+    Vocabulary_max = max(Vocabulary),
+    
+  ) %>%
+  pivot_longer(
+    cols = everything(),  # or restrict to only relevant columns
+    names_to = c("Measure", "Stat"),
+    names_pattern = "^(.*)_(N|prop|M|SD|min|max)$"
+  ) %>%
+  pivot_wider(
+    names_from = Stat,
+    values_from = value
+  ) %>%
+  mutate(range = max-min)
+session1_stats
+```
+
+
+```{r}
+session1_data_table <- session1_stats %>%
+  make_apa_table() %>%
+  flextable::colformat_double(j = c("N", "min", "max", "range"), digits = 0)
+
+session1_data_table
+export_flextable_to_word(session1_data_table, "descriptives_session1_2.docx")
+```
+
+

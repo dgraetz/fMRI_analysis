@@ -1,0 +1,1961 @@
+26.3088 	WARNING 	Monitor specification not found. Creating a temporary one...
+26.3191 	WARNING 	User requested fullscreen with size [1200  800], but screen is actually [1024, 768]. Using actual size
+27.8640 	WARNING 	Couldn't measure a consistent frame rate!
+  - Is your graphics card set to sync to vertical blank?
+  - Are you running other processes on your computer?
+
+27.8643 	EXP 	Created window1 = Window(allowGUI=True, allowStencil=False, autoLog=True, backendConf=UNKNOWN, bitsMode=UNKNOWN, blendMode='avg', bpc=(8, 8, 8), color=array([0, 0, 0]), colorSpace='rgb', depthBits=8, fullscr=<method-wrapper '__getattribute__' of attributeSetter object at 0x7faada960198>, gamma=None, gammaErrorPolicy='raise', lms=UNKNOWN, monitor=<psychopy.monitors.calibTools.Monitor object at 0x7faad9e6be80>, multiSample=False, name='window1', numSamples=2, pos=[0.0, 0.0], screen=0, size=array([1024,  768]), stencilBits=0, stereo=False, units='height', useFBO=False, useRetina=False, viewOri=0.0, viewPos=None, viewScale=None, waitBlanking=True, winType='pyglet')
+27.8644 	EXP 	window1: mouseVisible = True
+27.8649 	EXP 	window1: mouseVisible = False
+27.8689 	EXP 	Created start_fixation = ShapeStim(__class__=<class 'psychopy.visual.shape.ShapeStim'>, anchor=('center', 'center'), autoDraw=False, autoLog=True, closeShape=True, color=method-wrapper(...), colorSpace='rgb', contrast=None, depth=0.0, fillColor=array([1, 1, 1]), fillColorSpace='rgb', fillRGB=array([1, 1, 1]), interpolate=True, lineColor=array([1., 1., 1.]), lineColorSpace='rgb', lineRGB=array([1, 1, 1]), lineWidth=1, name='start_fixation', opacity=1, ori=0.0, pos=array([0., 0.]), size=array([0.05, 0.05]), units='height', vertices=ndarray(...), win=Window(...), windingRule=None)
+27.9391 	EXP 	Created round_start_text = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-1.0, flipHoriz=False, flipVert=False, font='Open Sans', fontFiles=[], height=0.05000000000000001, italic=False, languageStyle='LTR', name='round_start_text', opacity=1, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='Hello World', units='height', win=Window(...), wrapWidth=1)
+27.9499 	EXP 	Created route_img = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, image='sin', interpolate=True, mask=None, maskParams=None, name='route_img', opacity=1, ori=0.0, pos=array([0., 0.]), size=array([0.6, 0.6]), texRes=512, units='height', win=Window(...))
+28.0158 	WARNING 	t of last frame was 151.91ms (=1/6)
+28.0158 	EXP 	round_start_text: height = 0.05000000000000001
+28.0158 	EXP 	round_start_text: height = 0.05000000000000001
+28.0158 	EXP 	round_start_text: text = 'Exposure0\n\nIdentify whether a picture is old or new\n\nIf the image is new,\npress the button under your index finger\n\nIf you have seen the image before,\ndo not press anything\n\nPress g to start.'
+133.8947 	DATA 	Keypress: apostrophe
+172.8720 	DATA 	Keypress: apostrophe
+209.2963 	DATA 	Keypress: g
+209.3030 	WARNING 	t of last frame was 181287.17ms (=1/0)
+209.3030 	EXP 	round_start_text: height = 0.05000000000000001
+209.3030 	EXP 	round_start_text: height = 0.05000000000000001
+209.3030 	EXP 	round_start_text: text = 'Please press the button under your index finger'
+210.6686 	DATA 	Keypress: 6
+210.6748 	WARNING 	t of last frame was 1371.83ms (=1/0)
+210.6748 	EXP 	round_start_text: height = 0.05000000000000001
+210.6748 	EXP 	round_start_text: height = 0.05000000000000001
+210.6748 	EXP 	round_start_text: text = 'Please wait while the scanner gets ready'
+253.2045 	DATA 	Keypress: apostrophe
+253.2215 	WARNING 	t of last frame was 42546.68ms (=1/0)
+259.2741 	DATA 	Keypress: apostrophe
+259.2759 	DATA 	Keypress: apostrophe
+259.2772 	DATA 	Keypress: apostrophe
+259.2849 	WARNING 	Multiple dropped frames have occurred - I'll stop bothering you about them!
+259.2849 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+261.2048 	DATA 	Keypress: apostrophe
+263.2049 	DATA 	Keypress: apostrophe
+265.2049 	DATA 	Keypress: apostrophe
+265.2491 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach6.jpg'
+267.2044 	DATA 	Keypress: apostrophe
+269.2047 	DATA 	Keypress: apostrophe
+271.2047 	DATA 	Keypress: apostrophe
+271.2472 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+273.1966 	DATA 	Keypress: apostrophe
+275.1968 	DATA 	Keypress: apostrophe
+277.1967 	DATA 	Keypress: apostrophe
+277.2467 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach18.jpg'
+279.1967 	DATA 	Keypress: apostrophe
+281.1968 	DATA 	Keypress: apostrophe
+283.1967 	DATA 	Keypress: apostrophe
+283.2400 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach23.jpg'
+285.2047 	DATA 	Keypress: apostrophe
+287.2047 	DATA 	Keypress: apostrophe
+289.2047 	DATA 	Keypress: apostrophe
+289.2412 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach2.jpg'
+291.2045 	DATA 	Keypress: apostrophe
+293.2049 	DATA 	Keypress: apostrophe
+295.1965 	DATA 	Keypress: apostrophe
+295.2438 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+296.7324 	DATA 	Keypress: 6
+297.2127 	DATA 	Keypress: apostrophe
+301.2427 	DATA 	Keypress: apostrophe
+301.2468 	DATA 	Keypress: apostrophe
+301.2508 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+302.5087 	DATA 	Keypress: 6
+303.2127 	DATA 	Keypress: apostrophe
+307.2383 	DATA 	Keypress: apostrophe
+307.2402 	DATA 	Keypress: apostrophe
+307.2429 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach19.jpg'
+309.2049 	DATA 	Keypress: apostrophe
+311.2050 	DATA 	Keypress: apostrophe
+313.2047 	DATA 	Keypress: apostrophe
+313.2457 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+314.3168 	DATA 	Keypress: 6
+315.2127 	DATA 	Keypress: apostrophe
+319.2470 	DATA 	Keypress: apostrophe
+319.2487 	DATA 	Keypress: apostrophe
+319.2523 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+321.2050 	DATA 	Keypress: apostrophe
+323.2046 	DATA 	Keypress: apostrophe
+325.1969 	DATA 	Keypress: apostrophe
+325.2411 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach6.jpg'
+327.1967 	DATA 	Keypress: apostrophe
+329.1967 	DATA 	Keypress: apostrophe
+331.1965 	DATA 	Keypress: apostrophe
+331.2442 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach15.jpg'
+333.1969 	DATA 	Keypress: apostrophe
+335.1967 	DATA 	Keypress: apostrophe
+337.1969 	DATA 	Keypress: apostrophe
+337.2468 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo22.jpg'
+338.5649 	DATA 	Keypress: 6
+339.2127 	DATA 	Keypress: apostrophe
+343.2434 	DATA 	Keypress: apostrophe
+343.2450 	DATA 	Keypress: apostrophe
+343.2480 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+344.5969 	DATA 	Keypress: 6
+345.2136 	DATA 	Keypress: apostrophe
+349.2443 	DATA 	Keypress: apostrophe
+349.2460 	DATA 	Keypress: apostrophe
+349.2500 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach17.jpg'
+351.2047 	DATA 	Keypress: apostrophe
+353.1969 	DATA 	Keypress: apostrophe
+355.2050 	DATA 	Keypress: apostrophe
+355.2415 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach5.jpg'
+356.9008 	DATA 	Keypress: 6
+357.2124 	DATA 	Keypress: apostrophe
+361.2454 	DATA 	Keypress: apostrophe
+361.2470 	DATA 	Keypress: apostrophe
+361.2498 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+363.2049 	DATA 	Keypress: apostrophe
+365.2050 	DATA 	Keypress: apostrophe
+367.2046 	DATA 	Keypress: apostrophe
+367.2442 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+369.2046 	DATA 	Keypress: apostrophe
+371.2048 	DATA 	Keypress: apostrophe
+373.2046 	DATA 	Keypress: apostrophe
+373.2396 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach10.jpg'
+375.1967 	DATA 	Keypress: apostrophe
+377.1967 	DATA 	Keypress: apostrophe
+379.1966 	DATA 	Keypress: apostrophe
+379.2416 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach21.jpg'
+381.1967 	DATA 	Keypress: apostrophe
+383.1967 	DATA 	Keypress: apostrophe
+385.1969 	DATA 	Keypress: apostrophe
+385.2448 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+386.3807 	DATA 	Keypress: 6
+387.2127 	DATA 	Keypress: apostrophe
+391.2419 	DATA 	Keypress: apostrophe
+391.2439 	DATA 	Keypress: apostrophe
+391.2469 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+393.1967 	DATA 	Keypress: apostrophe
+395.1966 	DATA 	Keypress: apostrophe
+397.1967 	DATA 	Keypress: apostrophe
+397.2455 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach3.jpg'
+399.1967 	DATA 	Keypress: apostrophe
+401.1967 	DATA 	Keypress: apostrophe
+403.2045 	DATA 	Keypress: apostrophe
+403.2434 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+405.2047 	DATA 	Keypress: apostrophe
+407.2046 	DATA 	Keypress: apostrophe
+409.2049 	DATA 	Keypress: apostrophe
+409.2413 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach20.jpg'
+411.2046 	DATA 	Keypress: apostrophe
+413.2049 	DATA 	Keypress: apostrophe
+415.2047 	DATA 	Keypress: apostrophe
+415.2447 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+417.2046 	DATA 	Keypress: apostrophe
+419.2046 	DATA 	Keypress: apostrophe
+421.2049 	DATA 	Keypress: apostrophe
+421.2415 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach14.jpg'
+423.2046 	DATA 	Keypress: apostrophe
+425.2046 	DATA 	Keypress: apostrophe
+427.1967 	DATA 	Keypress: apostrophe
+427.2445 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+429.1965 	DATA 	Keypress: apostrophe
+431.1971 	DATA 	Keypress: apostrophe
+433.1968 	DATA 	Keypress: apostrophe
+433.2425 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach1.jpg'
+435.1968 	DATA 	Keypress: apostrophe
+437.1967 	DATA 	Keypress: apostrophe
+439.1969 	DATA 	Keypress: apostrophe
+439.2442 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+441.1967 	DATA 	Keypress: apostrophe
+443.1969 	DATA 	Keypress: apostrophe
+445.1971 	DATA 	Keypress: apostrophe
+445.2441 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+447.1969 	DATA 	Keypress: apostrophe
+449.2048 	DATA 	Keypress: apostrophe
+451.2050 	DATA 	Keypress: apostrophe
+451.2418 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach20.jpg'
+453.2051 	DATA 	Keypress: apostrophe
+455.1967 	DATA 	Keypress: apostrophe
+457.1968 	DATA 	Keypress: apostrophe
+457.2501 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+458.1729 	DATA 	Keypress: 6
+459.2127 	DATA 	Keypress: apostrophe
+463.2367 	DATA 	Keypress: apostrophe
+463.2385 	DATA 	Keypress: apostrophe
+463.2411 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach22.jpg'
+465.2047 	DATA 	Keypress: apostrophe
+467.2048 	DATA 	Keypress: apostrophe
+469.2049 	DATA 	Keypress: apostrophe
+469.2913 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo21.jpg'
+470.2929 	DATA 	Keypress: 6
+471.2127 	DATA 	Keypress: apostrophe
+475.2384 	DATA 	Keypress: apostrophe
+475.2402 	DATA 	Keypress: apostrophe
+475.2430 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach11.jpg'
+477.1972 	DATA 	Keypress: apostrophe
+479.1971 	DATA 	Keypress: apostrophe
+481.1969 	DATA 	Keypress: apostrophe
+481.2415 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach0.jpg'
+483.1969 	DATA 	Keypress: apostrophe
+485.1969 	DATA 	Keypress: apostrophe
+487.1970 	DATA 	Keypress: apostrophe
+487.2437 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+489.1968 	DATA 	Keypress: apostrophe
+491.1969 	DATA 	Keypress: apostrophe
+493.1967 	DATA 	Keypress: apostrophe
+493.2483 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+495.1969 	DATA 	Keypress: apostrophe
+497.1968 	DATA 	Keypress: apostrophe
+499.1969 	DATA 	Keypress: apostrophe
+499.2449 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach9.jpg'
+501.1969 	DATA 	Keypress: apostrophe
+503.1967 	DATA 	Keypress: apostrophe
+505.1968 	DATA 	Keypress: apostrophe
+505.2433 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach8.jpg'
+507.1969 	DATA 	Keypress: apostrophe
+509.2047 	DATA 	Keypress: apostrophe
+511.2049 	DATA 	Keypress: apostrophe
+511.2419 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach4.jpg'
+513.2048 	DATA 	Keypress: apostrophe
+515.2045 	DATA 	Keypress: apostrophe
+517.1969 	DATA 	Keypress: apostrophe
+517.2422 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+519.2046 	DATA 	Keypress: apostrophe
+519.3244 	DATA 	Keypress: 6
+523.2402 	DATA 	Keypress: apostrophe
+523.2419 	DATA 	Keypress: apostrophe
+523.2447 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach16.jpg'
+525.2046 	DATA 	Keypress: apostrophe
+527.2048 	DATA 	Keypress: apostrophe
+529.2049 	DATA 	Keypress: apostrophe
+529.2427 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo1.jpg'
+531.1968 	DATA 	Keypress: apostrophe
+533.1967 	DATA 	Keypress: apostrophe
+535.2046 	DATA 	Keypress: apostrophe
+535.2501 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+537.1967 	DATA 	Keypress: apostrophe
+539.1966 	DATA 	Keypress: apostrophe
+541.1965 	DATA 	Keypress: apostrophe
+541.2524 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+543.1248 	DATA 	Keypress: 6
+543.2124 	DATA 	Keypress: apostrophe
+547.2454 	DATA 	Keypress: apostrophe
+547.2468 	DATA 	Keypress: apostrophe
+547.2507 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach12.jpg'
+549.1970 	DATA 	Keypress: apostrophe
+551.1967 	DATA 	Keypress: apostrophe
+553.1969 	DATA 	Keypress: apostrophe
+553.2427 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach7.jpg'
+555.2049 	DATA 	Keypress: apostrophe
+557.1966 	DATA 	Keypress: apostrophe
+559.1968 	DATA 	Keypress: apostrophe
+559.2421 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach14.jpg'
+560.5970 	DATA 	Keypress: 6
+561.2127 	DATA 	Keypress: apostrophe
+565.2384 	DATA 	Keypress: apostrophe
+565.2401 	DATA 	Keypress: apostrophe
+565.2437 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach13.jpg'
+567.2046 	DATA 	Keypress: apostrophe
+569.1967 	DATA 	Keypress: apostrophe
+571.1968 	DATA 	Keypress: apostrophe
+571.2472 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+573.2044 	DATA 	Keypress: apostrophe
+575.2047 	DATA 	Keypress: apostrophe
+577.2047 	DATA 	Keypress: apostrophe
+577.2442 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+579.1968 	DATA 	Keypress: apostrophe
+581.1967 	DATA 	Keypress: apostrophe
+583.1967 	DATA 	Keypress: apostrophe
+589.2124 	DATA 	Keypress: apostrophe
+589.2141 	DATA 	Keypress: apostrophe
+589.2449 	EXP 	round_start_text: height = 0.05000000000000001
+589.2449 	EXP 	round_start_text: height = 0.05000000000000001
+589.2449 	EXP 	round_start_text: text = 'Exposure1\n\nIdentify whether a picture is old or new\n\nIf the image is new,\npress the button under your index finger\n\nIf you have seen the image before,\ndo not press anything\n\nPress g to start.'
+617.1303 	DATA 	Keypress: g
+617.1365 	EXP 	round_start_text: height = 0.05000000000000001
+617.1365 	EXP 	round_start_text: height = 0.05000000000000001
+617.1365 	EXP 	round_start_text: text = 'Please press the button under your index finger'
+618.2688 	DATA 	Keypress: 6
+618.2747 	EXP 	round_start_text: height = 0.05000000000000001
+618.2747 	EXP 	round_start_text: height = 0.05000000000000001
+618.2747 	EXP 	round_start_text: text = 'Please wait while the scanner gets ready'
+652.7970 	DATA 	Keypress: apostrophe
+658.8226 	DATA 	Keypress: apostrophe
+658.8243 	DATA 	Keypress: apostrophe
+658.8254 	DATA 	Keypress: apostrophe
+658.8292 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+660.7969 	DATA 	Keypress: apostrophe
+662.8045 	DATA 	Keypress: apostrophe
+664.8230 	DATA 	Keypress: apostrophe
+664.8272 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach21.jpg'
+666.7965 	DATA 	Keypress: apostrophe
+668.7969 	DATA 	Keypress: apostrophe
+670.7968 	DATA 	Keypress: apostrophe
+670.8336 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo8.jpg'
+672.8047 	DATA 	Keypress: apostrophe
+674.8049 	DATA 	Keypress: apostrophe
+676.8235 	DATA 	Keypress: apostrophe
+676.8280 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach4.jpg'
+678.8048 	DATA 	Keypress: apostrophe
+680.8050 	DATA 	Keypress: apostrophe
+682.8251 	DATA 	Keypress: apostrophe
+682.8298 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach15.jpg'
+684.7968 	DATA 	Keypress: apostrophe
+686.7968 	DATA 	Keypress: apostrophe
+688.7965 	DATA 	Keypress: apostrophe
+688.8268 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach9.jpg'
+688.8524 	DATA 	Keypress: apostrophe
+690.7968 	DATA 	Keypress: apostrophe
+692.7968 	DATA 	Keypress: apostrophe
+694.7969 	DATA 	Keypress: apostrophe
+694.8308 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+696.7969 	DATA 	Keypress: apostrophe
+698.7967 	DATA 	Keypress: apostrophe
+700.7966 	DATA 	Keypress: apostrophe
+700.8306 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+701.8046 	DATA 	Keypress: 6
+702.8019 	DATA 	Keypress: apostrophe
+706.8238 	DATA 	Keypress: apostrophe
+706.8253 	DATA 	Keypress: apostrophe
+706.8291 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach19.jpg'
+708.7969 	DATA 	Keypress: apostrophe
+710.7968 	DATA 	Keypress: apostrophe
+712.7968 	DATA 	Keypress: apostrophe
+712.8319 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+714.6927 	DATA 	Keypress: 6
+714.8015 	DATA 	Keypress: apostrophe
+718.8268 	DATA 	Keypress: apostrophe
+718.8286 	DATA 	Keypress: apostrophe
+718.8313 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach15.jpg'
+720.8048 	DATA 	Keypress: apostrophe
+722.8049 	DATA 	Keypress: apostrophe
+724.8248 	DATA 	Keypress: apostrophe
+724.8294 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+726.8047 	DATA 	Keypress: apostrophe
+728.7969 	DATA 	Keypress: apostrophe
+730.7969 	DATA 	Keypress: apostrophe
+730.8304 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+732.7969 	DATA 	Keypress: apostrophe
+734.7969 	DATA 	Keypress: apostrophe
+736.7969 	DATA 	Keypress: apostrophe
+736.8295 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+738.6367 	DATA 	Keypress: 6
+738.8015 	DATA 	Keypress: apostrophe
+742.8307 	DATA 	Keypress: apostrophe
+742.8322 	DATA 	Keypress: apostrophe
+742.8358 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach23.jpg'
+744.7969 	DATA 	Keypress: apostrophe
+746.7968 	DATA 	Keypress: apostrophe
+748.7965 	DATA 	Keypress: apostrophe
+748.8275 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach14.jpg'
+750.7969 	DATA 	Keypress: apostrophe
+752.7970 	DATA 	Keypress: apostrophe
+754.7969 	DATA 	Keypress: apostrophe
+754.8284 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach6.jpg'
+756.7966 	DATA 	Keypress: apostrophe
+758.7969 	DATA 	Keypress: apostrophe
+760.7967 	DATA 	Keypress: apostrophe
+760.8296 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach11.jpg'
+762.7970 	DATA 	Keypress: apostrophe
+764.7968 	DATA 	Keypress: apostrophe
+766.7968 	DATA 	Keypress: apostrophe
+766.8295 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+768.7968 	DATA 	Keypress: apostrophe
+770.7969 	DATA 	Keypress: apostrophe
+772.7969 	DATA 	Keypress: apostrophe
+772.8284 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+774.8048 	DATA 	Keypress: apostrophe
+776.8049 	DATA 	Keypress: apostrophe
+778.7970 	DATA 	Keypress: apostrophe
+778.8287 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach13.jpg'
+780.7969 	DATA 	Keypress: apostrophe
+782.7970 	DATA 	Keypress: apostrophe
+784.7969 	DATA 	Keypress: apostrophe
+784.8289 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+786.7966 	DATA 	Keypress: apostrophe
+788.8050 	DATA 	Keypress: apostrophe
+790.7969 	DATA 	Keypress: apostrophe
+790.8298 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+792.3650 	DATA 	Keypress: 6
+792.8018 	DATA 	Keypress: apostrophe
+796.8237 	DATA 	Keypress: apostrophe
+796.8254 	DATA 	Keypress: apostrophe
+796.8282 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+798.7968 	DATA 	Keypress: apostrophe
+800.7969 	DATA 	Keypress: apostrophe
+802.7968 	DATA 	Keypress: apostrophe
+802.8322 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+804.7968 	DATA 	Keypress: apostrophe
+806.7968 	DATA 	Keypress: apostrophe
+808.7968 	DATA 	Keypress: apostrophe
+808.8305 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach2.jpg'
+810.7969 	DATA 	Keypress: apostrophe
+812.7969 	DATA 	Keypress: apostrophe
+814.7966 	DATA 	Keypress: apostrophe
+814.8268 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach22.jpg'
+816.7969 	DATA 	Keypress: apostrophe
+818.7969 	DATA 	Keypress: apostrophe
+820.7969 	DATA 	Keypress: apostrophe
+820.8315 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+822.7969 	DATA 	Keypress: apostrophe
+824.7968 	DATA 	Keypress: apostrophe
+826.7969 	DATA 	Keypress: apostrophe
+826.8273 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach20.jpg'
+828.4530 	DATA 	Keypress: 6
+828.8018 	DATA 	Keypress: apostrophe
+832.8258 	DATA 	Keypress: apostrophe
+832.8279 	DATA 	Keypress: apostrophe
+832.8310 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach8.jpg'
+834.7969 	DATA 	Keypress: apostrophe
+836.7968 	DATA 	Keypress: apostrophe
+838.7889 	DATA 	Keypress: apostrophe
+838.8298 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+840.7889 	DATA 	Keypress: apostrophe
+841.1086 	DATA 	Keypress: 6
+844.8248 	DATA 	Keypress: apostrophe
+844.8266 	DATA 	Keypress: apostrophe
+844.8307 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach16.jpg'
+846.7968 	DATA 	Keypress: apostrophe
+848.7968 	DATA 	Keypress: apostrophe
+850.7968 	DATA 	Keypress: apostrophe
+850.8289 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach17.jpg'
+852.7969 	DATA 	Keypress: apostrophe
+852.9245 	DATA 	Keypress: 6
+856.8234 	DATA 	Keypress: apostrophe
+856.8252 	DATA 	Keypress: apostrophe
+856.8281 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach0.jpg'
+858.7967 	DATA 	Keypress: apostrophe
+860.7968 	DATA 	Keypress: apostrophe
+862.7968 	DATA 	Keypress: apostrophe
+862.8265 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach10.jpg'
+864.7968 	DATA 	Keypress: apostrophe
+866.7966 	DATA 	Keypress: apostrophe
+868.7964 	DATA 	Keypress: apostrophe
+868.8304 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+870.1969 	DATA 	Keypress: 6
+870.8019 	DATA 	Keypress: apostrophe
+874.8362 	DATA 	Keypress: apostrophe
+874.8378 	DATA 	Keypress: apostrophe
+874.8414 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+876.7969 	DATA 	Keypress: apostrophe
+878.7969 	DATA 	Keypress: apostrophe
+880.7969 	DATA 	Keypress: apostrophe
+880.8279 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach7.jpg'
+882.7968 	DATA 	Keypress: apostrophe
+884.7966 	DATA 	Keypress: apostrophe
+886.7966 	DATA 	Keypress: apostrophe
+886.8297 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+888.7969 	DATA 	Keypress: apostrophe
+890.7890 	DATA 	Keypress: apostrophe
+892.7889 	DATA 	Keypress: apostrophe
+892.8334 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+893.7486 	DATA 	Keypress: 6
+894.8020 	DATA 	Keypress: apostrophe
+898.8307 	DATA 	Keypress: apostrophe
+898.8325 	DATA 	Keypress: apostrophe
+898.8352 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo15.jpg'
+900.7967 	DATA 	Keypress: apostrophe
+902.7889 	DATA 	Keypress: apostrophe
+904.7969 	DATA 	Keypress: apostrophe
+904.8278 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+906.3809 	DATA 	Keypress: 6
+906.8018 	DATA 	Keypress: apostrophe
+910.8234 	DATA 	Keypress: apostrophe
+910.8251 	DATA 	Keypress: apostrophe
+910.8289 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach3.jpg'
+912.7967 	DATA 	Keypress: apostrophe
+914.7968 	DATA 	Keypress: apostrophe
+916.7967 	DATA 	Keypress: apostrophe
+916.8299 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+918.7970 	DATA 	Keypress: apostrophe
+920.7970 	DATA 	Keypress: apostrophe
+922.7969 	DATA 	Keypress: apostrophe
+922.8273 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach5.jpg'
+924.7970 	DATA 	Keypress: apostrophe
+926.7966 	DATA 	Keypress: apostrophe
+928.7969 	DATA 	Keypress: apostrophe
+928.8348 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+930.4608 	DATA 	Keypress: 6
+930.8019 	DATA 	Keypress: apostrophe
+934.8343 	DATA 	Keypress: apostrophe
+934.8362 	DATA 	Keypress: apostrophe
+934.8423 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach12.jpg'
+936.7887 	DATA 	Keypress: apostrophe
+938.7889 	DATA 	Keypress: apostrophe
+940.8269 	DATA 	Keypress: apostrophe
+940.8311 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach18.jpg'
+942.7889 	DATA 	Keypress: apostrophe
+943.6129 	DATA 	Keypress: 6
+946.8274 	DATA 	Keypress: apostrophe
+946.8293 	DATA 	Keypress: apostrophe
+946.8321 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach4.jpg'
+948.7969 	DATA 	Keypress: apostrophe
+948.8444 	DATA 	Keypress: 6
+952.8249 	DATA 	Keypress: apostrophe
+952.8269 	DATA 	Keypress: apostrophe
+952.8297 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach1.jpg'
+954.7968 	DATA 	Keypress: apostrophe
+956.7969 	DATA 	Keypress: apostrophe
+958.7969 	DATA 	Keypress: apostrophe
+958.8298 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach23.jpg'
+960.3249 	DATA 	Keypress: 6
+960.8019 	DATA 	Keypress: apostrophe
+964.8318 	DATA 	Keypress: apostrophe
+964.8333 	DATA 	Keypress: apostrophe
+964.8360 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo17.jpg'
+966.0849 	DATA 	Keypress: 6
+966.8019 	DATA 	Keypress: apostrophe
+970.8266 	DATA 	Keypress: apostrophe
+970.8286 	DATA 	Keypress: apostrophe
+970.8313 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+972.7970 	DATA 	Keypress: apostrophe
+974.7969 	DATA 	Keypress: apostrophe
+976.7968 	DATA 	Keypress: apostrophe
+976.8305 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+978.7969 	DATA 	Keypress: apostrophe
+980.7970 	DATA 	Keypress: apostrophe
+982.7969 	DATA 	Keypress: apostrophe
+988.8015 	DATA 	Keypress: apostrophe
+988.8030 	DATA 	Keypress: apostrophe
+988.8258 	EXP 	round_start_text: height = 0.05000000000000001
+988.8258 	EXP 	round_start_text: height = 0.05000000000000001
+988.8258 	EXP 	round_start_text: text = 'Exposure2\n\nIdentify whether a picture is old or new\n\nIf the image is new,\npress the button under your index finger\n\nIf you have seen the image before,\ndo not press anything\n\nPress g to start.'
+1005.8486 	DATA 	Keypress: g
+1005.8549 	EXP 	round_start_text: height = 0.05000000000000001
+1005.8549 	EXP 	round_start_text: height = 0.05000000000000001
+1005.8549 	EXP 	round_start_text: text = 'Please press the button under your index finger'
+1007.0292 	DATA 	Keypress: 6
+1007.0351 	EXP 	round_start_text: height = 0.05000000000000001
+1007.0351 	EXP 	round_start_text: height = 0.05000000000000001
+1007.0351 	EXP 	round_start_text: text = 'Please wait while the scanner gets ready'
+1035.0607 	DATA 	Keypress: apostrophe
+1041.0828 	DATA 	Keypress: apostrophe
+1041.0845 	DATA 	Keypress: apostrophe
+1041.0857 	DATA 	Keypress: apostrophe
+1041.0885 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach7.jpg'
+1043.0527 	DATA 	Keypress: apostrophe
+1045.0526 	DATA 	Keypress: apostrophe
+1047.0526 	DATA 	Keypress: apostrophe
+1047.0922 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach13.jpg'
+1049.0526 	DATA 	Keypress: apostrophe
+1051.0526 	DATA 	Keypress: apostrophe
+1053.0527 	DATA 	Keypress: apostrophe
+1053.0932 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+1055.0527 	DATA 	Keypress: apostrophe
+1057.0525 	DATA 	Keypress: apostrophe
+1059.0529 	DATA 	Keypress: apostrophe
+1059.0929 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach18.jpg'
+1061.0607 	DATA 	Keypress: apostrophe
+1063.0527 	DATA 	Keypress: apostrophe
+1065.0526 	DATA 	Keypress: apostrophe
+1065.0917 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach2.jpg'
+1067.0526 	DATA 	Keypress: apostrophe
+1069.0529 	DATA 	Keypress: apostrophe
+1071.0527 	DATA 	Keypress: apostrophe
+1071.0926 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+1073.0607 	DATA 	Keypress: apostrophe
+1075.0606 	DATA 	Keypress: apostrophe
+1077.0605 	DATA 	Keypress: apostrophe
+1077.0955 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+1079.0604 	DATA 	Keypress: apostrophe
+1081.0609 	DATA 	Keypress: apostrophe
+1083.0606 	DATA 	Keypress: apostrophe
+1083.0912 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach3.jpg'
+1085.0606 	DATA 	Keypress: apostrophe
+1087.0607 	DATA 	Keypress: apostrophe
+1089.0611 	DATA 	Keypress: apostrophe
+1089.0934 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+1091.0528 	DATA 	Keypress: apostrophe
+1093.0608 	DATA 	Keypress: apostrophe
+1095.0607 	DATA 	Keypress: apostrophe
+1095.0909 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach5.jpg'
+1096.9809 	DATA 	Keypress: 6
+1097.0652 	DATA 	Keypress: apostrophe
+1101.0893 	DATA 	Keypress: apostrophe
+1101.0910 	DATA 	Keypress: apostrophe
+1101.0947 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach17.jpg'
+1103.0526 	DATA 	Keypress: apostrophe
+1105.0527 	DATA 	Keypress: apostrophe
+1107.0526 	DATA 	Keypress: apostrophe
+1107.0904 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach9.jpg'
+1109.0526 	DATA 	Keypress: apostrophe
+1111.0529 	DATA 	Keypress: apostrophe
+1113.0527 	DATA 	Keypress: apostrophe
+1113.0926 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach11.jpg'
+1115.0529 	DATA 	Keypress: apostrophe
+1117.0526 	DATA 	Keypress: apostrophe
+1119.0526 	DATA 	Keypress: apostrophe
+1119.0931 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+1121.0527 	DATA 	Keypress: apostrophe
+1123.0526 	DATA 	Keypress: apostrophe
+1125.0607 	DATA 	Keypress: apostrophe
+1125.0937 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+1127.0606 	DATA 	Keypress: apostrophe
+1129.0607 	DATA 	Keypress: apostrophe
+1131.0606 	DATA 	Keypress: apostrophe
+1131.0922 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+1133.0526 	DATA 	Keypress: apostrophe
+1135.0526 	DATA 	Keypress: apostrophe
+1137.0607 	DATA 	Keypress: apostrophe
+1137.0911 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach0.jpg'
+1139.0607 	DATA 	Keypress: apostrophe
+1141.0605 	DATA 	Keypress: apostrophe
+1143.0529 	DATA 	Keypress: apostrophe
+1143.0910 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach10.jpg'
+1145.0608 	DATA 	Keypress: apostrophe
+1147.0528 	DATA 	Keypress: apostrophe
+1149.0608 	DATA 	Keypress: apostrophe
+1149.1000 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+1151.0609 	DATA 	Keypress: apostrophe
+1153.0528 	DATA 	Keypress: apostrophe
+1155.0530 	DATA 	Keypress: apostrophe
+1155.1008 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+1157.0526 	DATA 	Keypress: apostrophe
+1159.0529 	DATA 	Keypress: apostrophe
+1161.0528 	DATA 	Keypress: apostrophe
+1161.0931 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+1163.0529 	DATA 	Keypress: apostrophe
+1165.0527 	DATA 	Keypress: apostrophe
+1167.0529 	DATA 	Keypress: apostrophe
+1167.0935 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+1169.0526 	DATA 	Keypress: apostrophe
+1171.0526 	DATA 	Keypress: apostrophe
+1173.0527 	DATA 	Keypress: apostrophe
+1173.0948 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+1175.0527 	DATA 	Keypress: apostrophe
+1177.0529 	DATA 	Keypress: apostrophe
+1179.0525 	DATA 	Keypress: apostrophe
+1179.1033 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo12.jpg'
+1180.0049 	DATA 	Keypress: 6
+1181.0656 	DATA 	Keypress: apostrophe
+1185.0924 	DATA 	Keypress: apostrophe
+1185.0941 	DATA 	Keypress: apostrophe
+1185.0969 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo11.jpg'
+1187.0530 	DATA 	Keypress: apostrophe
+1189.0608 	DATA 	Keypress: apostrophe
+1191.0607 	DATA 	Keypress: apostrophe
+1191.0939 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+1192.9249 	DATA 	Keypress: 6
+1193.0652 	DATA 	Keypress: apostrophe
+1197.0890 	DATA 	Keypress: apostrophe
+1197.0905 	DATA 	Keypress: apostrophe
+1197.0945 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach16.jpg'
+1199.0526 	DATA 	Keypress: apostrophe
+1201.0526 	DATA 	Keypress: apostrophe
+1203.0526 	DATA 	Keypress: apostrophe
+1203.0903 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach23.jpg'
+1205.0529 	DATA 	Keypress: apostrophe
+1207.0529 	DATA 	Keypress: apostrophe
+1209.0528 	DATA 	Keypress: apostrophe
+1209.0939 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+1211.0529 	DATA 	Keypress: apostrophe
+1213.0530 	DATA 	Keypress: apostrophe
+1215.0527 	DATA 	Keypress: apostrophe
+1215.0943 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+1217.0529 	DATA 	Keypress: apostrophe
+1217.6288 	DATA 	Keypress: 6
+1221.0891 	DATA 	Keypress: apostrophe
+1221.0908 	DATA 	Keypress: apostrophe
+1221.0937 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach12.jpg'
+1223.0526 	DATA 	Keypress: apostrophe
+1225.0529 	DATA 	Keypress: apostrophe
+1227.0525 	DATA 	Keypress: apostrophe
+1227.0936 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+1228.7805 	DATA 	Keypress: 6
+1229.0655 	DATA 	Keypress: apostrophe
+1233.0895 	DATA 	Keypress: apostrophe
+1233.0911 	DATA 	Keypress: apostrophe
+1233.0947 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach8.jpg'
+1235.0525 	DATA 	Keypress: apostrophe
+1237.0527 	DATA 	Keypress: apostrophe
+1239.0526 	DATA 	Keypress: apostrophe
+1239.0918 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach6.jpg'
+1241.0529 	DATA 	Keypress: apostrophe
+1243.0606 	DATA 	Keypress: apostrophe
+1245.0609 	DATA 	Keypress: apostrophe
+1245.0954 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+1247.0527 	DATA 	Keypress: apostrophe
+1249.0529 	DATA 	Keypress: apostrophe
+1251.0609 	DATA 	Keypress: apostrophe
+1251.0947 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+1253.0526 	DATA 	Keypress: apostrophe
+1255.0526 	DATA 	Keypress: apostrophe
+1257.0527 	DATA 	Keypress: apostrophe
+1257.0913 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach20.jpg'
+1259.0527 	DATA 	Keypress: apostrophe
+1261.0526 	DATA 	Keypress: apostrophe
+1263.0526 	DATA 	Keypress: apostrophe
+1263.0910 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach22.jpg'
+1265.0528 	DATA 	Keypress: apostrophe
+1267.0527 	DATA 	Keypress: apostrophe
+1269.0527 	DATA 	Keypress: apostrophe
+1269.0916 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+1271.0526 	DATA 	Keypress: apostrophe
+1273.0529 	DATA 	Keypress: apostrophe
+1275.0526 	DATA 	Keypress: apostrophe
+1275.0918 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach1.jpg'
+1277.0529 	DATA 	Keypress: apostrophe
+1279.0525 	DATA 	Keypress: apostrophe
+1281.0526 	DATA 	Keypress: apostrophe
+1281.0911 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach14.jpg'
+1283.0526 	DATA 	Keypress: apostrophe
+1285.0527 	DATA 	Keypress: apostrophe
+1287.0528 	DATA 	Keypress: apostrophe
+1287.0940 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+1289.0209 	DATA 	Keypress: 6
+1289.0652 	DATA 	Keypress: apostrophe
+1293.0906 	DATA 	Keypress: apostrophe
+1293.0922 	DATA 	Keypress: apostrophe
+1293.0950 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach3.jpg'
+1295.0525 	DATA 	Keypress: apostrophe
+1295.9169 	DATA 	Keypress: 6
+1299.0879 	DATA 	Keypress: apostrophe
+1299.0896 	DATA 	Keypress: apostrophe
+1299.0933 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach4.jpg'
+1301.0525 	DATA 	Keypress: apostrophe
+1303.0527 	DATA 	Keypress: apostrophe
+1305.0527 	DATA 	Keypress: apostrophe
+1305.0930 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach15.jpg'
+1307.0530 	DATA 	Keypress: apostrophe
+1309.0525 	DATA 	Keypress: apostrophe
+1311.0527 	DATA 	Keypress: apostrophe
+1311.0916 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach19.jpg'
+1313.0528 	DATA 	Keypress: apostrophe
+1315.0526 	DATA 	Keypress: apostrophe
+1317.0529 	DATA 	Keypress: apostrophe
+1317.0908 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach21.jpg'
+1319.0527 	DATA 	Keypress: apostrophe
+1321.0526 	DATA 	Keypress: apostrophe
+1323.0528 	DATA 	Keypress: apostrophe
+1323.0946 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach0.jpg'
+1325.0527 	DATA 	Keypress: apostrophe
+1325.3807 	DATA 	Keypress: 6
+1329.0912 	DATA 	Keypress: apostrophe
+1329.0930 	DATA 	Keypress: apostrophe
+1329.0958 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+1331.0526 	DATA 	Keypress: apostrophe
+1333.0529 	DATA 	Keypress: apostrophe
+1335.0527 	DATA 	Keypress: apostrophe
+1335.0940 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+1337.0531 	DATA 	Keypress: apostrophe
+1339.0526 	DATA 	Keypress: apostrophe
+1341.0527 	DATA 	Keypress: apostrophe
+1341.0917 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+1343.0529 	DATA 	Keypress: apostrophe
+1345.0528 	DATA 	Keypress: apostrophe
+1347.0449 	DATA 	Keypress: apostrophe
+1347.0990 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo2.jpg'
+1349.0447 	DATA 	Keypress: apostrophe
+1351.0447 	DATA 	Keypress: apostrophe
+1353.0608 	DATA 	Keypress: apostrophe
+1353.0938 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+1355.0525 	DATA 	Keypress: apostrophe
+1357.0530 	DATA 	Keypress: apostrophe
+1359.0531 	DATA 	Keypress: apostrophe
+1359.0937 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach2.jpg'
+1360.5486 	DATA 	Keypress: 6
+1361.0655 	DATA 	Keypress: apostrophe
+1365.0699 	DATA 	Keypress: apostrophe
+1365.0714 	DATA 	Keypress: apostrophe
+1371.0656 	DATA 	Keypress: apostrophe
+1371.0668 	DATA 	Keypress: apostrophe
+1371.0881 	EXP 	round_start_text: height = 0.05000000000000001
+1371.0881 	EXP 	round_start_text: height = 0.05000000000000001
+1371.0881 	EXP 	round_start_text: text = 'Exposure3\n\nIdentify whether a picture is old or new\n\nIf the image is new,\npress the button under your index finger\n\nIf you have seen the image before,\ndo not press anything\n\nPress g to start.'
+1384.8585 	DATA 	Keypress: g
+1384.8649 	EXP 	round_start_text: height = 0.05000000000000001
+1384.8649 	EXP 	round_start_text: height = 0.05000000000000001
+1384.8649 	EXP 	round_start_text: text = 'Please press the button under your index finger'
+1386.9089 	DATA 	Keypress: 6
+1386.9151 	EXP 	round_start_text: height = 0.05000000000000001
+1386.9151 	EXP 	round_start_text: height = 0.05000000000000001
+1386.9151 	EXP 	round_start_text: text = 'Please wait while the scanner gets ready'
+1422.1969 	DATA 	Keypress: apostrophe
+1428.2197 	DATA 	Keypress: apostrophe
+1428.2213 	DATA 	Keypress: apostrophe
+1428.2223 	DATA 	Keypress: apostrophe
+1428.2262 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+1430.1968 	DATA 	Keypress: apostrophe
+1432.1967 	DATA 	Keypress: apostrophe
+1434.1969 	DATA 	Keypress: apostrophe
+1434.2267 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach23.jpg'
+1436.1967 	DATA 	Keypress: apostrophe
+1438.1969 	DATA 	Keypress: apostrophe
+1440.1968 	DATA 	Keypress: apostrophe
+1440.2295 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach15.jpg'
+1442.1966 	DATA 	Keypress: apostrophe
+1444.1971 	DATA 	Keypress: apostrophe
+1446.1967 	DATA 	Keypress: apostrophe
+1446.2295 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach12.jpg'
+1448.1970 	DATA 	Keypress: apostrophe
+1450.1967 	DATA 	Keypress: apostrophe
+1452.1970 	DATA 	Keypress: apostrophe
+1452.2042 	WARNING 	Requested image '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo5.jpg' not found but similar filename '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo5.png' exists. This will be used instead but changing the filename is advised.
+1452.2759 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo5.jpg'
+1453.8289 	DATA 	Keypress: 6
+1454.2020 	DATA 	Keypress: apostrophe
+1458.2234 	DATA 	Keypress: apostrophe
+1458.2250 	DATA 	Keypress: apostrophe
+1458.2277 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach5.jpg'
+1460.1886 	DATA 	Keypress: apostrophe
+1460.8206 	DATA 	Keypress: 6
+1464.2257 	DATA 	Keypress: apostrophe
+1464.2275 	DATA 	Keypress: apostrophe
+1464.2312 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+1466.1966 	DATA 	Keypress: apostrophe
+1468.1967 	DATA 	Keypress: apostrophe
+1470.1889 	DATA 	Keypress: apostrophe
+1470.2276 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach22.jpg'
+1472.1889 	DATA 	Keypress: apostrophe
+1474.1888 	DATA 	Keypress: apostrophe
+1476.1965 	DATA 	Keypress: apostrophe
+1476.2284 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+1478.1967 	DATA 	Keypress: apostrophe
+1480.1968 	DATA 	Keypress: apostrophe
+1482.1970 	DATA 	Keypress: apostrophe
+1482.2287 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach8.jpg'
+1484.1968 	DATA 	Keypress: apostrophe
+1486.1967 	DATA 	Keypress: apostrophe
+1488.1966 	DATA 	Keypress: apostrophe
+1488.2310 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach5.jpg'
+1490.1970 	DATA 	Keypress: apostrophe
+1492.1969 	DATA 	Keypress: apostrophe
+1494.1969 	DATA 	Keypress: apostrophe
+1494.2315 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+1496.1967 	DATA 	Keypress: apostrophe
+1498.1968 	DATA 	Keypress: apostrophe
+1500.1889 	DATA 	Keypress: apostrophe
+1500.2281 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach6.jpg'
+1502.1888 	DATA 	Keypress: apostrophe
+1504.1890 	DATA 	Keypress: apostrophe
+1506.1886 	DATA 	Keypress: apostrophe
+1506.2307 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+1508.1889 	DATA 	Keypress: apostrophe
+1510.1886 	DATA 	Keypress: apostrophe
+1512.1888 	DATA 	Keypress: apostrophe
+1512.2279 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach2.jpg'
+1514.1888 	DATA 	Keypress: apostrophe
+1516.1886 	DATA 	Keypress: apostrophe
+1518.1889 	DATA 	Keypress: apostrophe
+1518.2275 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach7.jpg'
+1520.1890 	DATA 	Keypress: apostrophe
+1522.1968 	DATA 	Keypress: apostrophe
+1524.1970 	DATA 	Keypress: apostrophe
+1524.2278 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach19.jpg'
+1526.1966 	DATA 	Keypress: apostrophe
+1528.1886 	DATA 	Keypress: apostrophe
+1530.1886 	DATA 	Keypress: apostrophe
+1530.2297 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+1532.1887 	DATA 	Keypress: apostrophe
+1534.1964 	DATA 	Keypress: apostrophe
+1536.1967 	DATA 	Keypress: apostrophe
+1536.2288 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+1538.1965 	DATA 	Keypress: apostrophe
+1540.1969 	DATA 	Keypress: apostrophe
+1542.1969 	DATA 	Keypress: apostrophe
+1542.2299 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+1544.1967 	DATA 	Keypress: apostrophe
+1546.1966 	DATA 	Keypress: apostrophe
+1548.1967 	DATA 	Keypress: apostrophe
+1548.2272 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach14.jpg'
+1550.1968 	DATA 	Keypress: apostrophe
+1552.1887 	DATA 	Keypress: apostrophe
+1554.1886 	DATA 	Keypress: apostrophe
+1554.2290 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach16.jpg'
+1556.1966 	DATA 	Keypress: apostrophe
+1558.1887 	DATA 	Keypress: apostrophe
+1560.1886 	DATA 	Keypress: apostrophe
+1560.2301 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+1562.1889 	DATA 	Keypress: apostrophe
+1564.1888 	DATA 	Keypress: apostrophe
+1566.1886 	DATA 	Keypress: apostrophe
+1566.2311 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+1568.1886 	DATA 	Keypress: apostrophe
+1570.1890 	DATA 	Keypress: apostrophe
+1572.1886 	DATA 	Keypress: apostrophe
+1572.2294 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+1574.1886 	DATA 	Keypress: apostrophe
+1576.1886 	DATA 	Keypress: apostrophe
+1578.1885 	DATA 	Keypress: apostrophe
+1578.2295 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+1580.1969 	DATA 	Keypress: apostrophe
+1582.1968 	DATA 	Keypress: apostrophe
+1584.1969 	DATA 	Keypress: apostrophe
+1584.2314 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach12.jpg'
+1586.1886 	DATA 	Keypress: apostrophe
+1588.1886 	DATA 	Keypress: apostrophe
+1590.1969 	DATA 	Keypress: apostrophe
+1590.2310 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+1592.1967 	DATA 	Keypress: apostrophe
+1594.1966 	DATA 	Keypress: apostrophe
+1596.1967 	DATA 	Keypress: apostrophe
+1596.2281 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach4.jpg'
+1598.1966 	DATA 	Keypress: apostrophe
+1600.1969 	DATA 	Keypress: apostrophe
+1602.1969 	DATA 	Keypress: apostrophe
+1602.2274 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach21.jpg'
+1604.1888 	DATA 	Keypress: apostrophe
+1606.1886 	DATA 	Keypress: apostrophe
+1608.1889 	DATA 	Keypress: apostrophe
+1608.2288 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+1610.1885 	DATA 	Keypress: apostrophe
+1612.1889 	DATA 	Keypress: apostrophe
+1614.1889 	DATA 	Keypress: apostrophe
+1614.2286 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+1616.1887 	DATA 	Keypress: apostrophe
+1618.1889 	DATA 	Keypress: apostrophe
+1620.1890 	DATA 	Keypress: apostrophe
+1620.2269 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach10.jpg'
+1621.8047 	DATA 	Keypress: 6
+1622.2020 	DATA 	Keypress: apostrophe
+1626.2254 	DATA 	Keypress: apostrophe
+1626.2272 	DATA 	Keypress: apostrophe
+1626.2301 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+1628.1886 	DATA 	Keypress: apostrophe
+1630.1966 	DATA 	Keypress: apostrophe
+1632.1967 	DATA 	Keypress: apostrophe
+1632.2286 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach11.jpg'
+1634.1889 	DATA 	Keypress: apostrophe
+1636.1886 	DATA 	Keypress: apostrophe
+1638.1889 	DATA 	Keypress: apostrophe
+1638.2332 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo13.jpg'
+1640.1889 	DATA 	Keypress: apostrophe
+1642.1969 	DATA 	Keypress: apostrophe
+1644.1967 	DATA 	Keypress: apostrophe
+1644.2283 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach18.jpg'
+1646.1967 	DATA 	Keypress: apostrophe
+1648.1969 	DATA 	Keypress: apostrophe
+1650.1969 	DATA 	Keypress: apostrophe
+1650.2272 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach0.jpg'
+1652.1967 	DATA 	Keypress: apostrophe
+1654.1889 	DATA 	Keypress: apostrophe
+1656.1886 	DATA 	Keypress: apostrophe
+1656.2293 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+1658.1889 	DATA 	Keypress: apostrophe
+1660.1969 	DATA 	Keypress: apostrophe
+1662.1888 	DATA 	Keypress: apostrophe
+1662.2401 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo3.jpg'
+1663.3569 	DATA 	Keypress: 6
+1664.2019 	DATA 	Keypress: apostrophe
+1668.2335 	DATA 	Keypress: apostrophe
+1668.2355 	DATA 	Keypress: apostrophe
+1668.2416 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach13.jpg'
+1670.1889 	DATA 	Keypress: apostrophe
+1672.1888 	DATA 	Keypress: apostrophe
+1674.1889 	DATA 	Keypress: apostrophe
+1674.2306 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+1676.1888 	DATA 	Keypress: apostrophe
+1678.1887 	DATA 	Keypress: apostrophe
+1680.1888 	DATA 	Keypress: apostrophe
+1680.2313 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach8.jpg'
+1682.1889 	DATA 	Keypress: apostrophe
+1684.1888 	DATA 	Keypress: apostrophe
+1686.1886 	DATA 	Keypress: apostrophe
+1686.2277 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach3.jpg'
+1688.1889 	DATA 	Keypress: apostrophe
+1688.4208 	DATA 	Keypress: 6
+1692.2243 	DATA 	Keypress: apostrophe
+1692.2261 	DATA 	Keypress: apostrophe
+1692.2298 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach1.jpg'
+1694.1889 	DATA 	Keypress: apostrophe
+1696.1887 	DATA 	Keypress: apostrophe
+1698.1888 	DATA 	Keypress: apostrophe
+1698.2284 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+1700.1968 	DATA 	Keypress: apostrophe
+1702.1969 	DATA 	Keypress: apostrophe
+1704.1968 	DATA 	Keypress: apostrophe
+1704.2266 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach9.jpg'
+1706.1967 	DATA 	Keypress: apostrophe
+1708.1889 	DATA 	Keypress: apostrophe
+1710.1887 	DATA 	Keypress: apostrophe
+1710.2302 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+1712.1888 	DATA 	Keypress: apostrophe
+1714.1886 	DATA 	Keypress: apostrophe
+1716.1887 	DATA 	Keypress: apostrophe
+1716.2375 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+1718.1888 	DATA 	Keypress: apostrophe
+1720.1886 	DATA 	Keypress: apostrophe
+1722.1886 	DATA 	Keypress: apostrophe
+1722.2372 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+1724.1886 	DATA 	Keypress: apostrophe
+1726.1887 	DATA 	Keypress: apostrophe
+1728.1886 	DATA 	Keypress: apostrophe
+1728.2284 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+1730.1889 	DATA 	Keypress: apostrophe
+1732.1889 	DATA 	Keypress: apostrophe
+1734.1887 	DATA 	Keypress: apostrophe
+1734.2308 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+1736.1886 	DATA 	Keypress: apostrophe
+1738.1887 	DATA 	Keypress: apostrophe
+1740.1890 	DATA 	Keypress: apostrophe
+1740.2290 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach17.jpg'
+1742.1888 	DATA 	Keypress: apostrophe
+1744.1887 	DATA 	Keypress: apostrophe
+1746.1967 	DATA 	Keypress: apostrophe
+1746.2275 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach20.jpg'
+1748.1968 	DATA 	Keypress: apostrophe
+1750.1889 	DATA 	Keypress: apostrophe
+1752.1886 	DATA 	Keypress: apostrophe
+1758.2016 	DATA 	Keypress: apostrophe
+1758.2031 	DATA 	Keypress: apostrophe
+1758.2238 	EXP 	round_start_text: height = 0.05000000000000001
+1758.2238 	EXP 	round_start_text: height = 0.05000000000000001
+1758.2238 	EXP 	round_start_text: text = 'Exposure4\n\nIdentify whether a picture is old or new\n\nIf the image is new,\npress the button under your index finger\n\nIf you have seen the image before,\ndo not press anything\n\nPress g to start.'
+1773.5652 	DATA 	Keypress: g
+1773.5714 	EXP 	round_start_text: height = 0.05000000000000001
+1773.5714 	EXP 	round_start_text: height = 0.05000000000000001
+1773.5714 	EXP 	round_start_text: text = 'Please press the button under your index finger'
+1776.4610 	DATA 	Keypress: 6
+1776.4673 	EXP 	round_start_text: height = 0.05000000000000001
+1776.4673 	EXP 	round_start_text: height = 0.05000000000000001
+1776.4673 	EXP 	round_start_text: text = 'Please wait while the scanner gets ready'
+1807.8769 	DATA 	Keypress: apostrophe
+1813.8997 	DATA 	Keypress: apostrophe
+1813.9016 	DATA 	Keypress: apostrophe
+1813.9027 	DATA 	Keypress: apostrophe
+1813.9056 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach18.jpg'
+1815.8769 	DATA 	Keypress: apostrophe
+1816.1967 	DATA 	Keypress: 6
+1819.9048 	DATA 	Keypress: apostrophe
+1819.9066 	DATA 	Keypress: apostrophe
+1819.9104 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach8.jpg'
+1821.8769 	DATA 	Keypress: apostrophe
+1823.8768 	DATA 	Keypress: apostrophe
+1825.8766 	DATA 	Keypress: apostrophe
+1825.9118 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+1827.8769 	DATA 	Keypress: apostrophe
+1829.8848 	DATA 	Keypress: apostrophe
+1831.8768 	DATA 	Keypress: apostrophe
+1831.9157 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo0.jpg'
+1833.1806 	DATA 	Keypress: 6
+1833.8820 	DATA 	Keypress: apostrophe
+1837.9141 	DATA 	Keypress: apostrophe
+1837.9160 	DATA 	Keypress: apostrophe
+1837.9221 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+1839.8847 	DATA 	Keypress: apostrophe
+1841.8770 	DATA 	Keypress: apostrophe
+1843.8769 	DATA 	Keypress: apostrophe
+1843.9172 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+1845.8770 	DATA 	Keypress: apostrophe
+1847.8849 	DATA 	Keypress: apostrophe
+1849.9047 	DATA 	Keypress: apostrophe
+1849.9093 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach15.jpg'
+1851.8848 	DATA 	Keypress: apostrophe
+1853.8845 	DATA 	Keypress: apostrophe
+1855.9039 	DATA 	Keypress: apostrophe
+1855.9086 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach4.jpg'
+1857.8847 	DATA 	Keypress: apostrophe
+1859.8768 	DATA 	Keypress: apostrophe
+1861.8766 	DATA 	Keypress: apostrophe
+1861.9107 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+1863.8769 	DATA 	Keypress: apostrophe
+1865.8768 	DATA 	Keypress: apostrophe
+1867.8768 	DATA 	Keypress: apostrophe
+1867.9100 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+1869.8768 	DATA 	Keypress: apostrophe
+1871.8768 	DATA 	Keypress: apostrophe
+1873.8769 	DATA 	Keypress: apostrophe
+1873.9073 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach5.jpg'
+1875.8769 	DATA 	Keypress: apostrophe
+1877.8768 	DATA 	Keypress: apostrophe
+1879.8767 	DATA 	Keypress: apostrophe
+1879.9092 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach12.jpg'
+1881.8766 	DATA 	Keypress: apostrophe
+1883.8769 	DATA 	Keypress: apostrophe
+1885.8769 	DATA 	Keypress: apostrophe
+1885.9084 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+1887.8770 	DATA 	Keypress: apostrophe
+1889.8769 	DATA 	Keypress: apostrophe
+1891.8767 	DATA 	Keypress: apostrophe
+1891.9085 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach1.jpg'
+1893.8848 	DATA 	Keypress: apostrophe
+1895.8847 	DATA 	Keypress: apostrophe
+1897.9056 	DATA 	Keypress: apostrophe
+1897.9100 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+1899.8768 	DATA 	Keypress: apostrophe
+1901.8769 	DATA 	Keypress: apostrophe
+1903.9041 	DATA 	Keypress: apostrophe
+1903.9087 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach13.jpg'
+1905.8848 	DATA 	Keypress: apostrophe
+1907.8850 	DATA 	Keypress: apostrophe
+1909.9020 	DATA 	Keypress: apostrophe
+1909.9067 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach9.jpg'
+1911.8769 	DATA 	Keypress: apostrophe
+1913.8770 	DATA 	Keypress: apostrophe
+1915.8769 	DATA 	Keypress: apostrophe
+1915.9061 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach23.jpg'
+1917.8768 	DATA 	Keypress: apostrophe
+1919.8769 	DATA 	Keypress: apostrophe
+1921.8768 	DATA 	Keypress: apostrophe
+1921.9141 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo16.jpg'
+1923.8768 	DATA 	Keypress: apostrophe
+1924.6448 	DATA 	Keypress: 6
+1927.9061 	DATA 	Keypress: apostrophe
+1927.9082 	DATA 	Keypress: apostrophe
+1927.9110 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+1929.8289 	DATA 	Keypress: 6
+1929.8816 	DATA 	Keypress: apostrophe
+1933.9058 	DATA 	Keypress: apostrophe
+1933.9074 	DATA 	Keypress: apostrophe
+1933.9113 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+1935.8769 	DATA 	Keypress: apostrophe
+1937.8769 	DATA 	Keypress: apostrophe
+1939.8768 	DATA 	Keypress: apostrophe
+1939.9107 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+1941.8769 	DATA 	Keypress: apostrophe
+1943.8770 	DATA 	Keypress: apostrophe
+1945.8771 	DATA 	Keypress: apostrophe
+1945.9085 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+1947.8768 	DATA 	Keypress: apostrophe
+1949.8768 	DATA 	Keypress: apostrophe
+1951.9026 	DATA 	Keypress: apostrophe
+1951.9072 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach10.jpg'
+1953.8850 	DATA 	Keypress: apostrophe
+1955.8848 	DATA 	Keypress: apostrophe
+1957.8769 	DATA 	Keypress: apostrophe
+1957.9080 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+1959.8770 	DATA 	Keypress: apostrophe
+1961.8848 	DATA 	Keypress: apostrophe
+1963.8769 	DATA 	Keypress: apostrophe
+1963.9097 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+1965.8848 	DATA 	Keypress: apostrophe
+1967.8849 	DATA 	Keypress: apostrophe
+1969.8768 	DATA 	Keypress: apostrophe
+1969.9073 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach0.jpg'
+1971.8769 	DATA 	Keypress: apostrophe
+1973.8768 	DATA 	Keypress: apostrophe
+1975.8769 	DATA 	Keypress: apostrophe
+1975.9077 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach7.jpg'
+1977.8766 	DATA 	Keypress: apostrophe
+1979.8769 	DATA 	Keypress: apostrophe
+1981.8770 	DATA 	Keypress: apostrophe
+1981.9109 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach7.jpg'
+1983.8769 	DATA 	Keypress: apostrophe
+1985.8770 	DATA 	Keypress: apostrophe
+1987.8770 	DATA 	Keypress: apostrophe
+1987.9117 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach13.jpg'
+1989.8768 	DATA 	Keypress: apostrophe
+1991.8769 	DATA 	Keypress: apostrophe
+1993.8768 	DATA 	Keypress: apostrophe
+1993.9091 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+1995.8769 	DATA 	Keypress: apostrophe
+1997.8768 	DATA 	Keypress: apostrophe
+1999.8770 	DATA 	Keypress: apostrophe
+1999.9076 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach19.jpg'
+2001.8769 	DATA 	Keypress: apostrophe
+2003.8769 	DATA 	Keypress: apostrophe
+2005.8769 	DATA 	Keypress: apostrophe
+2005.9077 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach3.jpg'
+2007.8848 	DATA 	Keypress: apostrophe
+2009.8848 	DATA 	Keypress: apostrophe
+2011.9048 	DATA 	Keypress: apostrophe
+2011.9095 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+2013.8766 	DATA 	Keypress: apostrophe
+2015.8766 	DATA 	Keypress: apostrophe
+2017.8690 	DATA 	Keypress: apostrophe
+2017.9109 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+2019.8769 	DATA 	Keypress: apostrophe
+2021.8768 	DATA 	Keypress: apostrophe
+2023.8768 	DATA 	Keypress: apostrophe
+2023.9090 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach17.jpg'
+2025.8768 	DATA 	Keypress: apostrophe
+2027.8768 	DATA 	Keypress: apostrophe
+2029.8768 	DATA 	Keypress: apostrophe
+2029.9079 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+2031.8767 	DATA 	Keypress: apostrophe
+2033.8770 	DATA 	Keypress: apostrophe
+2035.8769 	DATA 	Keypress: apostrophe
+2035.9115 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+2037.8768 	DATA 	Keypress: apostrophe
+2039.8769 	DATA 	Keypress: apostrophe
+2041.8768 	DATA 	Keypress: apostrophe
+2041.9129 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo7.jpg'
+2043.8769 	DATA 	Keypress: apostrophe
+2045.8768 	DATA 	Keypress: apostrophe
+2047.8769 	DATA 	Keypress: apostrophe
+2047.9072 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach21.jpg'
+2049.8768 	DATA 	Keypress: apostrophe
+2051.8767 	DATA 	Keypress: apostrophe
+2053.8769 	DATA 	Keypress: apostrophe
+2053.9075 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach14.jpg'
+2055.8768 	DATA 	Keypress: apostrophe
+2057.8768 	DATA 	Keypress: apostrophe
+2059.8769 	DATA 	Keypress: apostrophe
+2059.9117 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach1.jpg'
+2061.8767 	DATA 	Keypress: apostrophe
+2063.8767 	DATA 	Keypress: apostrophe
+2065.9055 	DATA 	Keypress: apostrophe
+2065.9099 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+2067.8768 	DATA 	Keypress: apostrophe
+2069.8768 	DATA 	Keypress: apostrophe
+2071.8690 	DATA 	Keypress: apostrophe
+2071.9075 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach20.jpg'
+2073.8690 	DATA 	Keypress: apostrophe
+2075.8769 	DATA 	Keypress: apostrophe
+2077.8767 	DATA 	Keypress: apostrophe
+2077.9081 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+2079.8768 	DATA 	Keypress: apostrophe
+2081.8768 	DATA 	Keypress: apostrophe
+2083.8768 	DATA 	Keypress: apostrophe
+2083.9070 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach22.jpg'
+2085.8770 	DATA 	Keypress: apostrophe
+2087.8768 	DATA 	Keypress: apostrophe
+2089.8768 	DATA 	Keypress: apostrophe
+2089.9092 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach16.jpg'
+2091.8769 	DATA 	Keypress: apostrophe
+2093.8768 	DATA 	Keypress: apostrophe
+2095.8769 	DATA 	Keypress: apostrophe
+2095.9081 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach6.jpg'
+2097.8766 	DATA 	Keypress: apostrophe
+2099.8767 	DATA 	Keypress: apostrophe
+2100.0288 	DATA 	Keypress: 7
+2100.1325 	DATA 	Keypress: 8
+2101.8767 	DATA 	Keypress: apostrophe
+2101.9111 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+2103.8767 	DATA 	Keypress: apostrophe
+2105.8770 	DATA 	Keypress: apostrophe
+2107.8771 	DATA 	Keypress: apostrophe
+2107.9109 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+2109.8768 	DATA 	Keypress: apostrophe
+2111.8770 	DATA 	Keypress: apostrophe
+2113.8766 	DATA 	Keypress: apostrophe
+2113.9078 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach2.jpg'
+2115.8689 	DATA 	Keypress: apostrophe
+2117.8689 	DATA 	Keypress: apostrophe
+2119.8767 	DATA 	Keypress: apostrophe
+2119.9094 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+2121.8848 	DATA 	Keypress: apostrophe
+2123.8768 	DATA 	Keypress: apostrophe
+2125.8769 	DATA 	Keypress: apostrophe
+2125.9094 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+2127.8765 	DATA 	Keypress: apostrophe
+2129.8685 	DATA 	Keypress: apostrophe
+2131.8766 	DATA 	Keypress: apostrophe
+2131.9088 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach11.jpg'
+2133.8767 	DATA 	Keypress: apostrophe
+2135.8770 	DATA 	Keypress: apostrophe
+2137.8767 	DATA 	Keypress: apostrophe
+2143.8816 	DATA 	Keypress: apostrophe
+2143.8832 	DATA 	Keypress: apostrophe
+2143.9055 	EXP 	round_start_text: height = 0.05000000000000001
+2143.9055 	EXP 	round_start_text: height = 0.05000000000000001
+2143.9055 	EXP 	round_start_text: text = 'Exposure5\n\nIdentify whether a picture is old or new\n\nIf the image is new,\npress the button under your index finger\n\nIf you have seen the image before,\ndo not press anything\n\nPress g to start.'
+2174.9096 	DATA 	Keypress: g
+2174.9157 	EXP 	round_start_text: height = 0.05000000000000001
+2174.9157 	EXP 	round_start_text: height = 0.05000000000000001
+2174.9157 	EXP 	round_start_text: text = 'Please press the button under your index finger'
+2177.4048 	DATA 	Keypress: 6
+2177.4108 	EXP 	round_start_text: height = 0.05000000000000001
+2177.4108 	EXP 	round_start_text: height = 0.05000000000000001
+2177.4108 	EXP 	round_start_text: text = 'Please wait while the scanner gets ready'
+2209.6052 	DATA 	Keypress: apostrophe
+2215.6298 	DATA 	Keypress: apostrophe
+2215.6314 	DATA 	Keypress: apostrophe
+2215.6326 	DATA 	Keypress: apostrophe
+2215.6355 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+2217.5965 	DATA 	Keypress: apostrophe
+2219.5969 	DATA 	Keypress: apostrophe
+2221.5969 	DATA 	Keypress: apostrophe
+2221.6352 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach21.jpg'
+2223.5967 	DATA 	Keypress: apostrophe
+2225.5969 	DATA 	Keypress: apostrophe
+2227.6047 	DATA 	Keypress: apostrophe
+2227.6368 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+2229.2289 	DATA 	Keypress: 6
+2229.6102 	DATA 	Keypress: apostrophe
+2233.6334 	DATA 	Keypress: apostrophe
+2233.6353 	DATA 	Keypress: apostrophe
+2233.6380 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+2235.6047 	DATA 	Keypress: apostrophe
+2237.6048 	DATA 	Keypress: apostrophe
+2239.6046 	DATA 	Keypress: apostrophe
+2239.6360 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach18.jpg'
+2241.6047 	DATA 	Keypress: apostrophe
+2243.6046 	DATA 	Keypress: apostrophe
+2245.6046 	DATA 	Keypress: apostrophe
+2245.6380 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+2246.8446 	DATA 	Keypress: 6
+2247.6101 	DATA 	Keypress: apostrophe
+2251.6344 	DATA 	Keypress: apostrophe
+2251.6363 	DATA 	Keypress: apostrophe
+2251.6392 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+2253.6047 	DATA 	Keypress: apostrophe
+2255.6048 	DATA 	Keypress: apostrophe
+2257.6046 	DATA 	Keypress: apostrophe
+2257.6386 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+2259.6045 	DATA 	Keypress: apostrophe
+2261.6050 	DATA 	Keypress: apostrophe
+2263.6048 	DATA 	Keypress: apostrophe
+2263.6360 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach19.jpg'
+2265.6046 	DATA 	Keypress: apostrophe
+2267.6048 	DATA 	Keypress: apostrophe
+2269.6047 	DATA 	Keypress: apostrophe
+2269.6358 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach20.jpg'
+2271.6049 	DATA 	Keypress: apostrophe
+2273.5967 	DATA 	Keypress: apostrophe
+2275.5966 	DATA 	Keypress: apostrophe
+2275.6370 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach8.jpg'
+2277.5967 	DATA 	Keypress: apostrophe
+2279.5969 	DATA 	Keypress: apostrophe
+2281.5967 	DATA 	Keypress: apostrophe
+2281.6375 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach12.jpg'
+2283.6047 	DATA 	Keypress: apostrophe
+2285.6049 	DATA 	Keypress: apostrophe
+2287.6046 	DATA 	Keypress: apostrophe
+2287.6377 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach17.jpg'
+2289.6050 	DATA 	Keypress: apostrophe
+2291.6047 	DATA 	Keypress: apostrophe
+2293.5968 	DATA 	Keypress: apostrophe
+2293.6376 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach11.jpg'
+2295.6049 	DATA 	Keypress: apostrophe
+2297.6050 	DATA 	Keypress: apostrophe
+2299.6049 	DATA 	Keypress: apostrophe
+2299.6390 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+2301.6050 	DATA 	Keypress: apostrophe
+2303.6049 	DATA 	Keypress: apostrophe
+2305.6045 	DATA 	Keypress: apostrophe
+2305.6351 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach9.jpg'
+2307.6049 	DATA 	Keypress: apostrophe
+2309.6046 	DATA 	Keypress: apostrophe
+2311.6047 	DATA 	Keypress: apostrophe
+2311.6388 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+2313.6048 	DATA 	Keypress: apostrophe
+2315.6050 	DATA 	Keypress: apostrophe
+2317.6046 	DATA 	Keypress: apostrophe
+2317.6432 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+2319.5966 	DATA 	Keypress: apostrophe
+2321.5968 	DATA 	Keypress: apostrophe
+2323.5969 	DATA 	Keypress: apostrophe
+2323.6445 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+2325.5970 	DATA 	Keypress: apostrophe
+2327.5967 	DATA 	Keypress: apostrophe
+2329.5966 	DATA 	Keypress: apostrophe
+2329.6431 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo10.jpg'
+2330.6448 	DATA 	Keypress: 6
+2331.6101 	DATA 	Keypress: apostrophe
+2335.6327 	DATA 	Keypress: apostrophe
+2335.6346 	DATA 	Keypress: apostrophe
+2335.6375 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach1.jpg'
+2337.6049 	DATA 	Keypress: apostrophe
+2339.5969 	DATA 	Keypress: apostrophe
+2341.5970 	DATA 	Keypress: apostrophe
+2341.6356 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach7.jpg'
+2343.5966 	DATA 	Keypress: apostrophe
+2345.6051 	DATA 	Keypress: apostrophe
+2347.6050 	DATA 	Keypress: apostrophe
+2347.6391 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+2349.5490 	DATA 	Keypress: 6
+2349.6097 	DATA 	Keypress: apostrophe
+2353.6328 	DATA 	Keypress: apostrophe
+2353.6346 	DATA 	Keypress: apostrophe
+2353.6373 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach13.jpg'
+2355.6049 	DATA 	Keypress: apostrophe
+2357.6048 	DATA 	Keypress: apostrophe
+2359.6046 	DATA 	Keypress: apostrophe
+2359.6372 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+2361.6046 	DATA 	Keypress: apostrophe
+2363.6046 	DATA 	Keypress: apostrophe
+2365.6049 	DATA 	Keypress: apostrophe
+2365.6464 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo9.jpg'
+2366.5008 	DATA 	Keypress: 6
+2367.6102 	DATA 	Keypress: apostrophe
+2371.6327 	DATA 	Keypress: apostrophe
+2371.6344 	DATA 	Keypress: apostrophe
+2371.6382 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+2373.5968 	DATA 	Keypress: apostrophe
+2375.5969 	DATA 	Keypress: apostrophe
+2377.5968 	DATA 	Keypress: apostrophe
+2377.6407 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach9.jpg'
+2379.5966 	DATA 	Keypress: apostrophe
+2379.7164 	DATA 	Keypress: 6
+2383.6319 	DATA 	Keypress: apostrophe
+2383.6336 	DATA 	Keypress: apostrophe
+2383.6364 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach3.jpg'
+2385.5969 	DATA 	Keypress: apostrophe
+2387.6049 	DATA 	Keypress: apostrophe
+2389.5970 	DATA 	Keypress: apostrophe
+2389.6360 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach6.jpg'
+2391.5970 	DATA 	Keypress: apostrophe
+2393.5966 	DATA 	Keypress: apostrophe
+2395.5971 	DATA 	Keypress: apostrophe
+2395.6412 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo19.jpg'
+2396.7407 	DATA 	Keypress: 6
+2397.6102 	DATA 	Keypress: apostrophe
+2401.6341 	DATA 	Keypress: apostrophe
+2401.6357 	DATA 	Keypress: apostrophe
+2401.6385 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+2403.3730 	DATA 	Keypress: 6
+2403.6098 	DATA 	Keypress: apostrophe
+2407.6342 	DATA 	Keypress: apostrophe
+2407.6358 	DATA 	Keypress: apostrophe
+2407.6395 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+2409.6050 	DATA 	Keypress: apostrophe
+2411.6049 	DATA 	Keypress: apostrophe
+2413.6049 	DATA 	Keypress: apostrophe
+2413.6375 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach16.jpg'
+2415.6049 	DATA 	Keypress: apostrophe
+2417.6048 	DATA 	Keypress: apostrophe
+2419.6050 	DATA 	Keypress: apostrophe
+2419.6388 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+2421.5966 	DATA 	Keypress: apostrophe
+2423.5969 	DATA 	Keypress: apostrophe
+2425.5970 	DATA 	Keypress: apostrophe
+2425.6376 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+2427.5966 	DATA 	Keypress: apostrophe
+2429.5966 	DATA 	Keypress: apostrophe
+2431.5966 	DATA 	Keypress: apostrophe
+2431.6366 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach4.jpg'
+2433.5969 	DATA 	Keypress: apostrophe
+2435.5969 	DATA 	Keypress: apostrophe
+2437.5967 	DATA 	Keypress: apostrophe
+2437.6368 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+2439.5966 	DATA 	Keypress: apostrophe
+2441.5969 	DATA 	Keypress: apostrophe
+2443.6048 	DATA 	Keypress: apostrophe
+2443.6362 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+2445.6049 	DATA 	Keypress: apostrophe
+2447.5968 	DATA 	Keypress: apostrophe
+2449.5964 	DATA 	Keypress: apostrophe
+2449.6363 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach2.jpg'
+2451.5970 	DATA 	Keypress: apostrophe
+2453.5967 	DATA 	Keypress: apostrophe
+2455.6046 	DATA 	Keypress: apostrophe
+2455.6379 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+2457.6052 	DATA 	Keypress: apostrophe
+2459.6047 	DATA 	Keypress: apostrophe
+2461.6049 	DATA 	Keypress: apostrophe
+2461.6357 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach22.jpg'
+2463.6051 	DATA 	Keypress: apostrophe
+2465.6049 	DATA 	Keypress: apostrophe
+2467.6050 	DATA 	Keypress: apostrophe
+2467.6370 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+2469.6048 	DATA 	Keypress: apostrophe
+2471.6044 	DATA 	Keypress: apostrophe
+2473.6046 	DATA 	Keypress: apostrophe
+2473.6354 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach14.jpg'
+2475.5969 	DATA 	Keypress: apostrophe
+2477.6049 	DATA 	Keypress: apostrophe
+2479.5966 	DATA 	Keypress: apostrophe
+2479.6354 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach0.jpg'
+2481.5969 	DATA 	Keypress: apostrophe
+2483.5965 	DATA 	Keypress: apostrophe
+2485.5970 	DATA 	Keypress: apostrophe
+2485.6351 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach10.jpg'
+2487.5969 	DATA 	Keypress: apostrophe
+2487.7084 	DATA 	Keypress: 6
+2491.6309 	DATA 	Keypress: apostrophe
+2491.6327 	DATA 	Keypress: apostrophe
+2491.6364 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach23.jpg'
+2493.5967 	DATA 	Keypress: apostrophe
+2495.5967 	DATA 	Keypress: apostrophe
+2497.5968 	DATA 	Keypress: apostrophe
+2497.6368 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+2499.5969 	DATA 	Keypress: apostrophe
+2501.5968 	DATA 	Keypress: apostrophe
+2503.5967 	DATA 	Keypress: apostrophe
+2503.6399 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+2505.5970 	DATA 	Keypress: apostrophe
+2507.6048 	DATA 	Keypress: apostrophe
+2509.6046 	DATA 	Keypress: apostrophe
+2509.6375 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach15.jpg'
+2511.6051 	DATA 	Keypress: apostrophe
+2513.6046 	DATA 	Keypress: apostrophe
+2515.5970 	DATA 	Keypress: apostrophe
+2515.6356 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach5.jpg'
+2516.8048 	DATA 	Keypress: 6
+2517.6101 	DATA 	Keypress: apostrophe
+2521.6322 	DATA 	Keypress: apostrophe
+2521.6339 	DATA 	Keypress: apostrophe
+2521.6366 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+2523.6047 	DATA 	Keypress: apostrophe
+2525.5969 	DATA 	Keypress: apostrophe
+2527.5968 	DATA 	Keypress: apostrophe
+2527.6382 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach21.jpg'
+2529.0293 	DATA 	Keypress: 6
+2529.6102 	DATA 	Keypress: apostrophe
+2533.6334 	DATA 	Keypress: apostrophe
+2533.6352 	DATA 	Keypress: apostrophe
+2533.6380 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach11.jpg'
+2535.5969 	DATA 	Keypress: apostrophe
+2537.5969 	DATA 	Keypress: apostrophe
+2539.5969 	DATA 	Keypress: apostrophe
+2545.6097 	DATA 	Keypress: apostrophe
+2545.6112 	DATA 	Keypress: apostrophe
+2545.6328 	EXP 	round_start_text: height = 0.05000000000000001
+2545.6328 	EXP 	round_start_text: height = 0.05000000000000001
+2545.6328 	EXP 	round_start_text: text = 'Exposure6\n\nIdentify whether a picture is old or new\n\nIf the image is new,\npress the button under your index finger\n\nIf you have seen the image before,\ndo not press anything\n\nPress g to start.'
+2563.2531 	DATA 	Keypress: g
+2563.2592 	EXP 	round_start_text: height = 0.05000000000000001
+2563.2592 	EXP 	round_start_text: height = 0.05000000000000001
+2563.2592 	EXP 	round_start_text: text = 'Please press the button under your index finger'
+2564.5728 	DATA 	Keypress: 6
+2564.5787 	EXP 	round_start_text: height = 0.05000000000000001
+2564.5787 	EXP 	round_start_text: height = 0.05000000000000001
+2564.5787 	EXP 	round_start_text: text = 'Please wait while the scanner gets ready'
+2598.7810 	DATA 	Keypress: apostrophe
+2604.8103 	DATA 	Keypress: apostrophe
+2604.8122 	DATA 	Keypress: apostrophe
+2604.8132 	DATA 	Keypress: apostrophe
+2604.8162 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo18.jpg'
+2605.9329 	DATA 	Keypress: 6
+2606.7858 	DATA 	Keypress: apostrophe
+2610.8124 	DATA 	Keypress: apostrophe
+2610.8141 	DATA 	Keypress: apostrophe
+2610.8178 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo23.jpg'
+2611.9009 	DATA 	Keypress: 6
+2612.7859 	DATA 	Keypress: apostrophe
+2616.8144 	DATA 	Keypress: apostrophe
+2616.8161 	DATA 	Keypress: apostrophe
+2616.8188 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo14.jpg'
+2617.8369 	DATA 	Keypress: 6
+2618.7859 	DATA 	Keypress: apostrophe
+2622.8102 	DATA 	Keypress: apostrophe
+2622.8120 	DATA 	Keypress: apostrophe
+2622.8149 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+2624.7810 	DATA 	Keypress: apostrophe
+2626.7726 	DATA 	Keypress: apostrophe
+2628.7810 	DATA 	Keypress: apostrophe
+2628.8156 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+2630.7810 	DATA 	Keypress: apostrophe
+2632.7729 	DATA 	Keypress: apostrophe
+2634.7727 	DATA 	Keypress: apostrophe
+2634.8141 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+2636.7728 	DATA 	Keypress: apostrophe
+2638.7726 	DATA 	Keypress: apostrophe
+2640.7729 	DATA 	Keypress: apostrophe
+2640.8137 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+2642.7728 	DATA 	Keypress: apostrophe
+2644.7729 	DATA 	Keypress: apostrophe
+2646.7728 	DATA 	Keypress: apostrophe
+2646.8119 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach4.jpg'
+2648.7729 	DATA 	Keypress: apostrophe
+2650.7808 	DATA 	Keypress: apostrophe
+2652.7809 	DATA 	Keypress: apostrophe
+2652.8134 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+2654.7726 	DATA 	Keypress: apostrophe
+2656.7726 	DATA 	Keypress: apostrophe
+2658.7728 	DATA 	Keypress: apostrophe
+2658.8123 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+2660.5247 	DATA 	Keypress: 6
+2660.7859 	DATA 	Keypress: apostrophe
+2664.8104 	DATA 	Keypress: apostrophe
+2664.8123 	DATA 	Keypress: apostrophe
+2664.8153 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+2666.7806 	DATA 	Keypress: apostrophe
+2668.7810 	DATA 	Keypress: apostrophe
+2670.7809 	DATA 	Keypress: apostrophe
+2670.8131 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach15.jpg'
+2672.7808 	DATA 	Keypress: apostrophe
+2674.7808 	DATA 	Keypress: apostrophe
+2676.7806 	DATA 	Keypress: apostrophe
+2676.8131 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+2678.7810 	DATA 	Keypress: apostrophe
+2680.7729 	DATA 	Keypress: apostrophe
+2682.7729 	DATA 	Keypress: apostrophe
+2682.8125 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+2684.7729 	DATA 	Keypress: apostrophe
+2686.7726 	DATA 	Keypress: apostrophe
+2688.7726 	DATA 	Keypress: apostrophe
+2688.8138 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach17.jpg'
+2690.7728 	DATA 	Keypress: apostrophe
+2692.7728 	DATA 	Keypress: apostrophe
+2694.7729 	DATA 	Keypress: apostrophe
+2694.8109 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach10.jpg'
+2696.7727 	DATA 	Keypress: apostrophe
+2698.7728 	DATA 	Keypress: apostrophe
+2700.7809 	DATA 	Keypress: apostrophe
+2700.8137 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+2702.7728 	DATA 	Keypress: apostrophe
+2704.7728 	DATA 	Keypress: apostrophe
+2706.7728 	DATA 	Keypress: apostrophe
+2706.8115 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+2708.7728 	DATA 	Keypress: apostrophe
+2710.7728 	DATA 	Keypress: apostrophe
+2712.7809 	DATA 	Keypress: apostrophe
+2712.8120 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+2714.7808 	DATA 	Keypress: apostrophe
+2716.7807 	DATA 	Keypress: apostrophe
+2718.7808 	DATA 	Keypress: apostrophe
+2718.8139 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+2720.7809 	DATA 	Keypress: apostrophe
+2722.7809 	DATA 	Keypress: apostrophe
+2724.7809 	DATA 	Keypress: apostrophe
+2724.8110 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach22.jpg'
+2726.7810 	DATA 	Keypress: apostrophe
+2728.7808 	DATA 	Keypress: apostrophe
+2730.7729 	DATA 	Keypress: apostrophe
+2730.8150 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+2732.7809 	DATA 	Keypress: apostrophe
+2734.7728 	DATA 	Keypress: apostrophe
+2736.7729 	DATA 	Keypress: apostrophe
+2736.8113 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach5.jpg'
+2738.7729 	DATA 	Keypress: apostrophe
+2740.7728 	DATA 	Keypress: apostrophe
+2742.7729 	DATA 	Keypress: apostrophe
+2742.8115 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach0.jpg'
+2744.7729 	DATA 	Keypress: apostrophe
+2746.7730 	DATA 	Keypress: apostrophe
+2748.7729 	DATA 	Keypress: apostrophe
+2748.8109 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach21.jpg'
+2750.7729 	DATA 	Keypress: apostrophe
+2752.7729 	DATA 	Keypress: apostrophe
+2754.7730 	DATA 	Keypress: apostrophe
+2754.8147 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+2756.7809 	DATA 	Keypress: apostrophe
+2758.7728 	DATA 	Keypress: apostrophe
+2760.7730 	DATA 	Keypress: apostrophe
+2760.8112 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach7.jpg'
+2762.7729 	DATA 	Keypress: apostrophe
+2764.7729 	DATA 	Keypress: apostrophe
+2766.7727 	DATA 	Keypress: apostrophe
+2766.8122 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach6.jpg'
+2768.7809 	DATA 	Keypress: apostrophe
+2770.7809 	DATA 	Keypress: apostrophe
+2772.7809 	DATA 	Keypress: apostrophe
+2772.8125 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach1.jpg'
+2774.7808 	DATA 	Keypress: apostrophe
+2776.7808 	DATA 	Keypress: apostrophe
+2778.7728 	DATA 	Keypress: apostrophe
+2778.8115 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach3.jpg'
+2780.7728 	DATA 	Keypress: apostrophe
+2782.7730 	DATA 	Keypress: apostrophe
+2784.7730 	DATA 	Keypress: apostrophe
+2784.8217 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+2786.7727 	DATA 	Keypress: apostrophe
+2788.7730 	DATA 	Keypress: apostrophe
+2790.7728 	DATA 	Keypress: apostrophe
+2790.8204 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach16.jpg'
+2791.7169 	DATA 	Keypress: 6
+2792.7858 	DATA 	Keypress: apostrophe
+2796.8095 	DATA 	Keypress: apostrophe
+2796.8115 	DATA 	Keypress: apostrophe
+2796.8143 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+2798.7729 	DATA 	Keypress: apostrophe
+2800.7729 	DATA 	Keypress: apostrophe
+2802.7729 	DATA 	Keypress: apostrophe
+2802.8128 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach8.jpg'
+2804.7728 	DATA 	Keypress: apostrophe
+2806.7730 	DATA 	Keypress: apostrophe
+2808.7729 	DATA 	Keypress: apostrophe
+2808.8116 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach20.jpg'
+2810.7729 	DATA 	Keypress: apostrophe
+2812.7729 	DATA 	Keypress: apostrophe
+2814.7729 	DATA 	Keypress: apostrophe
+2814.8108 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach9.jpg'
+2816.7246 	DATA 	Keypress: 6
+2816.7855 	DATA 	Keypress: apostrophe
+2820.8099 	DATA 	Keypress: apostrophe
+2820.8115 	DATA 	Keypress: apostrophe
+2820.8152 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+2822.7730 	DATA 	Keypress: apostrophe
+2824.7806 	DATA 	Keypress: apostrophe
+2826.7811 	DATA 	Keypress: apostrophe
+2826.8204 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach11.jpg'
+2828.7806 	DATA 	Keypress: apostrophe
+2830.7806 	DATA 	Keypress: apostrophe
+2832.7809 	DATA 	Keypress: apostrophe
+2832.8147 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+2834.7729 	DATA 	Keypress: apostrophe
+2836.7728 	DATA 	Keypress: apostrophe
+2838.7729 	DATA 	Keypress: apostrophe
+2838.8106 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach23.jpg'
+2840.7729 	DATA 	Keypress: apostrophe
+2842.7729 	DATA 	Keypress: apostrophe
+2844.7728 	DATA 	Keypress: apostrophe
+2844.8135 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach12.jpg'
+2846.7726 	DATA 	Keypress: apostrophe
+2848.7730 	DATA 	Keypress: apostrophe
+2850.7729 	DATA 	Keypress: apostrophe
+2850.8128 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+2852.7727 	DATA 	Keypress: apostrophe
+2854.7729 	DATA 	Keypress: apostrophe
+2856.7730 	DATA 	Keypress: apostrophe
+2856.8116 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach19.jpg'
+2858.7727 	DATA 	Keypress: apostrophe
+2860.7728 	DATA 	Keypress: apostrophe
+2862.7726 	DATA 	Keypress: apostrophe
+2862.8120 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach18.jpg'
+2864.6289 	DATA 	Keypress: 6
+2864.7855 	DATA 	Keypress: apostrophe
+2868.8081 	DATA 	Keypress: apostrophe
+2868.8099 	DATA 	Keypress: apostrophe
+2868.8127 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach2.jpg'
+2870.7729 	DATA 	Keypress: apostrophe
+2872.7728 	DATA 	Keypress: apostrophe
+2874.7730 	DATA 	Keypress: apostrophe
+2874.8129 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+2876.7806 	DATA 	Keypress: apostrophe
+2878.7805 	DATA 	Keypress: apostrophe
+2880.7805 	DATA 	Keypress: apostrophe
+2880.8131 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach16.jpg'
+2882.7726 	DATA 	Keypress: apostrophe
+2884.7729 	DATA 	Keypress: apostrophe
+2886.7729 	DATA 	Keypress: apostrophe
+2886.8112 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach14.jpg'
+2888.7729 	DATA 	Keypress: apostrophe
+2890.7729 	DATA 	Keypress: apostrophe
+2892.7730 	DATA 	Keypress: apostrophe
+2892.8147 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+2894.7728 	DATA 	Keypress: apostrophe
+2896.7728 	DATA 	Keypress: apostrophe
+2898.7730 	DATA 	Keypress: apostrophe
+2898.8143 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+2900.7728 	DATA 	Keypress: apostrophe
+2902.7729 	DATA 	Keypress: apostrophe
+2904.7729 	DATA 	Keypress: apostrophe
+2904.8128 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach17.jpg'
+2906.7728 	DATA 	Keypress: apostrophe
+2908.7728 	DATA 	Keypress: apostrophe
+2910.7728 	DATA 	Keypress: apostrophe
+2910.8133 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+2912.7728 	DATA 	Keypress: apostrophe
+2914.7728 	DATA 	Keypress: apostrophe
+2916.7725 	DATA 	Keypress: apostrophe
+2916.8137 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach13.jpg'
+2918.7729 	DATA 	Keypress: apostrophe
+2920.7728 	DATA 	Keypress: apostrophe
+2922.7730 	DATA 	Keypress: apostrophe
+2922.8139 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach19.jpg'
+2924.7729 	DATA 	Keypress: apostrophe
+2926.7726 	DATA 	Keypress: apostrophe
+2928.7729 	DATA 	Keypress: apostrophe
+2934.7856 	DATA 	Keypress: apostrophe
+2934.7871 	DATA 	Keypress: apostrophe
+2934.8090 	EXP 	round_start_text: height = 0.05000000000000001
+2934.8090 	EXP 	round_start_text: height = 0.05000000000000001
+2934.8090 	EXP 	round_start_text: text = 'Exposure7\n\nIdentify whether a picture is old or new\n\nIf the image is new,\npress the button under your index finger\n\nIf you have seen the image before,\ndo not press anything\n\nPress g to start.'
+2947.4937 	DATA 	Keypress: g
+2947.4999 	EXP 	round_start_text: height = 0.05000000000000001
+2947.4999 	EXP 	round_start_text: height = 0.05000000000000001
+2947.4999 	EXP 	round_start_text: text = 'Please press the button under your index finger'
+2948.9649 	DATA 	Keypress: 6
+2948.9708 	EXP 	round_start_text: height = 0.05000000000000001
+2948.9708 	EXP 	round_start_text: height = 0.05000000000000001
+2948.9708 	EXP 	round_start_text: text = 'Please wait while the scanner gets ready'
+2980.9808 	DATA 	Keypress: apostrophe
+2987.0038 	DATA 	Keypress: apostrophe
+2987.0057 	DATA 	Keypress: apostrophe
+2987.0072 	DATA 	Keypress: apostrophe
+2987.0102 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach6.jpg'
+2988.9728 	DATA 	Keypress: apostrophe
+2990.9729 	DATA 	Keypress: apostrophe
+2992.9728 	DATA 	Keypress: apostrophe
+2993.0129 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach15.jpg'
+2994.9809 	DATA 	Keypress: apostrophe
+2996.9808 	DATA 	Keypress: apostrophe
+2998.9809 	DATA 	Keypress: apostrophe
+2999.0121 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach1.jpg'
+3000.9807 	DATA 	Keypress: apostrophe
+3002.9808 	DATA 	Keypress: apostrophe
+3004.9728 	DATA 	Keypress: apostrophe
+3005.0133 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach12.jpg'
+3006.9809 	DATA 	Keypress: apostrophe
+3008.9809 	DATA 	Keypress: apostrophe
+3010.9809 	DATA 	Keypress: apostrophe
+3011.0108 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach10.jpg'
+3012.9809 	DATA 	Keypress: apostrophe
+3014.9808 	DATA 	Keypress: apostrophe
+3016.9808 	DATA 	Keypress: apostrophe
+3017.0138 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+3018.9808 	DATA 	Keypress: apostrophe
+3020.9808 	DATA 	Keypress: apostrophe
+3022.9808 	DATA 	Keypress: apostrophe
+3023.0111 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach22.jpg'
+3024.9810 	DATA 	Keypress: apostrophe
+3026.9809 	DATA 	Keypress: apostrophe
+3028.9809 	DATA 	Keypress: apostrophe
+3029.0127 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+3030.1729 	DATA 	Keypress: 6
+3030.9858 	DATA 	Keypress: apostrophe
+3035.0075 	DATA 	Keypress: apostrophe
+3035.0092 	DATA 	Keypress: apostrophe
+3035.0127 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach7.jpg'
+3036.9810 	DATA 	Keypress: apostrophe
+3038.9809 	DATA 	Keypress: apostrophe
+3040.9730 	DATA 	Keypress: apostrophe
+3041.0129 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach11.jpg'
+3042.9729 	DATA 	Keypress: apostrophe
+3044.9729 	DATA 	Keypress: apostrophe
+3046.9809 	DATA 	Keypress: apostrophe
+3047.0115 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach3.jpg'
+3048.9809 	DATA 	Keypress: apostrophe
+3050.9729 	DATA 	Keypress: apostrophe
+3052.9729 	DATA 	Keypress: apostrophe
+3053.0138 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+3054.9728 	DATA 	Keypress: apostrophe
+3056.9808 	DATA 	Keypress: apostrophe
+3058.9808 	DATA 	Keypress: apostrophe
+3059.0121 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+3060.9809 	DATA 	Keypress: apostrophe
+3062.9809 	DATA 	Keypress: apostrophe
+3064.9809 	DATA 	Keypress: apostrophe
+3065.0144 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+3066.9810 	DATA 	Keypress: apostrophe
+3068.9808 	DATA 	Keypress: apostrophe
+3070.9809 	DATA 	Keypress: apostrophe
+3071.0149 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach10.jpg'
+3072.8529 	DATA 	Keypress: 6
+3072.9855 	DATA 	Keypress: apostrophe
+3077.0100 	DATA 	Keypress: apostrophe
+3077.0119 	DATA 	Keypress: apostrophe
+3077.0147 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+3078.9809 	DATA 	Keypress: apostrophe
+3080.9808 	DATA 	Keypress: apostrophe
+3082.9808 	DATA 	Keypress: apostrophe
+3083.0190 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+3084.9808 	DATA 	Keypress: apostrophe
+3086.9808 	DATA 	Keypress: apostrophe
+3088.9728 	DATA 	Keypress: apostrophe
+3089.0215 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach16.jpg'
+3090.9729 	DATA 	Keypress: apostrophe
+3092.9728 	DATA 	Keypress: apostrophe
+3094.9730 	DATA 	Keypress: apostrophe
+3095.0118 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach18.jpg'
+3096.4609 	DATA 	Keypress: 6
+3096.9859 	DATA 	Keypress: apostrophe
+3101.0098 	DATA 	Keypress: apostrophe
+3101.0117 	DATA 	Keypress: apostrophe
+3101.0146 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+3102.9808 	DATA 	Keypress: apostrophe
+3104.9808 	DATA 	Keypress: apostrophe
+3106.9808 	DATA 	Keypress: apostrophe
+3107.0134 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+3108.9728 	DATA 	Keypress: apostrophe
+3110.9729 	DATA 	Keypress: apostrophe
+3112.9729 	DATA 	Keypress: apostrophe
+3113.0122 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+3114.9809 	DATA 	Keypress: apostrophe
+3116.9810 	DATA 	Keypress: apostrophe
+3118.9809 	DATA 	Keypress: apostrophe
+3119.0128 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach17.jpg'
+3120.9808 	DATA 	Keypress: apostrophe
+3122.9809 	DATA 	Keypress: apostrophe
+3124.9807 	DATA 	Keypress: apostrophe
+3125.0119 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach2.jpg'
+3126.9809 	DATA 	Keypress: apostrophe
+3128.9809 	DATA 	Keypress: apostrophe
+3130.9808 	DATA 	Keypress: apostrophe
+3131.0115 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+3132.9808 	DATA 	Keypress: apostrophe
+3134.9810 	DATA 	Keypress: apostrophe
+3136.9809 	DATA 	Keypress: apostrophe
+3137.0156 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+3138.9729 	DATA 	Keypress: apostrophe
+3140.9727 	DATA 	Keypress: apostrophe
+3142.9728 	DATA 	Keypress: apostrophe
+3143.0106 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach9.jpg'
+3144.9729 	DATA 	Keypress: apostrophe
+3146.9728 	DATA 	Keypress: apostrophe
+3148.9728 	DATA 	Keypress: apostrophe
+3149.0179 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo20.jpg'
+3150.9729 	DATA 	Keypress: apostrophe
+3152.9727 	DATA 	Keypress: apostrophe
+3154.9727 	DATA 	Keypress: apostrophe
+3155.0109 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach21.jpg'
+3156.9728 	DATA 	Keypress: apostrophe
+3158.9807 	DATA 	Keypress: apostrophe
+3160.9808 	DATA 	Keypress: apostrophe
+3161.0141 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach18.jpg'
+3162.6049 	DATA 	Keypress: 6
+3162.9859 	DATA 	Keypress: apostrophe
+3167.0087 	DATA 	Keypress: apostrophe
+3167.0106 	DATA 	Keypress: apostrophe
+3167.0137 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+3168.9809 	DATA 	Keypress: apostrophe
+3170.9809 	DATA 	Keypress: apostrophe
+3172.9809 	DATA 	Keypress: apostrophe
+3173.0117 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach19.jpg'
+3174.9809 	DATA 	Keypress: apostrophe
+3176.9808 	DATA 	Keypress: apostrophe
+3178.9808 	DATA 	Keypress: apostrophe
+3179.0140 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+3180.9810 	DATA 	Keypress: apostrophe
+3182.9809 	DATA 	Keypress: apostrophe
+3184.9807 	DATA 	Keypress: apostrophe
+3185.0125 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach13.jpg'
+3186.9808 	DATA 	Keypress: apostrophe
+3188.9809 	DATA 	Keypress: apostrophe
+3190.9728 	DATA 	Keypress: apostrophe
+3191.0112 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach14.jpg'
+3192.9729 	DATA 	Keypress: apostrophe
+3194.9729 	DATA 	Keypress: apostrophe
+3196.9729 	DATA 	Keypress: apostrophe
+3197.0144 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+3198.9731 	DATA 	Keypress: apostrophe
+3200.9730 	DATA 	Keypress: apostrophe
+3202.9729 	DATA 	Keypress: apostrophe
+3203.0114 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach5.jpg'
+3204.9729 	DATA 	Keypress: apostrophe
+3206.9729 	DATA 	Keypress: apostrophe
+3208.9730 	DATA 	Keypress: apostrophe
+3209.0117 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach20.jpg'
+3210.9728 	DATA 	Keypress: apostrophe
+3212.9726 	DATA 	Keypress: apostrophe
+3214.9729 	DATA 	Keypress: apostrophe
+3215.0105 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach23.jpg'
+3216.9725 	DATA 	Keypress: apostrophe
+3218.9729 	DATA 	Keypress: apostrophe
+3220.9809 	DATA 	Keypress: apostrophe
+3221.0161 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-beach22.jpg'
+3222.5809 	DATA 	Keypress: 6
+3222.9859 	DATA 	Keypress: apostrophe
+3227.0124 	DATA 	Keypress: apostrophe
+3227.0141 	DATA 	Keypress: apostrophe
+3227.0177 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo4.jpg'
+3228.7650 	DATA 	Keypress: 6
+3228.9858 	DATA 	Keypress: apostrophe
+3233.0096 	DATA 	Keypress: apostrophe
+3233.0116 	DATA 	Keypress: apostrophe
+3233.0148 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+3234.9809 	DATA 	Keypress: apostrophe
+3236.9809 	DATA 	Keypress: apostrophe
+3238.9808 	DATA 	Keypress: apostrophe
+3239.0146 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+3240.9809 	DATA 	Keypress: apostrophe
+3242.9810 	DATA 	Keypress: apostrophe
+3244.9729 	DATA 	Keypress: apostrophe
+3245.0127 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach8.jpg'
+3246.9728 	DATA 	Keypress: apostrophe
+3248.9728 	DATA 	Keypress: apostrophe
+3250.9728 	DATA 	Keypress: apostrophe
+3251.0154 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+3252.9728 	DATA 	Keypress: apostrophe
+3254.9728 	DATA 	Keypress: apostrophe
+3256.9729 	DATA 	Keypress: apostrophe
+3257.0122 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach4.jpg'
+3258.9728 	DATA 	Keypress: apostrophe
+3260.9729 	DATA 	Keypress: apostrophe
+3262.9728 	DATA 	Keypress: apostrophe
+3263.0112 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach0.jpg'
+3264.9731 	DATA 	Keypress: apostrophe
+3266.9810 	DATA 	Keypress: apostrophe
+3268.9728 	DATA 	Keypress: apostrophe
+3269.0225 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/lure-gazebo6.jpg'
+3270.9731 	DATA 	Keypress: apostrophe
+3272.9729 	DATA 	Keypress: apostrophe
+3274.9728 	DATA 	Keypress: apostrophe
+3275.0140 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+3276.9729 	DATA 	Keypress: apostrophe
+3278.9810 	DATA 	Keypress: apostrophe
+3280.9807 	DATA 	Keypress: apostrophe
+3281.0134 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+3282.9809 	DATA 	Keypress: apostrophe
+3284.9809 	DATA 	Keypress: apostrophe
+3286.9808 	DATA 	Keypress: apostrophe
+3287.0122 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+3288.9808 	DATA 	Keypress: apostrophe
+3290.9808 	DATA 	Keypress: apostrophe
+3292.9809 	DATA 	Keypress: apostrophe
+3293.0144 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+3294.9730 	DATA 	Keypress: apostrophe
+3296.9729 	DATA 	Keypress: apostrophe
+3298.9809 	DATA 	Keypress: apostrophe
+3299.0149 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+3300.9729 	DATA 	Keypress: apostrophe
+3302.9729 	DATA 	Keypress: apostrophe
+3304.9730 	DATA 	Keypress: apostrophe
+3305.0123 	EXP 	route_img: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+3306.9729 	DATA 	Keypress: apostrophe
+3308.9731 	DATA 	Keypress: apostrophe
+3310.9730 	DATA 	Keypress: apostrophe
+3316.9855 	DATA 	Keypress: apostrophe
+3316.9872 	DATA 	Keypress: apostrophe
+3317.0023 	EXP 	round_start_text: height = 0.05000000000000001
+3317.0023 	EXP 	round_start_text: height = 0.05000000000000001
+3317.0023 	EXP 	round_start_text: text = 'End of Exposure.'
+3436.7812 	DATA 	Keypress: k
+3438.2937 	EXP 	window1: mouseVisible = True

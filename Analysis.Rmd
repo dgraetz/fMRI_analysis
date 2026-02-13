@@ -1,0 +1,1927 @@
+---
+title: "Post Test Analysis"
+output: html_document
+date: "2025-10-22"
+---
+
+# Setup and functions
+
+```{r}
+
+#*important: regress pc 1 out of pc2 for beaches and vice versa; and also for gazebos
+
+library(tidyverse)
+library(rio)
+library(purrr)
+library(lmerTest)
+
+old_subs <- c(14, 100:200)
+
+#helper function to get a data frame from all ROIs
+get_all_roi <- function(data, roi, spec){
+  
+  lapply(seq_along(data), function(x){
+    
+    if (length(data[[x]]$mats$fMRI[[roi]]) > 1){
+      
+      data[[x]]$mats$fMRI[[roi]][[spec]] %>%
+        mutate(ID = data[[x]]$subject)
+      
+    }
+  }) %>% 
+      bind_rows() %>%
+    mutate(ID = factor(as.numeric(ID)))
+  
+}
+
+logit2prob <- function(logit){
+  odds <- exp(logit)
+  prob <- odds / (1 + odds)
+  return(prob)
+}
+
+library(dplyr)
+library(rlang)
+
+
+
+
+
+```
+
+# read in data
+
+```{r}
+
+dfs <- list.files("helper_files/by_subject/", pattern = ".RDS", full.names = TRUE)
+
+data <- lapply(dfs, import)
+
+# This adds training info to all subjects (whether beach or gazebos where high/low training)
+
+for(i in 1:length(data)){
+  
+  if (length(data[[i]]$behav$train) > 1){
+    data[[i]]$behav$train_info <- data[[i]]$behav$train[[1]] %>% 
+      mutate(cat = gsub("[[:digit:]]+", "", scene)) %>%
+      group_by(cat) %>%
+      slice(1) %>%
+      select(cat, category) %>%
+      rename(training = category) %>%
+      mutate(ID = data[[i]]$subject$ID)
+  }
+  
+}
+
+sim <- readRDS("helper_files/sim.RDS")
+
+scene_levels <- c(paste0("beach", 0:23), paste0("gazebo", 0:23))
+
+tmp_sim <- sim %>%
+  mutate(cat1 = gsub("[[:digit:]]+", "", scene1),
+         cat2 = gsub("[[:digit:]]+", "", scene2)) %>%
+  filter(cat1 == cat2)
+
+beach_sim <- tmp_sim %>%
+  filter(cat1 == "beach")
+
+gaz_sim <- tmp_sim %>%
+  filter(cat1 == "gazebo")
+
+beach_pc1r <- residuals(lm(pc1 ~ pc2, beach_sim))
+beach_pc2r <- residuals(lm(pc2 ~ pc1, beach_sim))
+gaz_pc1r <- residuals(lm(pc1 ~ pc2, gaz_sim))
+gaz_pc2r <- residuals(lm(pc2 ~ pc1, gaz_sim))
+
+beach_sim$pc1_r <- beach_pc1r
+beach_sim$pc2_r <- beach_pc2r
+gaz_sim$pc1_r <- gaz_pc1r
+gaz_sim$pc2_r <- gaz_pc2r
+
+tmp_sim <- bind_rows(beach_sim, gaz_sim)
+sim <- left_join(sim, tmp_sim) %>%
+  relocate(scene1, scene2, cat1, cat2, pc1, pc2, pc1_r, pc2_r)
+
+
+df <- expand.grid(scene1 = scene_levels,
+                  scene2 = scene_levels) %>%
+  mutate(present_before = 0)
+
+for(i in 1:nrow(df)){
+  
+  idx <- which(df$scene2 == df$scene1[i] & df$scene1 == df$scene2[i])
+  if (idx > i){
+    df$present_before[idx] <- 1
+  }
+  
+}
+
+unique_pairs <- df %>%
+  filter(present_before == 0) %>%
+  mutate(cat1 = gsub("[[:digit:]]+", "", scene1),
+         cat2 = gsub("[[:digit:]]+", "", scene2),
+         scene1 = factor(scene1, levels = scene_levels),
+         scene2 = factor(scene2, levels = scene_levels))
+
+unique_pairs_same_cat <- unique_pairs %>%
+  filter(cat1 == cat2)
+
+rm(df)
+
+lower_tr <- function(unique_pairs, df){
+  left_join(unique_pairs, df) %>%
+    mutate(scene1 = factor(scene1, levels = scene_levels),
+           scene2 = factor(scene2, levels = scene_levels)) %>%
+    return()
+}
+
+id_info <- lapply(seq_along(data), function(x){
+  
+  if(length(data[[x]]$behav$train_info) > 0){
+    data[[x]]$behav$train_info 
+  }
+  
+}) %>% 
+  bind_rows() %>%
+  mutate(ID = factor(as.numeric(ID)),
+         is_old = ifelse(ID %in% old_subs, 1, 0) %>% factor(),
+         training = factor(training, levels = c("low", "high"))) %>%
+  group_by(ID) %>%
+  mutate(high_training_cat = cat[training == "high"],
+         high_training_cat_contr = ifelse(high_training_cat == "beach", -0.5, 0.5)) %>%
+  ungroup()
+
+
+brain_sim <- get_all_roi(data, "evc", "evc_all") %>%
+  select(-M_z) %>%
+  rename(evc = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ppa", "ppa_all")) %>%
+  select(-M_z) %>%
+  rename(ppa = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca23dg", "ca23dg_all")) %>%
+  select(-M_z) %>%
+  rename(ca23dg = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca23dg_body", "ca23dg_body_all")) %>%
+  select(-M_z) %>%
+  rename(ca23dg_body = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca1", "ca1_all")) %>%
+  select(-M_z) %>%
+  rename(ca1 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca1_body", "ca1_body_all")) %>%
+  select(-M_z) %>%
+  rename(ca1_body = M_z_baselined) %>% 
+  mutate(ID = factor(ID)) %>%
+  relocate(ID)
+
+```
+
+# All matrices
+
+```{r}
+
+brain_sim_long <- brain_sim %>%
+  lower_tr(unique_pairs, .) %>%
+  mutate(sgroup = ifelse(as.numeric(ID)%%2, 1, 0),
+         scene1 = factor(scene1, levels = scene_levels),
+         scene2 = factor(scene2, levels = scene_levels)) %>%
+  filter(cat1 == cat2) %>%
+  pivot_longer(cols = c(evc, ppa, ca1, ca1_body, ca23dg, ca23dg_body), names_to = "roi", values_to = "sim") %>%
+  left_join(id_info %>%
+              select(ID, cat, training, is_old, high_training_cat, high_training_cat_contr),
+            by = c("ID" = "ID",
+                   "cat1" = "cat"))
+
+brain_sim_agg <- brain_sim_long %>%
+  group_by(is_old, training, high_training_cat, scene1, scene2, roi) %>%
+  summarize(sim = mean(sim)) %>% 
+  group_by(is_old, training, scene1, scene2, roi) %>%
+  summarize(sim = mean(sim))
+
+
+ggplot(brain_sim_agg, aes(x = scene1, y = scene2)) +
+  geom_tile(aes(fill = sim)) +
+  scale_fill_gradient2(midpoint = 0, low = "red", high = "blue")+
+  facet_grid(is_old~roi) +
+  theme_classic()+
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+brain_sim_agg %>%
+  filter(roi == "evc") %>%
+  ggplot(aes(x = scene1, y = scene2, fill = sim))+
+  geom_tile()
+
+
+brain_sim_agg %>%
+  pivot_wider(id_cols = c(training, is_old, scene1, scene2), names_from = roi, values_from = sim) %>%
+  group_by(training, is_old) %>%
+  summarize(cor_evc_ppa = cor(evc, ppa),
+            cor_evc_ca1_body = cor(evc, ca1_body),
+            cor_evc_ca23dg_body = cor(evc, ca23dg_body),
+            cor_ppa_ca1_body = cor(ppa, ca1_body),
+            cor_ppa_ca23dg_body = cor(ppa, ca23dg_body),
+            cor_ca1_body_ca23dg_body = cor(ca1_body, ca23dg_body))
+
+```
+
+
+# Post - Test Analyses
+
+
+```{r}
+post_behav <- lapply(data, function(x){
+  return(x$behav$post)
+})%>%
+  bind_rows() %>%
+  rename(ID = sub) %>%
+  mutate(ID = factor(ID),
+         cat = gsub("[[:digit:]]+", "", scene),
+         confused = 1-correct) %>%
+  left_join(id_info)
+
+
+post_behav_ID <- post_behav %>%
+  group_by(ID, is_old, training, high_training_cat) %>%
+  summarize(confused = mean(confused))
+
+post_behav_agg <- post_behav_ID %>%
+  group_by(is_old, training) %>%
+  summarize(confused_M = mean(confused),
+            confused_SD = sd(confused),
+            N = n(),
+            confused_SE = confused_SD/sqrt(N))
+
+ggplot(post_behav_agg, aes(x = training, y = confused_M, color = is_old, group = is_old)) +
+  geom_point()+
+  geom_line()+
+  geom_errorbar(aes(ymin = confused_M-confused_SE, ymax = confused_M+confused_SE), width = 0)+
+  scale_color_discrete(name = "age",
+                       labels = c("0" = "young",
+                                  "1" = "old"))+
+  labs(x = "Training",
+       y = "P(confused)")+
+  theme_classic()
+
+glmer(confused ~ is_old * (training + high_training_cat_contr) + (training|ID), family = "binomial", post_behav) %>% summary()
+
+```
+
+
+
+## Getting the data & Plot
+
+```{r}
+
+# Get the confusion matrix for all subjects
+
+post_confusion <- lapply(data, function(x){
+  return(x$mats$post$confusion)
+}) %>%
+  bind_rows() %>%
+  lower_tr(unique_pairs, .) %>%
+  filter(cat1 == cat2) %>%
+  filter(scene1 != scene2) %>%
+  mutate(cat1 = str_extract(scene1, "[[:alpha:]]+"),
+         cat2 = str_extract(scene2, "[[:alpha:]]+"),
+         ID = factor(ID)) %>%
+  left_join(id_info, by = c("ID" = "ID",
+                            "cat1" = "cat"))
+
+```
+
+
+# Can we predict the average post confusion matrix from similarity scores?
+high_training_cat_contr coded -0.5/0.5
+```{r}
+plot_scene_labels <- c(paste0("beach", seq(1, 23, by = 3)),
+            paste0("gazebo", seq(1, 23, by = 3)))
+
+#average matrix
+post_confusion_agg <- post_confusion %>%
+  group_by(is_old, high_training_cat, high_training_cat_contr, training, scene1, scene2) %>%
+  summarize(confused = mean(confused))
+
+#get add in the similarity scores, get only the lower triangle
+post_confusion_agg_w_sim <- left_join(post_confusion_agg, sim) %>%
+  lower_tr(unique_pairs_same_cat, .) %>%
+  filter(scene1 != scene2)
+
+ggplot(post_confusion_agg_w_sim, aes(x = scene1, y = scene2))+
+  geom_tile(aes(fill = confused))+
+  facet_grid(is_old~training, labeller = labeller(is_old = c("0" = "young",
+                                                                "1" = "old")))+
+  scale_x_discrete(breaks = plot_scene_labels)+
+  scale_y_discrete(breaks = plot_scene_labels)+
+  labs(title = "Average Confusion by training and age")+
+  theme_classic()+
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+
+ggplot(post_confusion_agg_w_sim %>% filter(is_old == 0 & training == "low"), aes(x = scene1, y = scene2))+
+  geom_tile(aes(fill = confused))+
+  # facet_grid(is_old~training, labeller = labeller(is_old = c("0" = "young",
+  #                                                               "1" = "old")))+
+  scale_x_discrete(breaks = plot_scene_labels)+
+  scale_y_discrete(breaks = plot_scene_labels)+
+  labs(title = "Average Confusion by training and age")+
+  theme_classic()+
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+## Model for entire matrix by training
+
+```{r}
+
+post_agg_model <- lm(confused ~ pc1_r * pc2_r * training * is_old * high_training_cat_contr, post_confusion_agg_w_sim)
+
+summary(post_agg_model)
+
+
+```
+
+## Trial Models
+
+```{r}
+brain_all <- get_all_roi(data, "evc", "evc_all") %>%
+  select(-M_z) %>%
+  rename(evc = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "evc", "evc_5678")) %>%
+  select(-M_z) %>%
+  rename(evc_5678 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "evc", "evc_78")) %>%
+  select(-M_z) %>%
+  rename(evc_78 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ppa", "ppa_all")) %>%
+  select(-M_z) %>%
+  rename(ppa = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ppa", "ppa_5678"))%>%
+  select(-M_z) %>%
+  rename(ppa_5678 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ppa", "ppa_78"))%>%
+  select(-M_z) %>%
+  rename(ppa_78 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca23dg", "ca23dg_all")) %>%
+  select(-M_z) %>%
+  rename(ca23dg = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca23dg", "ca23dg_5678")) %>%
+  select(-M_z) %>%
+  rename(ca23dg_5678 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca23dg", "ca23dg_78")) %>%
+  select(-M_z) %>%
+  rename(ca23dg_78 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca23dg_body", "ca23dg_body_all")) %>%
+  select(-M_z) %>%
+  rename(ca23dg_body = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca23dg_body", "ca23dg_body_5678")) %>%
+  select(-M_z) %>%
+  rename(ca23dg_body_5678 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca23dg_body", "ca23dg_body_78")) %>%
+  select(-M_z) %>%
+  rename(ca23dg_body_78 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca1", "ca1_all")) %>%
+  select(-M_z) %>%
+  rename(ca1 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca1", "ca1_5678")) %>%
+  select(-M_z) %>%
+  rename(ca1_5678 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca1", "ca1_78")) %>%
+  select(-M_z) %>%
+  rename(ca1_78 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca1_body", "ca1_body_all")) %>%
+  select(-M_z) %>%
+  rename(ca1_body = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca1_body", "ca1_body_5678")) %>%
+  select(-M_z) %>%
+  rename(ca1_body_5678 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca1_body", "ca1_body_78")) %>%
+  select(-M_z) %>%
+  rename(ca1_body_78 = M_z_baselined) %>% 
+  mutate(ID = factor(ID), .before = scene1)
+
+
+avg_similarity <- brain_all %>%
+  filter(cat1 == cat2 & scene1 != scene2) %>%
+  left_join(., sim) %>%
+  relocate(ID) %>%
+  group_by(ID, scene1) %>% 
+  summarize(avg_sim_evc = mean(evc),
+            avg_sim_evc_5678 = mean(evc_5678),
+            avg_sim_evc_78 = mean(evc_78),
+            avg_sim_ppa = mean(ppa),
+            avg_sim_ppa_5678 = mean(ppa_5678),
+            avg_sim_ppa_78 = mean(ppa_78),
+            avg_sim_ca1 = mean(ca1),
+            avg_sim_ca1_5678 = mean(ca1_5678),
+            avg_sim_ca1_78 = mean(ca1_78),
+            avg_sim_ca1_body = mean(ca1_body),
+            avg_sim_ca1_body_5678 = mean(ca1_body_5678),
+            avg_sim_ca1_body_78 = mean(ca1_body_78),
+            avg_sim_ca23dg = mean(ca23dg),
+            avg_sim_ca23dg_5678 = mean(ca23dg_5678),
+            avg_sim_ca23dg_78 = mean(ca23dg_78),
+            avg_sim_ca23dg_body = mean(ca23dg_body),
+            avg_sim_ca23dg_body_5678 = mean(ca23dg_body_5678),
+            avg_sim_ca23dg_body_78 = mean(ca23dg_body_78),
+            avg_sim_pc1_r = mean(pc1_r),
+            avg_sim_pc2_r = mean(pc2_r),
+            avg_sim_pc1_r = mean(pc1_r),
+            avg_sim_pc2_r = mean(pc2_r))
+
+post_behav2 <- left_join(post_behav, avg_similarity, by = c("ID" = "ID",
+                                                            "scene" = "scene1")) %>%
+  mutate(is_old_eff = case_when(is_old == 0 ~ -0.5,
+                                      is_old == 1 ~ 0.5))
+
+```
+
+### Modeling confusion from training and age
+
+```{r}
+#regular behavioral model
+post_model_no_sim <- glmer(confused ~ is_old * (training + high_training_cat_contr) + (training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa"),
+                           post_behav2)
+
+saveRDS(post_model_no_sim, "models/post_model_no_sim.RDS")
+post_model_no_sim <- readRDS("models/post_model_no_sim.RDS")
+summary(post_model_no_sim)
+```
+
+### Introducing average EVC similarity
+
+```{r}
+#introducing average evc similarity
+post_model_evc <- glmer(confused ~ avg_sim_evc * training * is_old * high_training_cat_contr + (avg_sim_evc + training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa",
+                                                  optCtrl = list(maxfun = 1e5)),
+                           post_behav2)
+
+saveRDS(post_model_evc, "models/post_model_evc.RDS")
+post_model_evc <- readRDS("models/post_model_evc.RDS")
+summary(post_model_evc)
+
+emmeans::emmeans(post_model_evc, ~ avg_sim_evc * training * is_old * high_training_cat_contr, type = "response",
+                 at = list(avg_sim_evc = seq(min(post_behav2$avg_sim_evc),
+                                             max(post_behav2$avg_sim_evc),
+                                             by = 0.01),
+                           high_training_cat_contr = 0)) %>%
+  as.data.frame()%>%
+  ggplot(aes(x = avg_sim_evc, y = prob, group = training))+
+  geom_ribbon(aes(ymin = asymp.LCL, ymax = asymp.UCL), fill = "grey", alpha = 0.5)+
+  geom_line(aes(color = training))+
+  facet_wrap(~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                     "1" = "old")))+
+  labs(x = "Average EVC similarity to other items",
+       y = "P confusion")+
+  theme_classic()
+
+
+#random effects training OR avg_sim_evc works
+post_model_evc_simple <- glmer(confused ~ avg_sim_evc * training * high_training_cat_contr * is_old + (avg_sim_evc|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa",
+                                                  optCtrl = list(maxfun = 1e5)),
+                           post_behav2)
+
+saveRDS(post_model_evc_simple, "models/post_model_evc_simple.RDS")
+post_model_evc_simple <- readRDS("models/post_model_evc_simple.RDS")
+summary(post_model_evc_simple)
+
+
+
+# Effect coded age:
+post_model_evc_eff <- glmer(confused ~ avg_sim_evc * training * is_old_eff * high_training_cat_contr + (avg_sim_evc + training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa"),
+                           post_behav2)
+
+saveRDS(post_model_evc_eff, "models/post_model_evc_eff.RDS")
+post_model_evc_eff <- readRDS("models/post_model_evc_eff.RDS")
+summary(post_model_evc_eff)
+
+post_model_evc_eff_simple <- glmer(confused ~ avg_sim_evc * training * is_old_eff * high_training_cat_contr + (avg_sim_evc + training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa",
+                                                  optCtrl = list(maxfun = 1e5)),
+                           post_behav2)
+
+saveRDS(post_model_evc_eff_simple, "models/post_model_evc_eff_simple.RDS")
+post_model_evc_eff_simple <- readRDS("models/post_model_evc_eff_simple.RDS")
+summary(post_model_evc_eff_simple)
+```
+
+### using CA23DG Body instead
+
+```{r}
+#introducing average ca23dg similarity
+post_model_ca23dg <- glmer(confused ~ avg_sim_ca23dg_body * training * is_old * high_training_cat_contr + (avg_sim_ca23dg_body + training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa",
+                                                  optCtrl = list(maxfun = 1e5)),
+                           post_behav2)
+
+saveRDS(post_model_ca23dg, "models/post_model_ca23dg.RDS")
+post_model_ca23dg <- readRDS("models/post_model_ca23dg.RDS")
+summary(post_model_ca23dg)
+
+emmeans::emmeans(post_model_ca23dg, ~ avg_sim_ca23dg_body * training * is_old * high_training_cat_contr, type = "response",
+                 at = list(avg_sim_ca23dg_body = seq(min(post_behav2$avg_sim_ca23dg_body),
+                                             max(post_behav2$avg_sim_ca23dg_body),
+                                             by = 0.01),
+                           high_training_cat_contr = 0)) %>%
+  as.data.frame()%>%
+  ggplot(aes(x = avg_sim_ca23dg_body, y = prob, group = training))+
+  geom_ribbon(aes(ymin = asymp.LCL, ymax = asymp.UCL), fill = "grey", alpha = 0.5)+
+  geom_line(aes(color = training))+
+  facet_wrap(~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                     "1" = "old")))+
+  labs(x = "Average CA23DG similarity to other items",
+       y = "P confusion")+
+  theme_classic()
+
+
+post_model_ca23dg_simple <- glmer(confused ~ avg_sim_ca23dg_body * training * is_old * high_training_cat_contr + (training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa",
+                                                  optCtrl = list(maxfun = 1e5)),
+                           post_behav2)
+
+
+saveRDS(post_model_ca23dg_simple, "models/post_model_ca23dg_simple.RDS")
+post_model_ca23dg_simple <- readRDS("models/post_model_ca23dg_simple.RDS")
+summary(post_model_ca23dg_simple)
+
+
+
+post_model_ca23dg_eff <- glmer(confused ~ avg_sim_ca23dg_body * training * is_old_eff * high_training_cat_contr + (avg_sim_ca23dg_body + training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa",
+                                                  optCtrl = list(maxfun = 1e5)),
+                           post_behav2)
+
+saveRDS(post_model_ca23dg_eff, "models/post_model_ca23dg_eff.RDS")
+post_model_ca23dg_eff <- readRDS("models/post_model_ca23dg_eff.RDS")
+summary(post_model_ca23dg_eff)
+
+emmeans::emmeans(post_model_ca23dg_eff, ~ avg_sim_ca23dg_body * training * is_old_eff * high_training_cat_contr, type = "response",
+                 at = list(avg_sim_ca23dg_body = seq(min(post_behav2$avg_sim_ca23dg_body),
+                                             max(post_behav2$avg_sim_ca23dg_body),
+                                             by = 0.01),
+                           high_training_cat_contr = 0)) %>%
+  as.data.frame()%>%
+  ggplot(aes(x = avg_sim_ca23dg_body, y = prob, group = training))+
+  geom_ribbon(aes(ymin = asymp.LCL, ymax = asymp.UCL), fill = "grey", alpha = 0.5)+
+  geom_line(aes(color = training))+
+  facet_wrap(~is_old_eff, labeller = labeller(is_old = c("0" = "young",
+                                                     "1" = "old")))+
+  labs(x = "Average CA23DG similarity to other items",
+       y = "P confusion")+
+  theme_classic()
+
+
+
+post_model_ca23dg_simple_eff <- glmer(confused ~ avg_sim_ca23dg_body * training * is_old_eff * high_training_cat_contr + (training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa",
+                                                  optCtrl = list(maxfun = 1e5)),
+                           post_behav2)
+
+
+saveRDS(post_model_ca23dg_simple_eff, "models/post_model_ca23dg_simple_eff.RDS")
+post_model_ca23dg_simple_eff <- readRDS("models/post_model_ca23dg_simple_eff.RDS")
+summary(post_model_ca23dg_simple_eff)
+
+```
+
+### CA23DG, but controlling for EVC similarity
+
+```{r}
+
+#controlling for evc similarity
+post_model_ca23dg_evc <- glmer(confused ~ avg_sim_ca23dg_body * training * avg_sim_evc * is_old * high_training_cat_contr + (avg_sim_evc + avg_sim_ca23dg_body + training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa",
+                                                  optCtrl = list(maxfun = 1e5)),
+                           post_behav2)
+
+saveRDS(post_model_ca23dg_evc, "models/post_model_ca23dg_evc.RDS")
+post_model_ca23dg_evc <- readRDS("models/post_model_ca23dg_evc.RDS")
+summary(post_model_ca23dg_evc)
+
+
+post_model_ca23dg_evc_eff <- glmer(confused ~ avg_sim_ca23dg_body * training * avg_sim_evc * is_old_eff * high_training_cat_contr + (avg_sim_evc + avg_sim_ca23dg_body + training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa",
+                                                  optCtrl = list(maxfun = 1e5)),
+                           post_behav2)
+
+saveRDS(post_model_ca23dg_evc_eff, "models/post_model_ca23dg_evc_eff.RDS")
+post_model_ca23dg_evc_eff <- readRDS("models/post_model_ca23dg_evc_eff.RDS")
+summary(post_model_ca23dg_evc_eff)
+
+
+post_model_ca23dg_evc_simple_eff <- glmer(confused ~ avg_sim_ca23dg_body * training * avg_sim_evc * is_old_eff * high_training_cat_contr + (training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa",
+                                                  optCtrl = list(maxfun = 1e5)),
+                           post_behav2)
+
+saveRDS(post_model_ca23dg_evc_simple_eff, "models/post_model_ca23dg_evc_simple_eff.RDS")
+post_model_ca23dg_evc_simple_eff <- readRDS("models/post_model_ca23dg_evc_simple_eff.RDS")
+summary(post_model_ca23dg_evc_simple_eff)
+
+
+emmeans::emmeans(post_model_ca23dg_evc_simple_eff, ~ avg_sim_ca23dg_body * avg_sim_evc * training * is_old_eff * high_training_cat_contr, type = "response",
+                 at = list(avg_sim_ca23dg_body = seq(min(post_behav2$avg_sim_ca23dg_body),
+                                             max(post_behav2$avg_sim_ca23dg_body),
+                                             by = 0.01),
+                           high_training_cat_contr = 0,
+                           avg_sim_evc = quantile(post_behav2$avg_sim_evc, c(0.3, 0.5, 0.7)))) %>%
+  as.data.frame()%>%
+  ggplot(aes(x = avg_sim_ca23dg_body, y = prob, group = training))+
+  geom_ribbon(aes(ymin = asymp.LCL, ymax = asymp.UCL), fill = "grey", alpha = 0.5)+
+  geom_line(aes(color = training))+
+  facet_grid(avg_sim_evc~is_old_eff, labeller = labeller(is_old_eff = c("-0.5" = "young",
+                                                     "0.5" = "old")))+
+  labs(x = "Average CA23DG similarity to other items",
+       y = "P confusion")+
+  theme_classic()
+
+
+emmeans::emmeans(post_model_ca23dg_evc_simple_eff, ~ avg_sim_ca23dg_body * avg_sim_evc * training * is_old_eff * high_training_cat_contr, type = "response",
+                 at = list(avg_sim_ca23dg_body = seq(min(post_behav2$avg_sim_ca23dg_body),
+                                             max(post_behav2$avg_sim_ca23dg_body),
+                                             by = 0.01),
+                           high_training_cat_contr = 0,
+                           training = c("low", "high"),
+                           is_old_eff = 0,
+                           avg_sim_evc = quantile(post_behav2$avg_sim_evc, c(0.3, 0.5, 0.7)))) %>%
+  as.data.frame()%>%
+  mutate(avg_sim_evc_label = case_when(avg_sim_evc == quantile(post_behav2$avg_sim_evc, 0.3) ~ "EVC similarity low",
+                                       avg_sim_evc == quantile(post_behav2$avg_sim_evc, 0.5) ~ "EVC similarity medium",
+                                       avg_sim_evc == quantile(post_behav2$avg_sim_evc, 0.7) ~ "EVC similarity high") %>%
+           factor(levels = c("EVC similarity low", "EVC similarity medium", "EVC similarity high"))) %>%
+  ggplot(aes(x = avg_sim_ca23dg_body, y = prob, group = training))+
+  geom_ribbon(aes(ymin = asymp.LCL, ymax = asymp.UCL), fill = "grey", alpha = 0.5)+
+  geom_line(aes(color = training))+
+  facet_grid(~avg_sim_evc_label, labeller = labeller(is_old_eff = c("-0.5" = "young",
+                                                     "0.5" = "old")))+
+  labs(x = "Average CA23DG similarity to other items",
+       y = "P confusion")+
+  theme_classic()
+
+
+
+
+```
+
+
+### CA23DG, but controlling for PCs
+
+```{r}
+#controlling for pc1 similarity
+post_model_ca23dg_pc <- glmer(confused ~ avg_sim_ca23dg_body * training * (avg_sim_pc1_r + avg_sim_pc2_r) * is_old * high_training_cat_contr + (avg_sim_pc1_r + avg_sim_pc2_r + avg_sim_ca23dg_body + training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa",
+                                                  optCtrl = list(maxfun = 1e5)),
+                           post_behav2)
+
+saveRDS(post_model_ca23dg_pc, "models/post_model_ca23dg_pc.RDS")
+post_model_ca23dg_pc <- readRDS("models/post_model_ca23dg_pc.RDS")
+summary(post_model_ca23dg_pc)
+
+
+emmeans::emmeans(post_model_ca23dg_pc, ~ avg_sim_ca23dg_body * training * (avg_sim_pc1_r + avg_sim_pc2_r) * is_old * high_training_cat_contr, type = "response",
+                 at = list(avg_sim_ca23dg_body = seq(min(post_behav2$avg_sim_ca23dg_body),
+                                             max(post_behav2$avg_sim_ca23dg_body),
+                                             by = 0.01),
+                           avg_sim_pc1_r = median(post_behav2$avg_sim_pc1_r),
+                           avg_sim_pc2_r = median(post_behav2$avg_sim_pc2_r),
+                           high_training_cat_contr = 0)) %>%
+  as.data.frame()%>%
+  ggplot(aes(x = avg_sim_ca23dg_body, y = prob, group = training))+
+  geom_ribbon(aes(ymin = asymp.LCL, ymax = asymp.UCL), fill = "grey", alpha = 0.5)+
+  geom_line(aes(color = training))+
+  facet_wrap(~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                     "1" = "old")))+
+  labs(title = "at median PC1 and PC2 similarity",
+       x = "Average CA23DG similarity to other items",
+       y = "P confusion")+
+  theme_classic()
+
+
+
+post_model_ca23dg_pc_simple <- glmer(confused ~ avg_sim_ca23dg_body * training * (avg_sim_pc1_r + avg_sim_pc2_r) * is_old * high_training_cat_contr + (1|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa",
+                                                  optCtrl = list(maxfun = 1e5)),
+                           post_behav2)
+
+saveRDS(post_model_ca23dg_pc_simple, "models/post_model_ca23dg_pc_simple.RDS")
+post_model_ca23dg_pc_simple <- readRDS("models/post_model_ca23dg_pc_simple.RDS")
+summary(post_model_ca23dg_pc_simple)
+```
+
+
+
+### Testing the last 4 runs
+
+#### CA23DG only
+```{r}
+#by ca23dg similarity
+post_model_ca23dg_5678 <- glmer(confused ~ avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr + (avg_sim_ca23dg_body_5678 + training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa"),
+                           post_behav2)
+
+saveRDS(post_model_ca23dg_5678, "models/post_model_ca23dg_5678.RDS")
+post_model_ca23dg_5678 <- readRDS("models/post_model_ca23dg_5678.RDS")
+summary(post_model_ca23dg_5678)
+
+emmeans::emmeans(post_model_ca23dg_5678, ~ avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr, type = "response",
+                 at = list(avg_sim_ca23dg_body_5678 = seq(min(post_behav2$avg_sim_ca23dg_body_5678),
+                                             max(post_behav2$avg_sim_ca23dg_body_5678),
+                                             by = 0.01),
+                           high_training_cat_contr = 0)) %>%
+  as.data.frame()%>%
+  ggplot(aes(x = avg_sim_ca23dg_body_5678, y = prob, group = training))+
+  geom_ribbon(aes(ymin = asymp.LCL, ymax = asymp.UCL), fill = "grey", alpha = 0.5)+
+  geom_line(aes(color = training))+
+  facet_wrap(~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                     "1" = "old")))+
+  labs(x = "Average CA23DG similarity to other items",
+       y = "P confusion")+
+  theme_classic()
+
+
+
+post_model_ca23dg_5678_eff <- glmer(confused ~ avg_sim_ca23dg_body_5678 * training * is_old_eff * high_training_cat_contr + (avg_sim_ca23dg_body_5678 + training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa"),
+                           post_behav2)
+
+saveRDS(post_model_ca23dg_5678_eff, "models/post_model_ca23dg_5678_eff.RDS")
+post_model_ca23dg_5678_eff <- readRDS("models/post_model_ca23dg_5678_eff.RDS")
+summary(post_model_ca23dg_5678_eff)
+
+
+emmeans::emmeans(post_model_ca23dg_5678_eff, ~ avg_sim_ca23dg_body_5678 * training * is_old_eff * high_training_cat_contr, type = "response",
+                 at = list(avg_sim_ca23dg_body_5678 = seq(min(post_behav2$avg_sim_ca23dg_body_5678),
+                                             max(post_behav2$avg_sim_ca23dg_body_5678),
+                                             by = 0.01),
+                           high_training_cat_contr = 0)) %>%
+  as.data.frame()%>%
+  ggplot(aes(x = avg_sim_ca23dg_body_5678, y = prob, group = training))+
+  geom_ribbon(aes(ymin = asymp.LCL, ymax = asymp.UCL), fill = "grey", alpha = 0.5)+
+  geom_line(aes(color = training))+
+  facet_wrap(~is_old_eff, labeller = labeller(is_old_eff = c("-0.5" = "young",
+                                                     "0.5" = "old")))+
+  labs(x = "Average CA23DG similarity to other items",
+       y = "P confusion")+
+  theme_classic()
+
+
+
+```
+
+#### CA23DG and EVC
+
+```{r}
+post_model_ca23dg_body_evc_5678 <- glmer(confused ~ avg_sim_evc_5678 * avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr + (training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa",
+                                                  optCtrl = list(maxfun = 1e5)),
+                           post_behav2)
+
+saveRDS(post_model_ca23dg_body_evc_5678, "models/post_model_ca23dg_body_evc_5678.RDS")
+post_model_ca23dg_body_evc_5678 <- readRDS("models/post_model_ca23dg_body_evc_5678.RDS")
+summary(post_model_ca23dg_body_evc_5678)
+
+
+emmeans::emmeans(post_model_ca23dg_body_evc_5678, ~ avg_sim_evc_5678 * avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr, type = "response",
+                 at = list(avg_sim_ca23dg_body_5678 = seq(min(post_behav2$avg_sim_ca23dg_body_5678),
+                                             max(post_behav2$avg_sim_ca23dg_body_5678),
+                                             by = 0.01),
+                           avg_sim_evc_5678 = quantile(post_behav2$avg_sim_evc_5678, probs = c(0.1, 0.5, 0.9)),
+                           high_training_cat_contr = 0)) %>%
+  as.data.frame() %>%
+  mutate(coupling_label = case_when(avg_sim_evc_5678 == quantile(post_behav2$avg_sim_evc_5678, 0.1) ~ "EVC sim low",
+                                    avg_sim_evc_5678 == quantile(post_behav2$avg_sim_evc_5678, 0.5) ~ "EVC sim medium",
+                                    avg_sim_evc_5678 == quantile(post_behav2$avg_sim_evc_5678, 0.9) ~ "EVC sim high") %>%
+           factor(levels = c("EVC sim low", "EVC sim medium", "EVC sim high"))) %>%
+  ggplot(aes(x = avg_sim_ca23dg_body_5678, y = prob, group = training))+
+  geom_line(aes(color = training))+
+  facet_grid(coupling_label~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                     "1" = "old")))+
+  labs(x = "Average CA23DG similarity to other items",
+       y = "P confusion")+
+  theme_classic()
+
+
+
+
+post_model_ca23dg_body_evc_5678_eff <- glmer(confused ~ avg_sim_evc_5678 * avg_sim_ca23dg_body_5678 * training * is_old_eff * high_training_cat_contr + (training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa",
+                                                  optCtrl = list(maxfun = 1e5)),
+                           post_behav2)
+
+saveRDS(post_model_ca23dg_body_evc_5678_eff, "models/post_model_ca23dg_body_evc_5678_eff.RDS")
+post_model_ca23dg_body_evc_5678_eff <- readRDS("models/post_model_ca23dg_body_evc_5678_eff.RDS")
+summary(post_model_ca23dg_body_evc_5678_eff)
+
+```
+
+#### EVC
+
+```{r}
+post_model_evc_5678 <- glmer(confused ~ avg_sim_evc_5678 * training * is_old * high_training_cat_contr + (training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa"),
+                           post_behav2)
+
+saveRDS(post_model_evc_5678, "models/post_model_evc_5678.RDS")
+post_model_evc_5678 <- readRDS("models/post_model_evc_5678.RDS")
+summary(post_model_evc_5678)
+
+```
+
+
+#### PPA
+
+```{r}
+post_model_ppa_5678 <- glmer(confused ~ avg_sim_ppa_5678 * training * is_old * high_training_cat_contr + (training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa"),
+                           post_behav2)
+
+saveRDS(post_model_ppa_5678, "models/post_model_ppa_5678.RDS")
+post_model_ppa_5678 <- readRDS("models/post_model_ppa_5678.RDS")
+summary(post_model_ppa_5678)
+
+```
+
+#### CA1 Body
+```{r}
+post_model_ca1_body_5678 <- glmer(confused ~ avg_sim_ca1_body_5678 * training * is_old * high_training_cat_contr + (training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa"),
+                           post_behav2)
+
+saveRDS(post_model_ca1_body_5678, "models/post_model_ca1_body_5678.RDS")
+post_model_ca1_body_5678 <- readRDS("models/post_model_ca1_body_5678.RDS")
+summary(post_model_ca1_body_5678)
+```
+
+
+### Testing the last 2 runs
+
+#### CA23DG only
+
+```{r}
+post_model_ca23dg_78 <- glmer(confused ~ avg_sim_ca23dg_body_78 * training * is_old * high_training_cat_contr + (avg_sim_ca23dg_body_78 + training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa"),
+                           post_behav2)
+
+saveRDS(post_model_ca23dg_78, "models/post_model_ca23dg_78.RDS")
+post_model_ca23dg_78 <- readRDS("models/post_model_ca23dg_78.RDS")
+summary(post_model_ca23dg_78)
+
+emmeans::emmeans(post_model_ca23dg_78, ~ avg_sim_ca23dg_body_78 * training * is_old * high_training_cat_contr, type = "response",
+                 at = list(avg_sim_ca23dg_body_78 = seq(min(post_behav2$avg_sim_ca23dg_body_78),
+                                             max(post_behav2$avg_sim_ca23dg_body_78),
+                                             by = 0.01),
+                           high_training_cat_contr = 0)) %>%
+  as.data.frame()%>%
+  ggplot(aes(x = avg_sim_ca23dg_body_78, y = prob, group = training))+
+  geom_ribbon(aes(ymin = asymp.LCL, ymax = asymp.UCL), fill = "grey", alpha = 0.5)+
+  geom_line(aes(color = training))+
+  facet_wrap(~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                     "1" = "old")))+
+  labs(x = "Average CA23DG similarity to other items",
+       y = "P confusion")+
+  theme_classic()
+```
+
+#### CA23DG and EVC
+
+```{r}
+post_model_ca23dg_body_evc_78 <- glmer(confused ~ avg_sim_evc_78 * avg_sim_ca23dg_body_78 * training * is_old * high_training_cat_contr + (avg_sim_evc_78 + avg_sim_ca23dg_body_78 + training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa"),
+                           post_behav2)
+
+saveRDS(post_model_ca23dg_body_evc_78, "models/post_model_ca23dg_body_evc_78.RDS")
+post_model_ca23dg_body_evc_78 <- readRDS("models/post_model_ca23dg_body_evc_78.RDS")
+summary(post_model_ca23dg_body_evc_78)
+
+emmeans::emmeans(post_model_ca23dg_body_evc_78, ~ avg_sim_evc_78 * avg_sim_ca23dg_body_78 * training * is_old * high_training_cat_contr, type = "response",
+                 at = list(avg_sim_ca23dg_body_78 = seq(min(post_behav2$avg_sim_ca23dg_body_78),
+                                             max(post_behav2$avg_sim_ca23dg_body_78),
+                                             by = 0.01),
+                           avg_sim_evc_78 = quantile(post_behav2$avg_sim_evc_78, probs = c(0.1, 0.5, 0.9)),
+                           high_training_cat_contr = 0)) %>%
+  as.data.frame()%>%
+  mutate(avg_sim_evc_78_labels = case_when(avg_sim_evc_78 == quantile(post_behav2$avg_sim_evc_78, 0.1) ~ "EVC sim low",
+                                           avg_sim_evc_78 == quantile(post_behav2$avg_sim_evc_78, 0.5) ~ "EVC sim medium",
+                                           avg_sim_evc_78 == quantile(post_behav2$avg_sim_evc_78, 0.9) ~ "EVC sim high") %>%
+           factor(levels = c("EVC sim low", "EVC sim medium", "EVC sim high"))) %>%
+  ggplot(aes(x = avg_sim_ca23dg_body_78, y = prob, group = training))+
+  geom_ribbon(aes(ymin = asymp.LCL, ymax = asymp.UCL), fill = "grey", alpha = 0.5)+
+  geom_line(aes(color = training))+
+  facet_grid(avg_sim_evc_78_labels~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                     "1" = "old")))+
+  labs(x = "Average CA23DG similarity to other items",
+       y = "P confusion")+
+  theme_classic()
+
+```
+
+#### CA23DG and PC
+
+```{r}
+post_model_ca23dg_body_78_pc <- glmer(confused ~ (avg_sim_pc1_r + avg_sim_pc2_r) * avg_sim_ca23dg_body_78 * training * is_old * high_training_cat_contr + (training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa"),
+                           post_behav2)
+
+saveRDS(post_model_ca23dg_body_78_pc, "models/post_model_ca23dg_body_78_pc.RDS")
+post_model_ca23dg_body_78_pc <- readRDS("models/post_model_ca23dg_body_78_pc.RDS")
+summary(post_model_ca23dg_body_78_pc)
+
+
+```
+
+
+### Semantic vs. perceptual similarity
+
+```{r}
+
+post_model_ca23dg_body_sem_vis <- glmer(confused ~ (avg_sim_pc1_r + avg_sim_pc2_r) * avg_sim_ca23dg_body_78 * training * is_old * high_training_cat_contr + (training|ID), 
+                           family = "binomial", 
+                           control = glmerControl(optimizer = "bobyqa"),
+                           post_behav2)
+
+```
+
+
+```{r}
+
+
+
+```
+
+
+
+
+### What about the coupling hypothesis?
+
+```{r}
+#adding coupling data
+
+
+for (i in 1:length(data)){
+
+  if (is.null(data[[i]]$mats$fMRI$evc)){
+    data[[i]]$coupling$evc_ca23dg_body <- NULL
+  } else{ 
+  
+  evc <- data[[i]]$mats$fMRI$evc$evc_all %>% 
+    select(-M_z) %>%
+    rename(evc_all = M_z_baselined) %>%
+    filter(cat1 == cat2) %>%
+    filter(scene1 != scene2)
+  
+  
+  evc5678 <- data[[i]]$mats$fMRI$evc$evc_5678 %>% 
+    select(-M_z) %>%
+    rename(evc_5678 = M_z_baselined) %>%
+    filter(cat1 == cat2) %>%
+    filter(scene1 != scene2)
+  
+  
+  ca23dg <- data[[i]]$mats$fMRI$ca23dg_body$ca23dg_body_all %>%
+    select(-M_z) %>%
+    rename(ca23dg_all = M_z_baselined) %>%
+    filter(cat1 == cat2) %>%
+    filter(scene1 != scene2)
+  
+  ca23dg5678 <- data[[i]]$mats$fMRI$ca23dg_body$ca23dg_body_5678 %>%
+    select(-M_z) %>%
+    rename(ca23dg_5678 = M_z_baselined) %>%
+    filter(cat1 == cat2) %>%
+    filter(scene1 != scene2)
+  
+  coupling_df <- left_join(evc, ca23dg) %>%
+    left_join(evc5678) %>%
+    left_join(ca23dg5678)
+  
+  
+  
+  data[[i]]$coupling$evc_ca23dg_body_baselined <- coupling_df %>%
+    group_by(scene1) %>%
+    summarize(N = n(),
+              evc_ca23dg_body_coupling = cor(evc_all, ca23dg_all) %>% atanh(),
+              evc_ca23dg_body_coupling_5678 = cor(evc_5678, ca23dg_5678) %>% atanh()) %>%
+    mutate(ID = data[[i]]$subject$ID) 
+  
+  }
+  
+  print(i)
+
+}
+
+
+
+all_coupling <- lapply(data, function(x){x$coupling$evc_ca23dg_body}) %>%
+  bind_rows() %>%
+  mutate(cat = gsub("[[:digit:]]", "", scene1),
+         ID = parse_number(ID) %>%factor())
+
+
+post_behav3 <- left_join(post_behav2, all_coupling, by = c("ID" = "ID",
+                                                           "scene" = "scene1",
+                                                           "cat" = "cat"))
+```
+
+
+```{r}
+
+
+coupling_model5678 <- glmer(confused ~ evc_ca23dg_body_coupling * avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr + (training|ID), 
+                        post_behav3, 
+                        family = "binomial",
+                        control = glmerControl(optimizer = "bobyqa",
+                                               optCtrl = list(maxfun = 1e5)))
+
+saveRDS(coupling_model5678, "models/coupling_model5678.RDS")
+coupling_model5678 <- readRDS("models/coupling_model5678.RDS")
+summary(coupling_model5678)
+
+emmeans::emmeans(coupling_model5678, ~ evc_ca23dg_body_coupling * avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr,
+                 at = list(avg_sim_ca23dg_body_5678 = seq(min(post_behav3$avg_sim_ca23dg_body_5678), max(post_behav3$avg_sim_ca23dg_body_5678), by = 0.02),
+                           high_training_cat_contr = 0,
+                           evc_ca23dg_body_coupling = quantile(post_behav3$evc_ca23dg_body_coupling, probs = c(0.1, 0.5, 0.9))),
+                 type = "response") %>%
+  as.data.frame() %>%
+  mutate(coupling_label = case_when(evc_ca23dg_body_coupling == quantile(post_behav3$evc_ca23dg_body_coupling, 0.1) ~ "EVC-CA23DG Body\ncoupling low",
+                                    evc_ca23dg_body_coupling == quantile(post_behav3$evc_ca23dg_body_coupling, 0.5) ~ "EVC-CA23DG Body\ncoupling medium",
+                                    evc_ca23dg_body_coupling == quantile(post_behav3$evc_ca23dg_body_coupling, 0.9) ~ "EVC-CA23DG Body\ncoupling high") %>%
+           factor(levels = c("EVC-CA23DG Body\ncoupling low", "EVC-CA23DG Body\ncoupling medium", "EVC-CA23DG Body\ncoupling high"))) %>%
+  ggplot(aes(x = avg_sim_ca23dg_body_5678, y = prob, color = training, group = training))+
+  geom_line()+
+  facet_grid(coupling_label~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                                   "1" = "old")))+
+  theme_classic()
+
+
+coupling_model5678_full <- glmer(confused ~ evc_ca23dg_body_coupling * avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr + (evc_ca23dg_body_coupling + avg_sim_ca23dg_body_5678 + training|ID), 
+                        post_behav3, 
+                        family = "binomial",
+                        control = glmerControl(optimizer = "bobyqa",
+                                               optCtrl = list(maxfun = 1e7)))
+
+saveRDS(coupling_model5678_full, "models/coupling_model5678_full.RDS")
+coupling_model5678_full <- readRDS("models/coupling_model5678_full.RDS")
+summary(coupling_model5678_full)
+
+
+coupling_model56785678 <- glmer(confused ~ evc_ca23dg_body_coupling_5678 * avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr + (training|ID), 
+                        post_behav3, 
+                        family = "binomial")
+
+saveRDS(coupling_model56785678, "models/coupling_model56785678.RDS")
+coupling_model56785678 <- readRDS("models/coupling_model56785678.RDS")
+summary(coupling_model56785678)
+
+
+
+emmeans::emmeans(coupling_model56785678, ~ evc_ca23dg_body_coupling_5678 * avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr,
+                 at = list(avg_sim_ca23dg_body_5678 = seq(min(post_behav3$avg_sim_ca23dg_body_5678), max(post_behav3$avg_sim_ca23dg_body_5678), by = 0.02),
+                           high_training_cat_contr = 0,
+                           evc_ca23dg_body_coupling_5678 = quantile(post_behav3$evc_ca23dg_body_coupling_5678, probs = c(0.3, 0.5, 0.7))),
+                 type = "response") %>%
+  as.data.frame() %>%
+  mutate(coupling_label = case_when(evc_ca23dg_body_coupling_5678 == quantile(post_behav3$evc_ca23dg_body_coupling_5678, 0.3) ~ "coupling low",
+                                    evc_ca23dg_body_coupling_5678 == quantile(post_behav3$evc_ca23dg_body_coupling_5678, 0.5) ~ "coupling medium",
+                                    evc_ca23dg_body_coupling_5678 == quantile(post_behav3$evc_ca23dg_body_coupling_5678, 0.7) ~ "coupling high") %>%
+           factor(levels = c("coupling low", "coupling medium", "coupling high"))) %>%
+  ggplot(aes(x = avg_sim_ca23dg_body_5678, y = prob, color = training, group = training))+
+  geom_line()+
+  facet_grid(coupling_label~is_old)
+
+coupling_model56785678_full <- glmer(confused ~ evc_ca23dg_body_coupling_5678 * avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr + (evc_ca23dg_body_coupling_5678 + avg_sim_ca23dg_body_5678 + training|ID), 
+                        post_behav3, 
+                        control = glmerControl(optimizer = "bobyqa",
+                                               optCtrl = list(maxfun = 1e5)),
+                        family = "binomial")
+
+saveRDS(coupling_model56785678_full, "models/coupling_model56785678_full.RDS")
+coupling_model56785678_full <- readRDS("models/coupling_model56785678_full.RDS")
+summary(coupling_model56785678_full)
+```
+
+
+```{r}
+
+coupling_model_evc <- glmer(confused ~ evc_ca23dg_body_coupling * avg_sim_ca23dg_body * avg_sim_evc * training * is_old * high_training_cat_contr + (1|ID), 
+                        post_behav3, 
+                        family = "binomial",
+                        control = glmerControl(optimizer = "bobyqa",
+                                               optCtrl = list(maxfun = 1e5)))
+
+saveRDS(coupling_model_evc, "models/coupling_model_evc.RDS")
+coupling_model_evc <- readRDS("models/coupling_model_evc.RDS")
+summary(coupling_model_evc)
+
+
+emmeans::emmeans(coupling_model_evc, ~ evc_ca23dg_body_coupling * avg_sim_ca23dg_body * avg_sim_evc * training * is_old * high_training_cat_contr,
+                 at = list(avg_sim_ca23dg_body = seq(min(post_behav3$avg_sim_ca23dg_body), max(post_behav3$avg_sim_ca23dg_body), by = 0.002),
+                           avg_sim_evc = quantile(post_behav3$avg_sim_evc, probs = c(0.1, 0.5, 0.9)),
+                           high_training_cat_contr = 0,
+                           evc_ca23dg_body_coupling = quantile(post_behav3$evc_ca23dg_body_coupling, probs = c(0.1, 0.5, 0.9)),
+                           is_old = c(0, 1) %>% factor(),
+                           training = "low"),
+                 type = "response") %>%
+  as.data.frame() %>%
+  mutate(coupling_label = case_when(evc_ca23dg_body_coupling == quantile(post_behav3$evc_ca23dg_body_coupling, 0.1) ~ "coupling low",
+                                    evc_ca23dg_body_coupling == quantile(post_behav3$evc_ca23dg_body_coupling, 0.5) ~ "coupling medium",
+                                    evc_ca23dg_body_coupling == quantile(post_behav3$evc_ca23dg_body_coupling, 0.9) ~ "coupling high") %>%
+           factor(levels = c("coupling low", "coupling medium", "coupling high")),
+         evc_label = case_when(avg_sim_evc == quantile(post_behav3$avg_sim_evc, 0.1) ~ "EVC sim low",
+                               avg_sim_evc == quantile(post_behav3$avg_sim_evc, 0.5) ~ "EVC sim medium",
+                               avg_sim_evc == quantile(post_behav3$avg_sim_evc, 0.9) ~ "EVC sim high") %>%
+           factor(levels = c("EVC sim low", "EVC sim medium", "EVC sim high"))) %>%
+  ggplot(aes(x = avg_sim_ca23dg_body, y = prob, color = is_old))+
+  geom_line()+
+  facet_grid(evc_label~coupling_label)
+
+
+
+```
+
+
+
+
+
+### NO BASELINE CORRECTION - What about the coupling hypothesis?
+
+```{r}
+#adding coupling data
+
+
+for (i in 1:length(data)){
+
+  if (is.null(data[[i]]$mats$fMRI$evc)){
+    data[[i]]$coupling$evc_ca23dg_body <- NULL
+  } else{ 
+  
+  evc <- data[[i]]$mats$fMRI$evc$evc_all %>% 
+    select(-M_z_baselined) %>%
+    rename(evc_all = M_z) %>%
+    filter(cat1 == cat2) %>%
+    filter(scene1 != scene2)
+  
+  
+  evc5678 <- data[[i]]$mats$fMRI$evc$evc_5678 %>% 
+    select(-M_z_baselined) %>%
+    rename(evc_5678 = M_z) %>%
+    filter(cat1 == cat2) %>%
+    filter(scene1 != scene2)
+  
+  
+  ca23dg <- data[[i]]$mats$fMRI$ca23dg_body$ca23dg_body_all %>%
+    select(-M_z_baselined) %>%
+    rename(ca23dg_all = M_z) %>%
+    filter(cat1 == cat2) %>%
+    filter(scene1 != scene2)
+  
+  ca23dg5678 <- data[[i]]$mats$fMRI$ca23dg_body$ca23dg_body_5678 %>%
+    select(-M_z_baselined) %>%
+    rename(ca23dg_5678 = M_z) %>%
+    filter(cat1 == cat2) %>%
+    filter(scene1 != scene2)
+  
+  coupling_df <- left_join(evc, ca23dg) %>%
+    left_join(evc5678) %>%
+    left_join(ca23dg5678)
+  
+  
+  
+  data[[i]]$coupling$evc_ca23dg_body_baselined <- coupling_df %>%
+    group_by(scene1) %>%
+    summarize(N = n(),
+              evc_ca23dg_body_coupling = cor(evc_all, ca23dg_all, use = "pairwise.complete.obs") %>% atanh(),
+              evc_ca23dg_body_coupling_5678 = cor(evc_5678, ca23dg_5678, use = "pairwise.complete.obs") %>% atanh()) %>%
+    mutate(ID = data[[i]]$subject$ID) 
+  
+  }
+  
+  print(i)
+
+}
+
+
+
+all_coupling <- lapply(data, function(x){x$coupling$evc_ca23dg_body}) %>%
+  bind_rows() %>%
+  mutate(cat = gsub("[[:digit:]]", "", scene1),
+         ID = parse_number(ID) %>%factor())
+
+
+post_behav3 <- left_join(post_behav2, all_coupling, by = c("ID" = "ID",
+                                                           "scene" = "scene1",
+                                                           "cat" = "cat"))
+```
+
+
+```{r}
+
+
+coupling_model5678_no_baseline_correction <- glmer(confused ~ evc_ca23dg_body_coupling * avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr + (training|ID), 
+                        post_behav3, 
+                        family = "binomial",
+                        control = glmerControl(optimizer = "bobyqa",
+                                               optCtrl = list(maxfun = 1e7)))
+
+saveRDS(coupling_model5678_no_baseline_correction, "models/coupling_model5678_no_baseline_correction.RDS")
+coupling_model5678_no_baseline_correction <- readRDS("models/coupling_model5678_no_baseline_correction.RDS")
+summary(coupling_model5678_no_baseline_correction)
+
+emmeans::emmeans(coupling_model5678_no_baseline_correction, ~ evc_ca23dg_body_coupling * avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr,
+                 at = list(avg_sim_ca23dg_body_5678 = seq(min(post_behav3$avg_sim_ca23dg_body_5678), max(post_behav3$avg_sim_ca23dg_body_5678), by = 0.02),
+                           high_training_cat_contr = 0,
+                           evc_ca23dg_body_coupling = quantile(post_behav3$evc_ca23dg_body_coupling, probs = c(0.1, 0.5, 0.9))),
+                 type = "response") %>%
+  as.data.frame() %>%
+  mutate(coupling_label = case_when(evc_ca23dg_body_coupling == quantile(post_behav3$evc_ca23dg_body_coupling, 0.1) ~ "EVC-CA23DG Body\ncoupling low",
+                                    evc_ca23dg_body_coupling == quantile(post_behav3$evc_ca23dg_body_coupling, 0.5) ~ "EVC-CA23DG Body\ncoupling medium",
+                                    evc_ca23dg_body_coupling == quantile(post_behav3$evc_ca23dg_body_coupling, 0.9) ~ "EVC-CA23DG Body\ncoupling high") %>%
+           factor(levels = c("EVC-CA23DG Body\ncoupling low", "EVC-CA23DG Body\ncoupling medium", "EVC-CA23DG Body\ncoupling high"))) %>%
+  ggplot(aes(x = avg_sim_ca23dg_body_5678, y = prob, color = training, group = training))+
+  geom_line()+
+  facet_grid(coupling_label~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                                   "1" = "old")))+
+  theme_classic()
+
+
+coupling_model5678_full_no_baseline_correction <- glmer(confused ~ evc_ca23dg_body_coupling * avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr + (evc_ca23dg_body_coupling + avg_sim_ca23dg_body_5678 + training|ID), 
+                        post_behav3, 
+                        family = "binomial",
+                        control = glmerControl(optimizer = "bobyqa",
+                                               optCtrl = list(maxfun = 1e7)))
+
+saveRDS(coupling_model5678_full_no_baseline_correction, "models/coupling_model5678_full_no_baseline_correction.RDS")
+coupling_model5678_full_no_baseline_correction <- readRDS("models/coupling_model5678_full_no_baseline_correction.RDS")
+summary(coupling_model5678_full_no_baseline_correction)
+
+
+coupling_model56785678_no_baseline_correction <- glmer(confused ~ evc_ca23dg_body_coupling_5678 * avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr + (training|ID), 
+                        post_behav3, 
+                        family = "binomial")
+
+saveRDS(coupling_model56785678_no_baseline_correction, "models/coupling_model56785678_no_baseline_correction.RDS")
+coupling_model56785678_no_baseline_correction <- readRDS("models/coupling_model56785678_no_baseline_correction.RDS")
+summary(coupling_model56785678_no_baseline_correction)
+
+
+
+emmeans::emmeans(coupling_model56785678_no_baseline_correction, ~ evc_ca23dg_body_coupling_5678 * avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr,
+                 at = list(avg_sim_ca23dg_body_5678 = seq(min(post_behav3$avg_sim_ca23dg_body_5678), max(post_behav3$avg_sim_ca23dg_body_5678), by = 0.02),
+                           high_training_cat_contr = 0,
+                           evc_ca23dg_body_coupling_5678 = quantile(post_behav3$evc_ca23dg_body_coupling_5678, probs = c(0.3, 0.5, 0.7))),
+                 type = "response") %>%
+  as.data.frame() %>%
+  mutate(coupling_label = case_when(evc_ca23dg_body_coupling_5678 == quantile(post_behav3$evc_ca23dg_body_coupling_5678, 0.3) ~ "coupling low",
+                                    evc_ca23dg_body_coupling_5678 == quantile(post_behav3$evc_ca23dg_body_coupling_5678, 0.5) ~ "coupling medium",
+                                    evc_ca23dg_body_coupling_5678 == quantile(post_behav3$evc_ca23dg_body_coupling_5678, 0.7) ~ "coupling high") %>%
+           factor(levels = c("coupling low", "coupling medium", "coupling high"))) %>%
+  ggplot(aes(x = avg_sim_ca23dg_body_5678, y = prob, color = training, group = training))+
+  geom_line()+
+  facet_grid(coupling_label~is_old)
+
+coupling_model56785678_full_no_baseline_correction <- glmer(confused ~ evc_ca23dg_body_coupling_5678 * avg_sim_ca23dg_body_5678 * training * is_old * high_training_cat_contr + (evc_ca23dg_body_coupling_5678 + avg_sim_ca23dg_body_5678 + training|ID), 
+                        post_behav3, 
+                        control = glmerControl(optimizer = "bobyqa",
+                                               optCtrl = list(maxfun = 1e7)),
+                        family = "binomial")
+
+saveRDS(coupling_model56785678_full_no_baseline_correction, "models/coupling_model56785678_full_no_baseline_correction.RDS")
+coupling_model56785678_full_no_baseline_correction <- readRDS("models/coupling_model56785678_full_no_baseline_correction.RDS")
+summary(coupling_model56785678_full_no_baseline_correction)
+```
+
+
+```{r}
+
+coupling_model_evc_no_baseline_correction <- glmer(confused ~ evc_ca23dg_body_coupling * avg_sim_ca23dg_body * avg_sim_evc * training * is_old * high_training_cat_contr + (training|ID), 
+                        post_behav3, 
+                        family = "binomial",
+                        control = glmerControl(optimizer = "bobyqa",
+                                               optCtrl = list(maxfun = 1e7)))
+
+saveRDS(coupling_model_evc_no_baseline_correction, "models/coupling_model_evc_no_baseline_correction.RDS")
+coupling_model_evc_no_baseline_correction <- readRDS("models/coupling_model_evc_no_baseline_correction.RDS")
+summary(coupling_model_evc_no_baseline_correction)
+
+
+emmeans::emmeans(coupling_model_evc_no_baseline_correction, ~ evc_ca23dg_body_coupling * avg_sim_ca23dg_body * avg_sim_evc * training * is_old * high_training_cat_contr,
+                 at = list(avg_sim_ca23dg_body = seq(min(post_behav3$avg_sim_ca23dg_body), max(post_behav3$avg_sim_ca23dg_body), by = 0.002),
+                           avg_sim_evc = quantile(post_behav3$avg_sim_evc, probs = c(0.1, 0.5, 0.9)),
+                           high_training_cat_contr = 0,
+                           evc_ca23dg_body_coupling = quantile(post_behav3$evc_ca23dg_body_coupling, probs = c(0.1, 0.5, 0.9)),
+                           is_old = c(0, 1) %>% factor(),
+                           training = "low"),
+                 type = "response") %>%
+  as.data.frame() %>%
+  mutate(coupling_label = case_when(evc_ca23dg_body_coupling == quantile(post_behav3$evc_ca23dg_body_coupling, 0.1) ~ "coupling low",
+                                    evc_ca23dg_body_coupling == quantile(post_behav3$evc_ca23dg_body_coupling, 0.5) ~ "coupling medium",
+                                    evc_ca23dg_body_coupling == quantile(post_behav3$evc_ca23dg_body_coupling, 0.9) ~ "coupling high") %>%
+           factor(levels = c("coupling low", "coupling medium", "coupling high")),
+         evc_label = case_when(avg_sim_evc == quantile(post_behav3$avg_sim_evc, 0.1) ~ "EVC sim low",
+                               avg_sim_evc == quantile(post_behav3$avg_sim_evc, 0.5) ~ "EVC sim medium",
+                               avg_sim_evc == quantile(post_behav3$avg_sim_evc, 0.9) ~ "EVC sim high") %>%
+           factor(levels = c("EVC sim low", "EVC sim medium", "EVC sim high"))) %>%
+  ggplot(aes(x = avg_sim_ca23dg_body, y = prob, color = is_old))+
+  geom_line()+
+  facet_grid(evc_label~coupling_label)
+
+
+
+coupling_model_evc_full_no_baseline_correction <- glmer(confused ~ evc_ca23dg_body_coupling * avg_sim_ca23dg_body * avg_sim_evc * training * is_old * high_training_cat_contr + (evc_ca23dg_body_coupling + avg_sim_ca23dg_body + avg_sim_evc + training|ID), 
+                        post_behav3, 
+                        family = "binomial",
+                        control = glmerControl(optimizer = "bobyqa",
+                                               optCtrl = list(maxfun = 1e7)))
+
+saveRDS(coupling_model_evc_full_no_baseline_correction, "models/coupling_model_evc_full_no_baseline_correction.RDS")
+coupling_model_evc_full_no_baseline_correction <- readRDS("models/coupling_model_evc_full_no_baseline_correction.RDS")
+summary(coupling_model_evc_full_no_baseline_correction)
+
+```
+
+
+```{r}
+
+tmp <- post_behav2 %>%
+  group_by(ID, training, is_old, confused) %>%
+  summarize(evc = mean(avg_sim_evc),
+            evc_5678 = mean(avg_sim_evc_5678),
+            evc_78 = mean(avg_sim_evc_78),
+            ca23dg_body = mean(avg_sim_ca23dg_body),
+            ca23dg_body_5678 = mean(avg_sim_ca23dg_body_5678),
+            ca23dg_body_78 = mean(avg_sim_ca23dg_body_78),
+            pc1_r = mean(avg_sim_pc1_r),
+            pc2_r = mean(avg_sim_pc2_r)) %>%
+  group_by(training, is_old, confused) %>%
+  summarize(evc_M = mean(evc),
+            evc_SE = sd(evc)/sqrt(n()),
+            evc_5678_M = mean(evc_5678),
+            evc_5678_SE = sd(evc_5678)/sqrt(n()),
+            evc_78_M = mean(evc_78),
+            evc_78_SE = sd(evc_78)/sqrt(n()),
+            ca23dg_body_M = mean(ca23dg_body),
+            ca23dg_body_SE = sd(ca23dg_body)/sqrt(n()),
+            ca23dg_body_5678_M = mean(ca23dg_body_5678),
+            ca23dg_body_5678_SE = sd(ca23dg_body_5678)/sqrt(n()),
+            ca23dg_body_78_M = mean(ca23dg_body_78),
+            ca23dg_body_78_SE = sd(ca23dg_body_78)/sqrt(n()),
+            pc1_r_M = mean(pc1_r),
+            pc1_r_SE = sd(pc1_r)/sqrt(n()),
+            pc2_r_M = mean(pc2_r),
+            pc2_r_SE = sd(pc2_r)/sqrt(n()))
+
+
+ggplot(tmp, aes(x = factor(confused), y = evc_M))+
+  geom_bar(stat = "identity")+
+  geom_errorbar(aes(ymin = evc_M - evc_SE, ymax = evc_M + evc_SE), width = 0)+
+  facet_grid(training~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                             "1" = "old")))+
+  theme_classic()
+
+ggplot(tmp, aes(x = factor(confused), y = ca23dg_body_M))+
+  geom_bar(stat = "identity")+
+  geom_errorbar(aes(ymin = ca23dg_body_M - ca23dg_body_SE, ymax = ca23dg_body_M + ca23dg_body_SE), width = 0)+
+  facet_grid(training~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                             "1" = "old")))+
+  theme_classic()
+
+ggplot(tmp, aes(x = factor(confused), y = ca23dg_body_5678_M))+
+  geom_bar(stat = "identity")+
+  geom_errorbar(aes(ymin = ca23dg_body_5678_M - ca23dg_body_5678_SE, ymax = ca23dg_body_5678_M + ca23dg_body_5678_SE), width = 0)+
+  facet_grid(training~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                             "1" = "old")))+
+  theme_classic()
+
+ggplot(tmp, aes(x = factor(confused), y = ca23dg_body_78_M))+
+  geom_bar(stat = "identity")+
+  geom_errorbar(aes(ymin = ca23dg_body_78_M - ca23dg_body_78_SE, ymax = ca23dg_body_78_M + ca23dg_body_78_SE), width = 0)+
+  facet_grid(training~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                             "1" = "old")))+
+  theme_classic()
+
+ggplot(tmp, aes(x = factor(confused), y = pc1_r_M))+
+  geom_bar(stat = "identity")+
+  geom_errorbar(aes(ymin = pc1_r_M - pc1_r_SE, ymax = pc1_r_M + pc1_r_SE), width = 0)+
+  facet_grid(training~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                             "1" = "old")))+
+  theme_classic()
+
+
+ggplot(tmp, aes(x = factor(confused), y = pc2_r_M))+
+  geom_bar(stat = "identity")+
+  geom_errorbar(aes(ymin = pc2_r_M - pc2_r_SE, ymax = pc2_r_M + pc2_r_SE), width = 0)+
+  facet_grid(training~is_old, labeller = labeller(is_old = c("0" = "young",
+                                                             "1" = "old")))+
+  theme_classic()
+
+
+```
+
+
+
+## Adding discriminability
+
+```{r}
+#this merges all brain areas + similarity into one dataframe
+brain_all <- get_all_roi(data, "evc", "evc_all") %>%
+  rename(evc = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ppa", "ppa_all")) %>%
+  rename(ppa = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca23dg", "ca23dg_all")) %>%
+  rename(ca23dg = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca23dg_body", "ca23dg_body_all")) %>%
+  rename(ca23dg_body = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca1", "ca1_all")) %>%
+  rename(ca1 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca1_body", "ca1_body_all")) %>%
+  rename(ca1_body = M_z_baselined) %>% 
+  mutate(ID = factor(ID), .before = scene1) %>%
+  left_join(sim) %>%
+  filter(cat1 == cat2 & scene1 != scene2) %>%
+  group_by(ID, cat1) %>%
+  mutate(evc_q10_ID_cat = quantile(evc, 0.9),
+         ppa_q10_ID_cat = quantile(ppa, 0.9),
+         ca23dg_q10_ID_cat = quantile(ca23dg, 0.9),
+         ca23dg_body_q10_ID_cat = quantile(ca23dg_body, 0.9),
+         ca1_q10_ID_cat = quantile(ca1, 0.9),
+         ca1_body_q10_ID_cat = quantile(ca1_body, 0.9),
+         pc1_q10_ID_cat = quantile(pc1, 0.9),
+         pc2_q10_ID_cat = quantile(pc2, 0.9)) %>%
+  group_by(cat1) %>%
+  mutate(evc_q10_cat = quantile(evc, 0.9),
+         ppa_q10_cat = quantile(ppa, 0.9),
+         ca23dg_q10_cat = quantile(ca23dg, 0.9),
+         ca23dg_body_q10_cat = quantile(ca23dg_body, 0.9),
+         ca1_q10_cat = quantile(ca1, 0.9),
+         ca1_body_q10_cat = quantile(ca1_body, 0.9),
+         pc1_q10_cat = quantile(pc1, 0.9),
+         pc2_q10_cat = quantile(pc2, 0.9))
+
+
+post_behav <- lapply(data, function(x){
+  x$behav$post
+}) %>% 
+  bind_rows() %>%
+  mutate(error = 1 - correct) %>%
+  mutate(sub = factor(sub),
+         cat = gsub("[[:digit:]]+", "", scene),
+         is_old = ifelse(sub %in% factor(old_subs), 1, 0) %>% factor()) %>%
+  left_join(training_conds_all, by = c("cat" = "cat",
+                                       "sub" = "ID"))
+
+#For each scene we asked for in the post test, determine how many scenes
+#were represented relatively similarly
+discriminability <- brain_all %>%
+  group_by(ID, scene1) %>%
+  summarize(N_sim_evc_q10_ID_cat = length(which(evc >= evc_q10_ID_cat)),
+            N_sim_evc_q10_cat = length(which(evc >= evc_q10_cat)),
+            N_sim_ppa_q10_ID_cat = length(which(ppa >= ppa_q10_ID_cat)),
+            N_sim_ppa_q10_cat = length(which(ppa >= ppa_q10_cat)),
+            N_sim_ca23dg_q10_ID_cat = length(which(ca23dg >= ca23dg_q10_ID_cat)),
+            N_sim_ca23dg_q10_cat = length(which(ca23dg >= ca23dg_q10_cat)),
+            N_sim_ca23dg_body_q10_ID_cat = length(which(ca23dg_body >= ca23dg_body_q10_ID_cat)),
+            N_sim_ca23dg_body_q10_cat = length(which(ca23dg_body >= ca23dg_body_q10_cat)),
+            N_sim_ca1_q10_ID_cat = length(which(ca1 >= ca1_q10_ID_cat)),
+            N_sim_ca1_q10_cat = length(which(ca1 >= ca1_q10_cat)),
+            N_sim_ca1_body_q10_ID_cat = length(which(ca1_body >= ca1_body_q10_ID_cat)),
+            N_sim_ca1_body_q10_cat = length(which(ca1_body >= ca1_body_q10_cat)),
+            N_sim_PC1_q10_ID_cat = length(which(pc1 >= pc1_q10_ID_cat)),
+            N_sim_PC1_q10_cat = length(which(pc1 >= pc1_q10_cat)),
+            N_sim_PC2_q10_ID_cat = length(which(pc2 >= pc2_q10_ID_cat)),
+            N_sim_PC2_q10_cat = length(which(pc2 >= pc2_q10_cat)))
+  
+
+```
+
+## Modeling Errors
+
+```{r}
+
+post_errors_ID <- post_behav %>%
+  group_by(sub, is_old, cat, training) %>%
+  summarize(correct = mean(correct))
+
+post_errors <- post_errors_ID %>%
+  group_by(is_old, cat, training) %>%
+  summarize(correct = mean(correct))
+
+ggplot(post_errors, aes(x = is_old, y = correct, color = training, group = training))+
+  geom_point()+
+  geom_line()+
+  facet_wrap(~cat)
+
+```
+
+
+### Young adults
+
+```{r}
+
+post_behav_w_disc <- post_behav %>%
+  left_join(discriminability, by = c("scene" = "scene1",
+                                            "sub" = "ID")) %>%
+  mutate(training_contrast = case_when(training == "low" ~ 0,
+                                       training == "high" ~ 1),
+         which_cat_high_contrast = case_when(cat == "beach" & training == "high" ~ 0.5,
+                                             cat == "gazebo" & training == "high" ~ -0.5,
+                                             cat == "beach" & training == "low" ~ -0.5,
+                                             cat == "gazebo" & training == "low" ~ 0.5))
+
+
+# Model with the number of relatively similar (top 10 %) as predictor
+
+error_pred_young <- glmer(error ~ N_sim_ca23dg_q10_ID_cat * training_contrast * which_cat_high_contrast+ 
+                            (N_sim_ca23dg_q10_ID_cat + training_contrast|sub), 
+                          data = post_behav_w_disc %>% 
+                            filter(is_old == 0), 
+                          family = "binomial",
+                          control = glmerControl(optimizer = "bobyqa"))
+
+saveRDS(error_pred_young, "models/error_pred_young.RDS")
+error_pred_young <- readRDS("models/error_pred_young.RDS")
+
+summary(error_pred_young)
+
+
+error_model_preds <- expand.grid(N_sim_ca23dg_q10_ID_cat = seq(0, 15, by = 0.2),
+                                 training_contrast = c(0, 1),
+                                 which_cat_high_contrast = c(-0.5, 0.5)) %>%
+  mutate(prediction = predict(error_pred_young, ., re.form = NA, se.fit = TRUE)$fit,
+         se = predict(error_pred_young, ., re.form = NA, se.fit = TRUE)$se.fit,
+         ci_upr = prediction + 1.96*se,
+         ci_lwr = prediction - 1.96*se,
+         prediction = logit2prob(prediction),
+         ci_upr = logit2prob(ci_upr),
+         ci_lwr = logit2prob(ci_lwr))
+
+
+ggplot(error_model_preds, aes(x = N_sim_ca23dg_q10_ID_cat, 
+                              y = prediction, 
+                              color = factor(which_cat_high_contrast), 
+                              group = which_cat_high_contrast))+
+  geom_ribbon(aes(ymin = ci_lwr, ymax = ci_upr), alpha = 0.2, color = NA)+
+  geom_line()+
+  scale_color_discrete(labels = c("-0.5" = "gazebo high",
+                                  "0.5" = "beach high"))+
+  facet_wrap(~training_contrast, labeller = labeller(training_contrast = c("1" = "high",
+                                                                           "0" = "low")))+
+  theme_classic()
+
+
+
+```
+
+
+
+```{r}
+# brain_long <- brain_all %>%
+#   pivot_longer(cols = c(evc, ppa, ca23dg, ca23dg_body, ca1, ca1_body),
+#                names_to = "brain_area",
+#                values_to = "sim") %>%
+#     left_join(training_conds_all, by = c("ID", "cat1" = "cat"))
+# 
+# 
+# ggplot(brain_long[1:30000,], aes(x = brain_area, y = sim, group = interaction(scene1, scene2, ID, training), color = training))+
+#   geom_line(alpha = 0.01)+
+#   facet_wrap(~cat1)
+# 
+# 
+# brain_long %>%
+#   group_by(ID, training, cat1, brain_area) %>%
+#   summarize(sim = mean(sim)) %>%
+#   group_by(training, cat1, brain_area) %>%
+#   mutate(sim_M = mean(sim)) %>%
+#   ggplot(aes(x = brain_area, y = sim))+
+#   geom_violin()+
+#   geom_point(aes(y = sim_M))+
+#   facet_wrap(cat1~training)
+```
+
+
+
+
+## Predicting the confusability matrix
+
+```{r}
+
+
+
+post_all_tmp <- post_confusion %>%
+  mutate(ID = factor(ID)) %>%
+  left_join(brain_all) %>%
+  filter(scene1 != scene2) %>%
+  filter(cat1 == cat2) %>%
+  left_join(training_conds_all, by = c("ID" = "ID",
+                                       "cat1" = "cat")) %>%
+  mutate(training_contrast = case_when(training == "low" ~ 0,
+                                       training == "high" ~ 1),
+         which_cat_high_contrast = case_when(cat1 == "beach" & training == "high" ~ 0.5,
+                                             cat1 == "gazebo" & training == "high" ~ -0.5,
+                                             cat1 == "beach" & training == "low" ~ -0.5,
+                                             cat1 == "gazebo" & training == "low" ~ 0.5),
+         is_old = ifelse(ID %in% factor(old_subs), 1, 0) %>% factor())
+
+
+
+m1 <- glmer(confused ~ ca23dg * training_contrast * which_cat_high_contrast * is_old + (ca23dg|ID), post_all_tmp, family = "binomial", control = glmerControl(optimizer = "bobyqa")) 
+
+summary(m1)
+
+
+
+```
+
+
+## Maybe the last two rounds are more predictive of post-test errors
+
+```{r}
+
+sims78 <- get_all_roi(data, "evc", "evc_78") %>%
+  rename(evc = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ppa", "ppa_78")) %>%
+  rename(ppa = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca23dg", "ca23dg_78")) %>%
+  rename(ca23dg = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca23dg_body", "ca23dg_body_78")) %>%
+  rename(ca23dg_body = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca1", "ca1_78")) %>%
+  rename(ca1 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca1_body", "ca1_body_78")) %>%
+  rename(ca1_body = M_z_baselined) %>% 
+  mutate(ID = as.numeric(ID))
+
+
+sims78 <- sims78 %>%
+  filter(cat1 == cat2) %>%
+  left_join(training_conds_all, by = c("cat1" = "cat", "ID")) %>% 
+  filter(!is.na(training)) %>%
+  left_join(sim) %>%
+  mutate(age = ifelse(ID %in% age_old, "old", "young") %>% factor(levels = c("young", "old")),
+         high_training_cat = case_when(cat1 == "beach" & training == "low" ~ "gazebo",
+                                       cat1 == "gazebo" & training == "low" ~ "beach",
+                                       cat1 == "beach" & training == "high" ~ "beach",
+                                       cat1 == "gazebo" & training == "high" ~ "gazebo"),
+         high_training_cat = factor(high_training_cat),
+         training = factor(training, levels = c("low", "high")),
+         ID = factor(ID))
+
+
+post_all_tmp <- post_all %>%
+  mutate(ID = factor(ID)) %>%
+  left_join(sims78) %>%
+  filter(scene1 != scene2) %>%
+  filter(cat1 == cat2)
+
+
+m1 <- glmer(confused ~ ca23dg_body * training * high_training_cat * age + (ca23dg_body + training|ID), post_all_tmp, family = "binomial", control = glmerControl(optimizer = "bobyqa")) 
+
+summary(m1)
+
+```
+
+
+
+If this is true, then we should see less of a benefit for high training item relative to low training items in older adults
+
+```{r}
+post_tests_raw <- lapply(data, function(x){
+  
+  x$behav$post
+  
+}) %>% bind_rows()
+
+
+post_tests_raw <- post_tests_raw %>% 
+  mutate(cat = gsub("[[:digit:]]+", "", scene),
+         age = ifelse(sub > 100, "old", "young") %>% factor(levels = c("young", "old"))) %>%
+  left_join(training_conds_all, by = c("sub" = "ID", "cat")) %>%
+  mutate(training = factor(training, levels = c("low", "high")),
+         sub = factor(sub)) 
+
+
+post_tests_raw_agg <- post_tests_raw%>%
+  group_by(sub, age, training) %>%
+  summarize(correct = mean(correct)) %>%
+  group_by(age, training) %>%
+  summarize(correct = mean(correct))
+  
+
+glmer(correct ~ age * training + (1|sub), family = "binomial", post_tests_raw) %>% summary()
+
+```
+
+
+
+## Models
+
+```{}
+
+ca1_test_data <- ca1_78 %>%
+  left_join(post_all) %>%
+  filter(cat1 == cat2) %>%
+  left_join(training_conds_all, by = c("ID", "cat1" = "cat")) %>%
+  mutate(age = ifelse(ID >= 100, "old", "young"),
+         ID = factor(ID))
+  
+  
+library(lmerTest)
+
+m1 <- glmer(confused ~ M_z_baselined + cat1 + training + age + (M_z_baselined|ID), family = "binomial", ca1_test_data)
+
+summary(m1)
+
+
+```
+
+
+
+
+
+# Similarity Analyses
+
+```{r}
+#get the confusion matrix from all subjects
+post_all <- lapply(seq_along(data), function(x){
+  
+  if(length(data[[x]]$behav$post) > 0){
+    data[[x]]$mats$post$confusion
+  }
+  
+}) %>% bind_rows()
+  
+
+#get the training conditions for all subjects
+training_conds_all <- lapply(seq_along(data), function(x){
+  
+  if(length(data[[x]]$behav$train_info) > 0){
+    data[[x]]$behav$train_info 
+  }
+  
+}) %>% 
+  bind_rows() %>%
+  mutate(ID = as.numeric(ID))
+
+```
+
+
+## fMRI similarity change across runs
+
+```{r}
+
+age_old <- c(14, 100:500)
+
+ca1_12 <- get_all_roi(data, "ca1", "ca1_12") %>%
+  mutate(ID = as.numeric(ID),
+         roi = 1)
+
+ca1_34 <- get_all_roi(data, "ca1", "ca1_34") %>%
+  mutate(ID = as.numeric(ID),
+         roi = 2)
+
+ca1_56 <- get_all_roi(data, "ca1", "ca1_56") %>%
+  mutate(ID = as.numeric(ID),
+         roi = 3)
+
+ca1_78 <- get_all_roi(data, "ca1", "ca1_78") %>%
+  mutate(ID = as.numeric(ID),
+         roi = 4)
+
+
+ca1_by_rounds <- bind_rows(ca1_12, ca1_34, ca1_56, ca1_78)
+ca1_by_rounds <- ca1_by_rounds %>%
+  filter(cat1 == cat2) %>%
+  group_by(ID, roi, cat1) %>%
+  left_join(training_conds_all, by = c("cat1" = "cat", "ID")) %>% 
+  mutate(high_training_cat = case_when(cat1 == "beach" & training == "low" ~ "gazebo",
+                                       cat1 == "gazebo" & training == "low" ~ "beach",
+                                       cat1 == "beach" & training == "high" ~ "beach",
+                                       cat1 == "gazebo" & training == "high" ~ "gazebo"),
+         high_training_cat = factor(high_training_cat),
+         age = ifelse(ID %in% age_old, "old", "young") %>% factor(levels = c("young", "old")),
+         training = factor(training, levels = c("low", "high")),
+         ID = factor(ID)) %>%
+  left_join(sim)
+
+
+contrasts(ca1_by_rounds$high_training_cat) <- c(0.5, -0.5)
+
+
+ggplot(ca1_by_rounds, aes(x = roi, y = M_z_baselined, color = training))+
+  geom_smooth(method = "lm")
+
+
+m <- lmer(M_z_baselined ~ age * pc1 * pc2 * training * high_training_cat + (training|ID), ca1_by_rounds)
+summary(m)
+
+```
+
+
+
+
+
+
+## Predicting hippocampal similarity from age and image similarity
+
+```{r}
+
+all_sims <- get_all_roi(data, "evc", "evc_all") %>%
+  rename(evc = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ppa", "ppa_all")) %>%
+  rename(ppa = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca23dg", "ca23dg_all")) %>%
+  rename(ca23dg = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca23dg_body", "ca23dg_body_all")) %>%
+  rename(ca23dg_body = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca1", "ca1_all")) %>%
+  rename(ca1 = M_z_baselined) %>% 
+  left_join(get_all_roi(data, "ca1_body", "ca1_body_all")) %>%
+  rename(ca1_body = M_z_baselined) %>% 
+  mutate(ID = factor(ID))
+
+
+all_sims <- all_sims %>%
+  filter(cat1 == cat2) %>%
+  left_join(training_conds_all, by = c("cat1" = "cat", "ID")) %>% 
+  filter(!is.na(training)) %>%
+  left_join(sim) %>%
+  mutate(age = ifelse(ID %in% old_subs, "old", "young") %>% factor(levels = c("young", "old")),
+         high_training_cat = case_when(cat1 == "beach" & training == "low" ~ "gazebo",
+                                       cat1 == "gazebo" & training == "low" ~ "beach",
+                                       cat1 == "beach" & training == "high" ~ "beach",
+                                       cat1 == "gazebo" & training == "high" ~ "gazebo"),
+         high_training_cat = factor(high_training_cat),
+         training = factor(training, levels = c("low", "high")),
+         ID = factor(ID))
+
+
+contrasts(all_sims$training) <- c(0, 1)
+contrasts(all_sims$high_training_cat) <- c(0.5, -0.5)
+
+ca23dg_model <- lmer(ca23dg ~ age * pc1 * pc2 * training * high_training_cat + (pc1 + pc2 + training|ID), all_sims, control = lmerControl(optimizer = "bobyqa"))
+summary(ca23dg_model)
+sjPlot::plot_model(ca23dg_model, type = "pred", terms = c("pc1", "training", "age"))
+sjPlot::plot_model(ca23dg_model, type = "pred", terms = c("pc2", "training", "age"))
+
+
+ca23dg_body_model <- lmer(ca23dg_body ~ age * pc1 * pc2 * training * high_training_cat + (pc1 + pc2 + training|ID), all_sims)
+
+ca23dg_body_model <- lmer(ca23dg_body ~ pc1 * pc2 * training * high_training_cat + (pc1 + pc2 + training|ID), all_sims %>% filter(ID != 148) %>% filter(ID != 147))
+
+ca23dg_body_model <- lmer(ca23dg_body ~ (pc1 + pc2) * training + high_training_cat + (pc1 + pc2|ID), all_sims %>% filter(ID != 148) %>% filter(ID != 147) %>% filter(age == "old"))
+summary(ca23dg_body_model)
+sjPlot::plot_model(ca23dg_body_model, type = "pred", terms = c("pc1", "training"))
+sjPlot::plot_model(ca23dg_body_model, type = "pred", terms = c("pc2", "training"))
+
+ca1_model <- lmer(ca1 ~ age * pc1 * pc2 * training * high_training_cat + (training|ID), all_sims)
+summary(ca1_model)
+sjPlot::plot_model(ca1_model, type = "pred", terms = c("pc1", "training", "age"))
+sjPlot::plot_model(ca1_model, type = "pred", terms = c("pc2", "training", "age"))
+
+
+ca1_body_model <- lmer(ca1_body ~ age * pc1 * pc2 * training * high_training_cat + (training|ID), all_sims)
+summary(ca1_body_model)
+sjPlot::plot_model(ca1_body_model, type = "pred", terms = c("pc1", "training", "age"))
+sjPlot::plot_model(ca1_body_model, type = "pred", terms = c("pc2", "training", "age"))
+
+
+
+evc_model <- lmer(evc ~ age * pc1 * pc2 * training * high_training_cat + (training|ID), all_sims)
+summary(evc_model)
+sjPlot::plot_model(evc_model, type = "pred", terms = c("pc1", "training", "age"))
+sjPlot::plot_model(evc_model, type = "pred", terms = c("pc2", "training", "age"))
+
+ppa_model <- lmer(ppa ~ age * pc1 * pc2 * training * high_training_cat + (training|ID), all_sims)
+summary(ppa_model)
+sjPlot::plot_model(ppa_model, type = "pred", terms = c("pc1", "training", "age"))
+sjPlot::plot_model(ppa_model, type = "pred", terms = c("pc2", "training", "age"))
+
+```
+
+
+
+
+
+

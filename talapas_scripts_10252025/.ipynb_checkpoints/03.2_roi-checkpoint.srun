@@ -1,0 +1,27 @@
+#!/bin/bash
+#SBATCH --partition=short        ### Partition (like a queue in PBS)
+#SBATCH --job-name=roi      ### Job Name
+#SBATCH --output=./logs/03.2_roi_%j.out         ### File in which to store job output
+#SBATCH --error=./logs/03.2_roi_%j.err          ### File in which to store job error messages
+#SBATCH --time=0-23:00:00       ### Wall clock time limit in Days-HH:MM:SS
+#SBATCH --nodes=1               ### Number of nodes needed for the job
+#SBATCH --ntasks-per-node=1     ### Number of tasks to be launched per Node
+#SBATCH --account=mayrlab      ### Account used for job submission
+#SBATCH --partition=kuhl
+#SBATCH --mail-user=dgrtz@uoregon.edu
+#SBATCH --mail-type=END 
+
+# I added "-t2" in the following line in April 2025, after all the preprocessing was finished.
+module load miniconda-t2
+module load fsl
+
+conda init
+conda activate /home/dgrtz/.conda/envs/glacier_env
+
+python /gpfs/projects/kuhl_lab/dgrtz/glacier/scripts/python_code/roi.py -a -v
+
+
+
+
+
+

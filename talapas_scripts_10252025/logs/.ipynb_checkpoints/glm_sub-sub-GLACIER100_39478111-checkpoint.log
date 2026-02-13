@@ -1,0 +1,57 @@
+subsub-GLACIER100
+['/projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/behavior/sub100/sub100_exposure0_timing_2024-04-30_11h40.52.034.csv', '/projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/behavior/sub100/sub100_exposure1_timing_2024-04-30_11h40.52.034.csv', '/projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/behavior/sub100/sub100_exposure2_timing_2024-04-30_11h40.52.034.csv', '/projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/behavior/sub100/sub100_exposure3_timing_2024-04-30_11h40.52.034.csv', '/projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/behavior/sub100/sub100_exposure4_timing_2024-04-30_11h40.52.034.csv', '/projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/behavior/sub100/sub100_exposure5_timing_2024-04-30_11h40.52.034.csv', '/projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/behavior/sub100/sub100_exposure6_timing_2024-04-30_11h40.52.034.csv', '/projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/behavior/sub100/sub100_exposure7_timing_2024-04-30_11h40.52.034.csv']
+/projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/glm/sub-GLACIER100/temporary_files
+++ processing 1 input dataset(s), NN=2...
+++ padding all datasets by 0 (for dilations)
+++ have 8 volumes of input to combine
+++ frac 1 over 8 volumes gives min count 8
+++ voxel limits: 15499 clipped, 247792 survived, 376293 were zero
+++ writing result sub-GLACIER100_space-T1w_desc-brain_intersect_mask.nii.gz...
+++ Output dataset /projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/glm/sub-GLACIER100/temporary_files/sub-GLACIER100_space-T1w_desc-brain_intersect_mask.nii.gz
+
+Confounds regressor: trans_x, trans_y, trans_z, rot_x, rot_y, rot_z, framewise_displacement, a_comp_cor_00, a_comp_cor_01, a_comp_cor_02, a_comp_cor_03, a_comp_cor_04, a_comp_cor_05, csf.
+Mean center all regressors within each run.
+Framewise Displacement threshold: 0.5
+Standards DVARS threshold: 1.5
+Total censored TR number: 233(17.34%)
+++ 3dTstat: AFNI version=AFNI_24.1.06 (Apr 26 2024) [64-bit]
+++ Authored by: KR Hammett & RW Cox
+++ Output dataset /tmp/tmpvd_tytni/mean.nii.gz
+
+++ 3dcalc: AFNI version=AFNI_24.1.06 (Apr 26 2024) [64-bit]
+++ Authored by: A cast of thousands
+++ Output dataset /projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/glm/sub-GLACIER100/temporary_files/sub-GLACIER100_task-glacier_run-1_space-T1w_scaled.nii.gz
+
+/projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/fmriprep/fmriprep/sub-GLACIER100/func/sub-GLACIER100_task-glacier_run-1_space-T1w_desc-preproc_bold.nii.gz
+/projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/behavior/sub100/sub100_exposure0_timing_2024-04-30_11h40.52.034.csv
+/projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/behavior/sub100/sub100_exposure0_behav_2024-04-30_11h40.52.034.csv
+/projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/glm/sub-GLACIER100/confound_files/1_confounds.1D
+/projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/glm/sub-GLACIER100/confound_files/1_goodtr.1D
+
+########## Fitting model for 1 trial: beach19 ##########
+/home/dgrtz/abin/3dDeconvolve -DAFNI_USE_ERROR_FILE=NO -nodata 168 2.0 -local_times -polort A -num_stimts 2 -stim_times 1 /projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/glm/sub-GLACIER100/xmat_files/sub-GLACIER100_task-glacier_run-1_space-T1w_trlbeach19_ev-Target.1D 'SPMG1(6)' -stim_label 1 Target -stim_times 2 /projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/glm/sub-GLACIER100/xmat_files/sub-GLACIER100_task-glacier_run-1_space-T1w_trlbeach19_ev-Other.1D 'SPMG1(6)' -stim_label 2 Other -x1D /projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/glm/sub-GLACIER100/xmat_files/sub-GLACIER100_task-glacier_run-1_space-T1w_trlbeach19_xmat.1D -x1D_uncensored /projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/glm/sub-GLACIER100/xmat_files/sub-GLACIER100_task-glacier_run-1_space-T1w_trlbeach19_nocensor_xmat.1D -x1D_stop -ortvec /projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/glm/sub-GLACIER100/confound_files/1_confounds.1D confounds -censor /projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/glm/sub-GLACIER100/confound_files/1_goodtr.1D -stim_times_subtract 0.95 
+++ waveform setup: SPMG1(dur=6)
+++ 3dDeconvolve extending num_stimts from 2 to 16 due to -ortvec
+++ 3dDeconvolve: AFNI version=AFNI_24.1.06 (Apr 26 2024) [64-bit]
+++ Authored by: B. Douglas Ward, et al.
+++ using TR=2 seconds for -stim_times and -nodata
+++ using NT=168 time points for -nodata
+++ Imaging duration=336.0 s; Automatic polort=3
+++ -stim_times using TR=2 s for stimulus timing conversion
+++ -stim_times using TR=2 s for any -iresp output datasets
+++  [you can alter the -iresp TR via the -TR_times option]
+++ Subtracted 0.95 sec from 1 times for -stim_times 1
+++ -stim_times 1 using LOCAL times
+++ Subtracted 0.95 sec from 53 times for -stim_times 2
+++ -stim_times 2 using LOCAL times
+++ Number of time points: 168 (before censor) ; 127 (after)
+ + Number of parameters:  20 [18 baseline ; 2 signal]
+++ Wrote matrix values to file /projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/glm/sub-GLACIER100/xmat_files/sub-GLACIER100_task-glacier_run-1_space-T1w_trlbeach19_xmat.1D
+++ Wrote matrix values to file /projects/kuhl_lab/dgrtz/glacier/BIDS_files/derivatives/glm/sub-GLACIER100/xmat_files/sub-GLACIER100_task-glacier_run-1_space-T1w_trlbeach19_nocensor_xmat.1D
+++ ----- Signal+Baseline matrix condition [X] (127x20):  6.09532  ++ VERY GOOD ++
+++ ----- Signal-only matrix condition [X] (127x2):  1.00622  ++ VERY GOOD ++
+++ ----- Baseline-only matrix condition [X] (127x18):  5.05233  ++ VERY GOOD ++
+++ ----- stim_base-only matrix condition [X] (127x14):  3.84733  ++ VERY GOOD ++
+++ ----- polort-only matrix condition [X] (127x4):  1.29006  ++ VERY GOOD ++
+++ 3dDeconvolve exits: -x1D_stop option was invoked
+

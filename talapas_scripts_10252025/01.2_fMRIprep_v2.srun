@@ -1,0 +1,22 @@
+#!/bin/bash
+#SBATCH --job-name=fmriprep ### Job Name
+#SBATCH --output=./logs/01.2_fMRIprep_%j.out         ### File in which to store job output
+#SBATCH --error=./logs/01.2_fMRIprep_%j.err          ### File in which to store job error messages
+#SBATCH --time=2-23:00:00       ### Wall clock time limit in Days-HH:MM:SS
+#SBATCH --account=mayrlab      ### Account used for job submission
+#SBATCH --partition=kuhl
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=24GB
+#SBATCH --mail-user=dgrtz@uoregon.edu
+#SBATCH --mail-type=END
+
+singularity run --cleanenv \
+--bind /projects/kuhl_lab/dgrtz/glacier/BIDS_files:/bids,/home/dgrtz/kuhl_lab:/pirg /projects/kuhl_lab/shared/fmriprep-v23.2.0.simg \
+/bids /pirg/glacier/BIDS_files/derivatives/fmriprep/fmriprep participant --participant-label sub-GLACIER107 \
+--work-dir=/pirg/glacier/BIDS_files/derivatives/fmriprep/work \
+--fs-license-file=/pirg/glacier/scripts/license.txt \
+--output-spaces T1w MNI152NLin2009cAsym \
+--nprocs 8 \
+--omp-nthreads 8 \
+--mem_mb 24GB
+ 

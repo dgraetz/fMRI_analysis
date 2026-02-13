@@ -1,0 +1,1643 @@
+24.9132 	WARNING 	Monitor specification not found. Creating a temporary one...
+24.9439 	WARNING 	User requested fullscreen with size [1200  800], but screen is actually [1680, 1050]. Using actual size
+26.3964 	WARNING 	Couldn't measure a consistent frame rate!
+  - Is your graphics card set to sync to vertical blank?
+  - Are you running other processes on your computer?
+
+26.3969 	EXP 	Created window1 = Window(allowGUI=True, allowStencil=False, autoLog=True, backendConf=UNKNOWN, bitsMode=UNKNOWN, blendMode='avg', bpc=(8, 8, 8), color=array([0, 0, 0]), colorSpace='rgb', depthBits=8, fullscr=<method-wrapper '__getattribute__' of attributeSetter object at 0x7fad5ddab400>, gamma=None, gammaErrorPolicy='raise', lms=UNKNOWN, monitor=<psychopy.monitors.calibTools.Monitor object at 0x7fad5d4dd128>, multiSample=False, name='window1', numSamples=2, pos=[420.0, 262.5], screen=0, size=array([3360, 2100]), stencilBits=0, stereo=False, units='height', useFBO=False, useRetina=True, viewOri=0.0, viewPos=None, viewScale=None, waitBlanking=True, winType='pyglet')
+26.3971 	EXP 	window1: mouseVisible = True
+26.3982 	EXP 	window1: mouseVisible = False
+26.4136 	EXP 	Created start_fixation = ShapeStim(__class__=<class 'psychopy.visual.shape.ShapeStim'>, anchor=('center', 'center'), autoDraw=False, autoLog=True, closeShape=True, color=method-wrapper(...), colorSpace='rgb', contrast=None, depth=0.0, fillColor=array([1, 1, 1]), fillColorSpace='rgb', fillRGB=array([1, 1, 1]), interpolate=True, lineColor=array([1., 1., 1.]), lineColorSpace='rgb', lineRGB=array([1, 1, 1]), lineWidth=1, name='start_fixation', opacity=1, ori=0.0, pos=array([0., 0.]), size=array([0.05, 0.05]), units='height', vertices=ndarray(...), win=Window(...), windingRule=None)
+26.5494 	EXP 	Created round_start_text = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-1.0, flipHoriz=False, flipVert=False, font='Open Sans', fontFiles=[], height=0.05, italic=False, languageStyle='LTR', name='round_start_text', opacity=1, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='Hello World', units='height', win=Window(...), wrapWidth=1)
+26.5571 	EXP 	Created route_img = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, image='sin', interpolate=True, mask=None, maskParams=None, name='route_img', opacity=1, ori=0.0, pos=array([0., 0.]), size=array([0.6, 0.6]), texRes=512, units='height', win=Window(...))
+26.5640 	EXP 	Created learn_scene = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, image='sin', interpolate=True, mask=None, maskParams=None, name='learn_scene', opacity=1, ori=0.0, pos=array([-0.35,  0.  ]), size=array([0.5, 0.5]), texRes=512, units='height', win=Window(...))
+26.5707 	EXP 	Created learn_obj = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, image='sin', interpolate=True, mask=None, maskParams=None, name='learn_obj', opacity=1, ori=0.0, pos=array([0.35, 0.  ]), size=array([0.5, 0.5]), texRes=512, units='height', win=Window(...))
+26.5773 	EXP 	Created scene = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, image='sin', interpolate=True, mask=None, maskParams=None, name='scene', opacity=1, ori=0.0, pos=array([0. , 0.2]), size=array([0.4, 0.4]), texRes=512, units='height', win=Window(...))
+26.5842 	EXP 	Created choice1 = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, image='sin', interpolate=True, mask=None, maskParams=None, name='choice1', opacity=1, ori=0.0, pos=array([-0.35, -0.2 ]), size=array([0.3, 0.3]), texRes=512, units='height', win=Window(...))
+26.5907 	EXP 	Created choice2 = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, image='sin', interpolate=True, mask=None, maskParams=None, name='choice2', opacity=1, ori=0.0, pos=array([ 0. , -0.2]), size=array([0.3, 0.3]), texRes=512, units='height', win=Window(...))
+26.5973 	EXP 	Created choice3 = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, image='sin', interpolate=True, mask=None, maskParams=None, name='choice3', opacity=1, ori=0.0, pos=array([ 0.35, -0.2 ]), size=array([0.3, 0.3]), texRes=512, units='height', win=Window(...))
+26.6298 	WARNING 	t of last frame was 233.67ms (=1/4)
+26.6298 	EXP 	round_start_text: height = 0.05
+26.6298 	EXP 	round_start_text: height = 0.05
+26.6298 	EXP 	round_start_text: text = 'Learning 0\n\nMemorize scene-object associations\n\nPress g to start.'
+209.2558 	DATA 	Mouse: Left button down, pos=(556,612)
+209.2723 	DATA 	Mouse:  Left button up, pos=(556,612)
+370.4782 	DATA 	Keypress: g
+370.5049 	WARNING 	t of last frame was 343875.03ms (=1/0)
+372.6559 	WARNING 	t of last frame was 2150.98ms (=1/0)
+372.6559 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+372.6559 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+375.4922 	WARNING 	t of last frame was 2836.34ms (=1/0)
+376.5837 	WARNING 	Multiple dropped frames have occurred - I'll stop bothering you about them!
+376.5836 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+376.5836 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+380.5263 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+380.5263 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+384.5319 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach18.jpg'
+384.5319 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object26.jpg'
+387.0323 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+387.0323 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+391.0302 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach5.jpg'
+391.0302 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object12.jpg'
+393.5316 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+393.5316 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+397.5310 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach4.jpg'
+397.5310 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object38.jpg'
+400.0307 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach12.jpg'
+400.0307 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object46.jpg'
+402.5302 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+402.5302 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+406.5350 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+406.5350 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+410.5328 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+410.5328 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+414.5310 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+414.5310 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+418.5329 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+418.5329 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+422.5309 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+422.5309 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+426.5250 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach20.jpg'
+426.5250 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object6.jpg'
+429.0322 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+429.0322 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+433.0179 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+433.0179 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+437.0159 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+437.0159 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+441.0170 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+441.0170 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+445.0367 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+445.0367 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+449.0352 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach11.jpg'
+449.0352 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object44.jpg'
+451.5293 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach0.jpg'
+451.5293 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object42.jpg'
+454.0220 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach23.jpg'
+454.0220 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object33.jpg'
+456.5174 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+456.5174 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+460.5309 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+460.5309 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+464.5311 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+464.5311 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+468.5323 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach2.jpg'
+468.5323 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object29.jpg'
+471.0183 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+471.0183 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+475.0298 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+475.0298 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+479.0243 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+479.0243 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+483.0194 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+483.0194 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+487.0155 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+487.0155 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+491.0160 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+491.0160 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+495.0317 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+495.0317 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+499.0313 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+499.0313 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+503.0284 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+503.0284 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+507.0165 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+507.0165 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+511.0166 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+511.0166 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+515.0167 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+515.0167 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+519.0356 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+519.0356 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+523.0192 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+523.0192 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+527.0184 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+527.0184 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+531.0188 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+531.0188 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+535.0184 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+535.0184 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+539.0170 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+539.0170 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+543.0293 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach21.jpg'
+543.0293 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object22.jpg'
+545.5286 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+545.5286 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+549.5188 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+549.5188 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+553.5319 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach1.jpg'
+553.5319 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object11.jpg'
+556.0171 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+556.0171 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+560.0179 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+560.0179 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+564.0178 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+564.0178 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+568.0304 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+568.0304 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+572.0441 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+572.0441 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+576.0157 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+576.0157 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+580.0316 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach7.jpg'
+580.0316 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object27.jpg'
+582.5179 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+582.5179 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+586.5273 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+586.5273 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+590.5168 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+590.5168 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+594.5278 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach22.jpg'
+594.5278 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object25.jpg'
+597.0172 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+597.0172 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+601.0160 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+601.0160 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+605.0177 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+605.0177 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+609.0163 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+609.0163 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+613.0343 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+613.0343 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+617.0181 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+617.0181 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+621.0256 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach9.jpg'
+621.0256 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object32.jpg'
+623.5177 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+623.5177 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+627.5179 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+627.5179 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+631.5273 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach17.jpg'
+631.5273 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object4.jpg'
+634.0182 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+634.0182 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+638.0171 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+638.0171 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+642.0163 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+642.0163 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+646.0369 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+646.0369 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+650.0338 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach16.jpg'
+650.0338 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object35.jpg'
+652.5268 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach8.jpg'
+652.5268 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object31.jpg'
+655.0181 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+655.0181 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+659.0159 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+659.0159 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+663.0238 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach6.jpg'
+663.0238 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object40.jpg'
+665.5184 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+665.5184 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+669.5166 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+669.5166 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+673.5183 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+673.5183 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+677.5156 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+677.5156 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+681.5182 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+681.5182 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+685.5178 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+685.5178 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+689.5181 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+689.5181 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+693.5180 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+693.5180 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+697.5169 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+697.5169 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+701.5299 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach10.jpg'
+701.5299 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object9.jpg'
+704.0289 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach13.jpg'
+704.0289 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object23.jpg'
+706.5180 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+706.5180 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+710.5169 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+710.5169 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+714.5307 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach19.jpg'
+714.5307 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object15.jpg'
+717.0171 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+717.0171 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+721.0187 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+721.0187 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+725.0226 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+725.0226 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+729.0219 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+729.0219 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+733.0241 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach14.jpg'
+733.0241 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object30.jpg'
+735.5168 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+735.5168 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+739.5157 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+739.5157 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+743.5183 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+743.5183 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+747.5171 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+747.5171 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+751.5265 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+751.5265 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+755.5267 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+755.5267 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+759.5210 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+759.5210 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+763.5164 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+763.5164 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+767.5214 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+767.5214 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+771.5354 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach15.jpg'
+771.5354 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object47.jpg'
+774.0243 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach3.jpg'
+774.0243 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object10.jpg'
+776.5158 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+776.5158 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+780.5172 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+780.5172 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+784.5206 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+784.5206 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+788.5204 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+788.5204 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+792.5162 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+792.5162 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+796.5204 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+796.5204 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+800.5219 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+800.5219 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+804.5213 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+804.5213 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+808.5169 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+808.5169 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+812.5199 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+812.5199 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+816.5223 	EXP 	round_start_text: height = 0.05
+816.5223 	EXP 	round_start_text: height = 0.05
+816.5223 	EXP 	round_start_text: text = 'Testing 0\n\nSelect the correct object associated with the scene.\n\nPress g to start.'
+839.2005 	DATA 	Keypress: g
+841.2610 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach5.jpg'
+841.2610 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+841.2610 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object25.jpg'
+841.2610 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object12.jpg'
+845.6671 	DATA 	Keypress: l
+846.7127 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach13.jpg'
+846.7127 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object23.jpg'
+846.7127 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+846.7127 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object12.jpg'
+851.1428 	DATA 	Keypress: j
+852.1909 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+852.1909 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+852.1909 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+852.1909 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object27.jpg'
+857.1709 	DATA 	Keypress: j
+859.2200 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+859.2200 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+859.2200 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+859.2200 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object9.jpg'
+862.7595 	DATA 	Keypress: j
+864.8042 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach4.jpg'
+864.8042 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object42.jpg'
+864.8042 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object38.jpg'
+864.8042 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+871.9130 	DATA 	Keypress: k
+872.9597 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+872.9597 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+872.9597 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+872.9597 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object35.jpg'
+875.6181 	DATA 	Keypress: k
+877.6618 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+877.6618 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object26.jpg'
+877.6618 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+877.6618 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+883.5088 	DATA 	Keypress: k
+885.5529 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+885.5529 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+885.5529 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object22.jpg'
+885.5529 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+892.0835 	DATA 	Keypress: l
+894.1298 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach15.jpg'
+894.1298 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+894.1298 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object40.jpg'
+894.1298 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object47.jpg'
+897.8565 	DATA 	Keypress: k
+898.9048 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+898.9048 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+898.9048 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object47.jpg'
+898.9048 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+901.5201 	DATA 	Keypress: j
+903.5648 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+903.5648 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object32.jpg'
+903.5648 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+903.5648 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+909.7918 	DATA 	Keypress: k
+911.8345 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach21.jpg'
+911.8345 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object22.jpg'
+911.8345 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+911.8345 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object35.jpg'
+914.7807 	DATA 	Keypress: k
+915.8242 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach22.jpg'
+915.8242 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+915.8242 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object32.jpg'
+915.8242 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object25.jpg'
+919.4015 	DATA 	Keypress: j
+920.4451 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach0.jpg'
+920.4451 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object42.jpg'
+920.4451 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object46.jpg'
+920.4451 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+929.8710 	DATA 	Keypress: k
+930.9208 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+930.9208 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object44.jpg'
+930.9208 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+930.9208 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+933.4251 	DATA 	Keypress: k
+935.4683 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach20.jpg'
+935.4683 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object11.jpg'
+935.4683 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object6.jpg'
+935.4683 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+940.6927 	DATA 	Keypress: j
+941.7396 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach19.jpg'
+941.7396 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object15.jpg'
+941.7396 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object26.jpg'
+941.7396 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+945.3606 	DATA 	Keypress: j
+946.4063 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach8.jpg'
+946.4063 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object31.jpg'
+946.4063 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+946.4063 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object6.jpg'
+949.6454 	DATA 	Keypress: j
+950.6909 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach11.jpg'
+950.6909 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object44.jpg'
+950.6909 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+950.6909 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object47.jpg'
+955.2102 	DATA 	Keypress: l
+956.2537 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach18.jpg'
+956.2537 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object30.jpg'
+956.2537 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+956.2537 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object26.jpg'
+959.6846 	DATA 	Keypress: j
+960.7328 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach2.jpg'
+960.7328 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object29.jpg'
+960.7328 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+960.7328 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object4.jpg'
+962.7049 	DATA 	Keypress: j
+963.7530 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+963.7530 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+963.7530 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+963.7530 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object38.jpg'
+968.8436 	DATA 	Keypress: k
+970.8865 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach14.jpg'
+970.8865 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object9.jpg'
+970.8865 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+970.8865 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object30.jpg'
+974.8964 	DATA 	Keypress: j
+975.9394 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach9.jpg'
+975.9394 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object32.jpg'
+975.9394 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object31.jpg'
+975.9394 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+980.9182 	DATA 	Keypress: k
+981.9677 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+981.9677 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+981.9677 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object11.jpg'
+981.9677 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+988.6176 	DATA 	Keypress: j
+990.6660 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach17.jpg'
+990.6660 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object4.jpg'
+990.6660 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object38.jpg'
+990.6660 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+1000.6666 	DATA 	No keypress (maxWait exceeded)
+1001.7128 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+1001.7128 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object33.jpg'
+1001.7128 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+1001.7128 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+1006.1371 	DATA 	Keypress: l
+1008.1919 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+1008.1919 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+1008.1919 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+1008.1919 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object30.jpg'
+1011.4102 	DATA 	Keypress: k
+1013.4702 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach16.jpg'
+1013.4702 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+1013.4702 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object35.jpg'
+1013.4702 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object15.jpg'
+1016.1577 	DATA 	Keypress: l
+1017.2052 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+1017.2052 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+1017.2052 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object25.jpg'
+1017.2052 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+1021.2488 	DATA 	Keypress: l
+1023.2924 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+1023.2924 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+1023.2924 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object10.jpg'
+1023.2924 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+1026.6533 	DATA 	Keypress: l
+1028.6993 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach3.jpg'
+1028.6993 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object33.jpg'
+1028.6993 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+1028.6993 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object10.jpg'
+1033.9253 	DATA 	Keypress: l
+1034.9705 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+1034.9705 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+1034.9705 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+1034.9705 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object4.jpg'
+1039.2461 	DATA 	Keypress: j
+1041.2915 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+1041.2915 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+1041.2915 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object6.jpg'
+1041.2915 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+1046.3640 	DATA 	Keypress: j
+1048.4076 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach23.jpg'
+1048.4076 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+1048.4076 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object10.jpg'
+1048.4076 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object33.jpg'
+1052.7396 	DATA 	Keypress: k
+1053.7868 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+1053.7868 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+1053.7868 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+1053.7868 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object42.jpg'
+1057.5535 	DATA 	Keypress: j
+1059.6004 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach1.jpg'
+1059.6004 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object44.jpg'
+1059.6004 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+1059.6004 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object11.jpg'
+1066.4471 	DATA 	Keypress: l
+1067.4964 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+1067.4964 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+1067.4964 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object40.jpg'
+1067.4964 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+1071.2123 	DATA 	Keypress: l
+1073.2566 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach7.jpg'
+1073.2566 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object23.jpg'
+1073.2566 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+1073.2566 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object27.jpg'
+1076.1487 	DATA 	Keypress: j
+1077.1925 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach6.jpg'
+1077.1925 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object40.jpg'
+1077.1925 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object29.jpg'
+1077.1925 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+1079.6687 	DATA 	Keypress: k
+1080.7168 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach12.jpg'
+1080.7168 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object46.jpg'
+1080.7168 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+1080.7168 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object27.jpg'
+1085.7874 	DATA 	Keypress: j
+1086.8337 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+1086.8337 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+1086.8337 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object23.jpg'
+1086.8337 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+1090.5076 	DATA 	Keypress: l
+1092.5541 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+1092.5541 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+1092.5541 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object29.jpg'
+1092.5541 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+1099.5589 	DATA 	Keypress: j
+1101.6067 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+1101.6067 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+1101.6067 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object46.jpg'
+1101.6067 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+1106.4347 	DATA 	Keypress: j
+1108.4841 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+1108.4841 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object15.jpg'
+1108.4841 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+1108.4841 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+1114.3181 	DATA 	Keypress: k
+1116.3633 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+1116.3633 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object12.jpg'
+1116.3633 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+1116.3633 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+1125.8377 	DATA 	Keypress: l
+1127.8838 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+1127.8838 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+1127.8838 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+1127.8838 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object31.jpg'
+1135.3606 	DATA 	Keypress: j
+1137.4042 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach10.jpg'
+1137.4042 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object9.jpg'
+1137.4042 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object22.jpg'
+1137.4042 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+1143.1164 	DATA 	Keypress: k
+1144.1461 	EXP 	round_start_text: height = 0.05
+1144.1461 	EXP 	round_start_text: height = 0.05
+1144.1461 	EXP 	round_start_text: text = 'Learning 1\n\nMemorize scene-object associations\n\nPress g to start.'
+1148.3309 	DATA 	Keypress: g
+1150.3682 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+1150.3682 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+1153.8690 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+1153.8690 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+1157.3825 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+1157.3825 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+1160.8817 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+1160.8817 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+1164.3709 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+1164.3709 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+1167.8680 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach1.jpg'
+1167.8680 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object11.jpg'
+1169.8709 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+1169.8709 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+1173.3710 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+1173.3710 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+1176.8717 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+1176.8717 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+1180.3694 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach12.jpg'
+1180.3694 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object46.jpg'
+1182.3709 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+1182.3709 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+1185.8687 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+1185.8687 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+1189.3693 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach15.jpg'
+1189.3693 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object47.jpg'
+1191.3681 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+1191.3681 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+1194.8680 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+1194.8680 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+1198.3684 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+1198.3684 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+1201.8703 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+1201.8703 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+1205.3674 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach7.jpg'
+1205.3674 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object27.jpg'
+1207.3698 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+1207.3698 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+1210.8708 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+1210.8708 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+1214.3693 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+1214.3693 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+1217.8718 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach13.jpg'
+1217.8718 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object23.jpg'
+1219.8683 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+1219.8683 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+1223.3699 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+1223.3699 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+1226.8678 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach18.jpg'
+1226.8678 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object26.jpg'
+1228.8683 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+1228.8683 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+1232.3706 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+1232.3706 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+1235.8690 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach16.jpg'
+1235.8690 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object35.jpg'
+1237.8689 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+1237.8689 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+1241.3700 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+1241.3700 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+1243.8324 	DATA 	Mouse: wheel shift=(0,0), pos=(554,616)
+1243.8326 	DATA 	Mouse: wheel shift=(0,0), pos=(554,616)
+1243.8329 	DATA 	Mouse: wheel shift=(0,0), pos=(554,616)
+1244.8531 	DATA 	Mouse: wheel shift=(-1,0), pos=(554,616)
+1244.8534 	DATA 	Mouse: wheel shift=(0,0), pos=(554,616)
+1244.8539 	DATA 	Mouse: wheel shift=(0,0), pos=(554,616)
+1244.8542 	DATA 	Mouse: wheel shift=(0,0), pos=(554,616)
+1244.8547 	DATA 	Mouse: wheel shift=(0,0), pos=(554,616)
+1244.8552 	DATA 	Mouse: wheel shift=(0,0), pos=(553,616)
+1244.8557 	DATA 	Mouse: wheel shift=(0,0), pos=(553,616)
+1244.8562 	DATA 	Mouse: wheel shift=(0,0), pos=(553,616)
+1244.8567 	DATA 	Mouse: wheel shift=(-1,0), pos=(552,616)
+1244.8572 	DATA 	Mouse: wheel shift=(0,0), pos=(548,616)
+1244.8577 	DATA 	Mouse: wheel shift=(0,0), pos=(543,617)
+1244.8581 	DATA 	Mouse: wheel shift=(0,0), pos=(538,619)
+1244.8586 	DATA 	Mouse: wheel shift=(0,0), pos=(537,619)
+1244.8591 	DATA 	Mouse: wheel shift=(0,0), pos=(538,619)
+1244.8596 	DATA 	Mouse: wheel shift=(0,0), pos=(546,618)
+1244.8601 	DATA 	Mouse: wheel shift=(0,0), pos=(551,617)
+1244.8606 	DATA 	Mouse: wheel shift=(0,0), pos=(555,616)
+1244.8611 	DATA 	Mouse: wheel shift=(0,0), pos=(557,615)
+1244.8616 	DATA 	Mouse: wheel shift=(0,0), pos=(559,615)
+1244.8621 	DATA 	Mouse: wheel shift=(0,0), pos=(559,614)
+1244.8626 	DATA 	Mouse: wheel shift=(0,0), pos=(559,613)
+1244.8630 	DATA 	Mouse: wheel shift=(0,0), pos=(559,613)
+1244.8633 	DATA 	Mouse: wheel shift=(0,0), pos=(559,613)
+1244.8779 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+1244.8779 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+1248.3709 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+1248.3709 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+1251.8700 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+1251.8700 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+1255.3681 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+1255.3681 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+1258.8678 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach6.jpg'
+1258.8678 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object40.jpg'
+1260.8679 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach2.jpg'
+1260.8679 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object29.jpg'
+1262.8679 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach3.jpg'
+1262.8679 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object10.jpg'
+1264.8704 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+1264.8704 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+1268.3694 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+1268.3694 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+1271.8678 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach5.jpg'
+1271.8678 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object12.jpg'
+1273.8704 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+1273.8704 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+1277.3699 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+1277.3699 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+1280.8672 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach0.jpg'
+1280.8672 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object42.jpg'
+1282.8695 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+1282.8695 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+1286.3697 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+1286.3697 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+1288.8326 	DATA 	Mouse: Left button down, pos=(582,603)
+1288.8333 	DATA 	Mouse:  Left button up, pos=(582,603)
+1289.8684 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+1289.8684 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+1293.3700 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+1293.3700 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+1296.8713 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+1296.8713 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+1300.3707 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+1300.3707 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+1303.8685 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+1303.8685 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+1307.3709 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+1307.3709 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+1310.8685 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+1310.8685 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+1314.3691 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+1314.3691 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+1317.8686 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach4.jpg'
+1317.8686 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object38.jpg'
+1319.8687 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+1319.8687 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+1323.3666 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach9.jpg'
+1323.3666 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object32.jpg'
+1325.3689 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+1325.3689 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+1328.8727 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+1328.8727 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+1332.3737 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+1332.3737 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+1335.8684 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+1335.8684 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+1339.3694 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+1339.3694 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+1342.8679 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+1342.8679 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+1346.3735 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+1346.3735 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+1349.8731 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+1349.8731 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+1353.3694 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+1353.3694 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+1356.8736 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+1356.8736 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+1360.3731 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+1360.3731 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+1363.8732 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+1363.8732 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+1367.3684 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+1367.3684 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+1370.8728 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+1370.8728 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+1374.3678 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+1374.3678 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+1377.8690 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+1377.8690 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+1381.3731 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+1381.3731 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+1384.8667 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach23.jpg'
+1384.8667 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object33.jpg'
+1386.8674 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach22.jpg'
+1386.8674 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object25.jpg'
+1388.8738 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+1388.8738 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+1392.3722 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+1392.3722 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+1395.8747 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+1395.8747 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+1398.3327 	DATA 	Mouse: wheel shift=(0,0), pos=(585,602)
+1399.3711 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+1399.3711 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+1402.8678 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+1402.8678 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+1406.3740 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+1406.3740 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+1409.8744 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+1409.8744 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+1413.3679 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+1413.3679 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+1416.8795 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+1416.8795 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+1420.3787 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+1420.3787 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+1423.8748 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+1423.8748 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+1427.3764 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+1427.3764 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+1430.8804 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+1430.8804 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+1434.3734 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+1434.3734 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+1437.8670 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach10.jpg'
+1437.8670 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object9.jpg'
+1439.8717 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+1439.8717 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+1443.3740 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+1443.3740 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+1446.8717 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach11.jpg'
+1446.8717 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object44.jpg'
+1448.8725 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+1448.8725 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+1452.3543 	DATA 	Mouse: wheel shift=(0,0), pos=(585,602)
+1452.3733 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+1452.3733 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+1455.8718 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+1455.8718 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+1459.3726 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach17.jpg'
+1459.3726 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object4.jpg'
+1461.3704 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach19.jpg'
+1461.3704 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object15.jpg'
+1463.3753 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+1463.3753 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+1466.8722 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+1466.8722 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+1470.3733 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach8.jpg'
+1470.3733 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object31.jpg'
+1472.3704 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach14.jpg'
+1472.3704 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object30.jpg'
+1474.3734 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+1474.3734 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+1477.8724 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+1477.8724 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+1481.3749 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+1481.3749 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+1484.8738 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+1484.8738 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+1488.3704 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach21.jpg'
+1488.3704 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object22.jpg'
+1490.3742 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+1490.3742 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+1493.8736 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+1493.8736 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+1497.3745 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+1497.3745 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+1500.8703 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach20.jpg'
+1500.8703 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object6.jpg'
+1502.8744 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+1502.8744 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+1506.3766 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+1506.3766 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+1509.8788 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+1509.8788 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+1513.3735 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+1513.3735 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+1516.8738 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+1516.8738 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+1520.3737 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+1520.3737 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+1523.8735 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+1523.8735 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+1527.3733 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+1527.3733 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+1530.8731 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+1530.8731 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+1534.3533 	EXP 	round_start_text: height = 0.05
+1534.3533 	EXP 	round_start_text: height = 0.05
+1534.3533 	EXP 	round_start_text: text = 'Testing 1\n\nSelect the correct object associated with the scene.\n\nPress g to start.'
+1537.7035 	DATA 	Keypress: g
+1539.7491 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach8.jpg'
+1539.7491 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+1539.7491 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object27.jpg'
+1539.7491 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object31.jpg'
+1544.5004 	DATA 	Keypress: j
+1545.5461 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach11.jpg'
+1545.5461 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+1545.5461 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object44.jpg'
+1545.5461 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object40.jpg'
+1549.3651 	DATA 	Keypress: l
+1550.4108 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+1550.4108 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+1550.4108 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object33.jpg'
+1550.4108 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+1552.5583 	DATA 	Keypress: l
+1554.6075 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+1554.6075 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+1554.6075 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+1554.6075 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object27.jpg'
+1555.8828 	DATA 	Keypress: j
+1557.9263 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach5.jpg'
+1557.9263 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object12.jpg'
+1557.9263 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+1557.9263 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object42.jpg'
+1561.1068 	DATA 	Keypress: l
+1562.1530 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach7.jpg'
+1562.1530 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object38.jpg'
+1562.1530 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+1562.1530 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object27.jpg'
+1568.6245 	DATA 	Keypress: l
+1569.6720 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach13.jpg'
+1569.6720 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object23.jpg'
+1569.6720 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object31.jpg'
+1569.6720 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+1572.9752 	DATA 	Keypress: k
+1574.0209 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach0.jpg'
+1574.0209 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object4.jpg'
+1574.0209 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object42.jpg'
+1574.0209 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+1577.2961 	DATA 	Keypress: k
+1578.3401 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach2.jpg'
+1578.3401 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+1578.3401 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object30.jpg'
+1578.3401 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object29.jpg'
+1583.4179 	DATA 	Keypress: l
+1584.4674 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+1584.4674 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object44.jpg'
+1584.4674 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+1584.4674 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+1588.1388 	DATA 	Keypress: k
+1590.1860 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+1590.1860 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+1590.1860 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object15.jpg'
+1590.1860 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+1593.5765 	DATA 	Keypress: j
+1595.6211 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+1595.6211 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+1595.6211 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object47.jpg'
+1595.6211 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+1598.3003 	DATA 	Keypress: j
+1600.3510 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+1600.3510 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object35.jpg'
+1600.3510 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+1600.3510 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+1603.4511 	DATA 	Keypress: l
+1605.5003 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach12.jpg'
+1605.5003 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+1605.5003 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object46.jpg'
+1605.5003 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object12.jpg'
+1611.8856 	DATA 	Keypress: k
+1612.9334 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+1612.9334 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+1612.9334 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+1612.9334 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object26.jpg'
+1616.9576 	DATA 	Keypress: j
+1619.0031 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach21.jpg'
+1619.0031 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object6.jpg'
+1619.0031 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object22.jpg'
+1619.0031 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+1623.8292 	DATA 	Keypress: j
+1624.8739 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach19.jpg'
+1624.8739 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object22.jpg'
+1624.8739 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object15.jpg'
+1624.8739 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+1632.7360 	DATA 	Keypress: k
+1633.7857 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+1633.7857 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+1633.7857 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+1633.7857 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object22.jpg'
+1636.4553 	DATA 	Keypress: k
+1638.5026 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+1638.5026 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+1638.5026 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+1638.5026 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object11.jpg'
+1642.5847 	DATA 	Keypress: j
+1644.6328 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach16.jpg'
+1644.6328 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object47.jpg'
+1644.6328 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+1644.6328 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object35.jpg'
+1650.7038 	DATA 	Keypress: j
+1651.7603 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+1651.7603 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+1651.7603 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+1651.7603 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object23.jpg'
+1656.4383 	DATA 	Keypress: k
+1658.4907 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach22.jpg'
+1658.4907 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+1658.4907 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object26.jpg'
+1658.4907 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object25.jpg'
+1660.5821 	DATA 	Keypress: l
+1661.6314 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+1661.6314 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+1661.6314 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+1661.6314 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object38.jpg'
+1663.5133 	DATA 	Keypress: k
+1665.5556 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach10.jpg'
+1665.5556 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object9.jpg'
+1665.5556 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+1665.5556 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object10.jpg'
+1670.1158 	DATA 	Keypress: l
+1671.1599 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach14.jpg'
+1671.1599 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+1671.1599 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object30.jpg'
+1671.1599 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object33.jpg'
+1675.8140 	DATA 	Keypress: k
+1676.8644 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+1676.8644 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+1676.8644 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+1676.8644 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object46.jpg'
+1681.1324 	DATA 	Keypress: j
+1683.1763 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach9.jpg'
+1683.1763 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+1683.1763 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object32.jpg'
+1683.1763 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object23.jpg'
+1688.8974 	DATA 	Keypress: l
+1689.9428 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach15.jpg'
+1689.9428 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+1689.9428 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object35.jpg'
+1689.9428 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object47.jpg'
+1694.5997 	DATA 	Keypress: l
+1695.6464 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach1.jpg'
+1695.6464 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object11.jpg'
+1695.6464 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object32.jpg'
+1695.6464 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+1700.3217 	DATA 	Keypress: j
+1701.3705 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+1701.3705 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+1701.3705 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object30.jpg'
+1701.3705 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+1705.5323 	DATA 	Keypress: l
+1707.5797 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+1707.5797 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+1707.5797 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object25.jpg'
+1707.5797 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+1710.0144 	DATA 	Keypress: l
+1712.0610 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+1712.0610 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+1712.0610 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+1712.0610 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object12.jpg'
+1713.8290 	DATA 	Keypress: k
+1715.8726 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+1715.8726 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+1715.8726 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+1715.8726 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object10.jpg'
+1717.8820 	DATA 	Keypress: k
+1719.9268 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach4.jpg'
+1719.9268 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object29.jpg'
+1719.9268 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object38.jpg'
+1719.9268 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+1724.6278 	DATA 	Keypress: k
+1725.6727 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach17.jpg'
+1725.6727 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object9.jpg'
+1725.6727 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+1725.6727 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object4.jpg'
+1728.5329 	DATA 	Keypress: l
+1729.5808 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach18.jpg'
+1729.5808 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+1729.5808 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object26.jpg'
+1729.5808 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object25.jpg'
+1736.0435 	DATA 	Keypress: l
+1737.0892 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+1737.0892 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object9.jpg'
+1737.0892 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+1737.0892 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+1739.8302 	DATA 	Keypress: k
+1741.8750 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+1741.8750 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+1741.8750 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+1741.8750 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object32.jpg'
+1744.3560 	DATA 	Keypress: j
+1746.4001 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+1746.4001 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+1746.4001 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+1746.4001 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object40.jpg'
+1748.3871 	DATA 	Keypress: j
+1750.4356 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+1750.4356 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+1750.4356 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object6.jpg'
+1750.4356 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+1753.3315 	DATA 	Keypress: l
+1755.3779 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach6.jpg'
+1755.3779 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+1755.3779 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object40.jpg'
+1755.3779 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object11.jpg'
+1760.1926 	DATA 	Keypress: l
+1761.2398 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+1761.2398 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object42.jpg'
+1761.2398 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+1761.2398 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+1763.5283 	DATA 	Keypress: l
+1765.5719 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach20.jpg'
+1765.5719 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object44.jpg'
+1765.5719 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+1765.5719 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object6.jpg'
+1769.2291 	DATA 	Keypress: l
+1770.2797 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+1770.2797 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+1770.2797 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object29.jpg'
+1770.2797 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+1775.1779 	DATA 	Keypress: j
+1777.2215 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach23.jpg'
+1777.2215 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object15.jpg'
+1777.2215 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object33.jpg'
+1777.2215 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+1778.8020 	DATA 	Keypress: k
+1779.8513 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+1779.8513 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object4.jpg'
+1779.8513 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+1779.8513 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+1784.0086 	DATA 	Keypress: l
+1786.0534 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+1786.0534 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object31.jpg'
+1786.0534 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+1786.0534 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+1793.2953 	DATA 	Keypress: l
+1795.3400 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach3.jpg'
+1795.3400 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object46.jpg'
+1795.3400 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object10.jpg'
+1795.3400 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+1800.9500 	DATA 	Keypress: j
+1801.9803 	EXP 	round_start_text: height = 0.05
+1801.9803 	EXP 	round_start_text: height = 0.05
+1801.9803 	EXP 	round_start_text: text = 'Learning 2\n\nMemorize scene-object associations\n\nPress g to start.'
+1806.6615 	DATA 	Keypress: g
+1808.7015 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+1808.7015 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+1811.7005 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+1811.7005 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+1814.7022 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+1814.7022 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+1817.6997 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+1817.6997 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+1820.6986 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach19.jpg'
+1820.6986 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object15.jpg'
+1822.6995 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+1822.6995 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+1825.7075 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+1825.7075 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+1828.7108 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+1828.7108 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+1831.7013 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+1831.7013 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+1834.6982 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach6.jpg'
+1834.6982 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object40.jpg'
+1836.6997 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+1836.6997 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+1839.7011 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+1839.7011 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+1842.6999 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+1842.6999 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+1845.6999 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach12.jpg'
+1845.6999 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object46.jpg'
+1847.7024 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+1847.7024 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+1850.7018 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+1850.7018 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+1853.7004 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+1853.7004 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+1856.7006 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+1856.7006 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+1858.6633 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1858.6636 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1858.6638 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1858.6640 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1859.7001 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+1859.7001 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+1861.6630 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1861.6633 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1862.7000 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach17.jpg'
+1862.7000 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object4.jpg'
+1864.6989 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+1864.6989 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+1867.6985 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach2.jpg'
+1867.6985 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object29.jpg'
+1869.7008 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+1869.7008 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+1872.6994 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+1872.6994 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+1875.6995 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+1875.6995 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+1877.6630 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1877.6633 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1877.6635 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1877.6638 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1878.7007 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+1878.7007 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+1880.6630 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1881.7006 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+1881.7006 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+1883.6630 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1884.7104 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+1884.7104 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+1887.6925 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1887.6929 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1887.7110 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+1887.7110 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+1890.7003 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+1890.7003 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+1892.6630 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1892.6633 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1893.6997 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach11.jpg'
+1893.6997 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object44.jpg'
+1895.6985 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach3.jpg'
+1895.6985 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object10.jpg'
+1897.7003 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+1897.7003 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+1900.6973 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach9.jpg'
+1900.6973 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object32.jpg'
+1902.7013 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+1902.7013 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+1904.6630 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1905.6849 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1905.6997 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach8.jpg'
+1905.6997 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object31.jpg'
+1906.6633 	DATA 	Mouse: Left button down, pos=(584,613)
+1906.6637 	DATA 	Mouse:  Left button up, pos=(584,613)
+1906.6641 	DATA 	Mouse: Left button down, pos=(584,613)
+1906.6645 	DATA 	Mouse:  Left button up, pos=(584,613)
+1906.6649 	DATA 	Mouse: Left button down, pos=(584,613)
+1906.6653 	DATA 	Mouse:  Left button up, pos=(584,613)
+1906.6657 	DATA 	Mouse: Left button down, pos=(584,613)
+1906.6661 	DATA 	Mouse:  Left button up, pos=(584,613)
+1907.6850 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1907.6853 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1907.7000 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+1907.7000 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+1909.6630 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1909.6633 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1909.6635 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1909.6637 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1909.6640 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1909.6642 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1909.6644 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1909.6647 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1909.6649 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1909.6651 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1910.6839 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1910.6843 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1910.6845 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1910.6990 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach4.jpg'
+1910.6990 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object38.jpg'
+1911.6630 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1911.6633 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1912.7010 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+1912.7010 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+1914.6630 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1914.6633 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1914.6635 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1914.6638 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1914.6640 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1914.6642 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1915.6827 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1915.6830 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1915.6833 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1915.6835 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1915.6979 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach5.jpg'
+1915.6979 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object12.jpg'
+1916.6630 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1916.6633 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1916.6635 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1917.6865 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1917.6868 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1917.6873 	DATA 	Mouse: Left button down, pos=(584,613)
+1917.6877 	DATA 	Mouse:  Left button up, pos=(584,613)
+1917.6880 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1917.6882 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1917.7022 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+1917.7022 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+1919.6633 	DATA 	Mouse: Left button down, pos=(584,613)
+1919.6637 	DATA 	Mouse:  Left button up, pos=(584,613)
+1919.6640 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1919.6642 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1919.6648 	DATA 	Mouse: Left button down, pos=(584,613)
+1919.6652 	DATA 	Mouse:  Left button up, pos=(584,613)
+1919.6657 	DATA 	Mouse: Left button down, pos=(584,613)
+1919.6662 	DATA 	Mouse:  Left button up, pos=(584,613)
+1919.6666 	DATA 	Mouse: Left button down, pos=(584,613)
+1919.6670 	DATA 	Mouse:  Left button up, pos=(584,613)
+1919.6674 	DATA 	Mouse: Left button down, pos=(584,613)
+1919.6678 	DATA 	Mouse:  Left button up, pos=(584,613)
+1919.6682 	DATA 	Mouse: Left button down, pos=(584,613)
+1919.6685 	DATA 	Mouse:  Left button up, pos=(584,613)
+1919.6688 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1919.6690 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1919.6694 	DATA 	Mouse: Left button down, pos=(584,613)
+1919.6698 	DATA 	Mouse:  Left button up, pos=(584,613)
+1920.6869 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1920.6871 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1920.6874 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1920.6876 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1920.6879 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1920.6881 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1920.6884 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1920.6886 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1920.7027 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+1920.7027 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+1922.6630 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1922.6633 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1922.6635 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1922.6638 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1922.6640 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1922.6642 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1922.6645 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1922.6647 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1922.6649 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1923.7003 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+1923.7003 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+1926.6990 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+1926.6990 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+1929.7001 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+1929.7001 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+1932.7015 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+1932.7015 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+1935.6986 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach18.jpg'
+1935.6986 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object26.jpg'
+1937.6847 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1937.6850 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1937.6852 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1937.6993 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach13.jpg'
+1937.6993 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object23.jpg'
+1938.6630 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1938.6632 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1938.6635 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1938.6637 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1939.6864 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1939.6868 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1939.6870 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1939.7012 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+1939.7012 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+1941.6630 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1941.6633 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1941.6635 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1941.6637 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1941.6640 	DATA 	Mouse: wheel shift=(0,0), pos=(584,613)
+1942.7074 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+1942.7074 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+1945.7074 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+1945.7074 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+1948.6989 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+1948.6989 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+1951.6977 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach21.jpg'
+1951.6977 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object22.jpg'
+1953.7017 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+1953.7017 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+1956.6972 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach23.jpg'
+1956.6972 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object33.jpg'
+1958.7027 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+1958.7027 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+1961.6996 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach16.jpg'
+1961.6996 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object35.jpg'
+1963.7016 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+1963.7016 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+1966.6992 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+1966.6992 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+1969.7012 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+1969.7012 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+1972.6991 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+1972.6991 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+1975.6974 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach10.jpg'
+1975.6974 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object9.jpg'
+1977.6978 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach22.jpg'
+1977.6978 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object25.jpg'
+1979.6998 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach15.jpg'
+1979.6998 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object47.jpg'
+1981.6986 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+1981.6986 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+1984.7013 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+1984.7013 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+1987.7007 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+1987.7007 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+1990.7008 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+1990.7008 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+1993.7014 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+1993.7014 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+1996.7001 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+1996.7001 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+1999.7021 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+1999.7021 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+2002.6986 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+2002.6986 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+2005.6987 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+2005.6987 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+2008.6989 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+2008.6989 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+2011.7003 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+2011.7003 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+2014.7009 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+2014.7009 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+2017.7004 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+2017.7004 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+2020.7018 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+2020.7018 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+2023.7012 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+2023.7012 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+2026.7001 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+2026.7001 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+2029.7009 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+2029.7009 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+2032.6999 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+2032.6999 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+2035.7019 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+2035.7019 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+2038.7071 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+2038.7071 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+2041.7063 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach7.jpg'
+2041.7063 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object27.jpg'
+2043.7057 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+2043.7057 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+2046.7001 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+2046.7001 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+2049.6995 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+2049.6995 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+2052.7022 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+2052.7022 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+2055.7006 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+2055.7006 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+2058.7114 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+2058.7114 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+2061.7011 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+2061.7011 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+2064.7003 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+2064.7003 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+2067.6997 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+2067.6997 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+2070.7010 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+2070.7010 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+2073.7063 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+2073.7063 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+2076.7045 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+2076.7045 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+2079.7036 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+2079.7036 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+2082.7057 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+2082.7057 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+2085.6994 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+2085.6994 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+2088.6991 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+2088.6991 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+2091.6979 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach14.jpg'
+2091.6979 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object30.jpg'
+2093.6987 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+2093.6987 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+2096.7031 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+2096.7031 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+2098.6635 	DATA 	Mouse: wheel shift=(0,0), pos=(615,631)
+2098.6640 	DATA 	Mouse: wheel shift=(0,-4), pos=(615,631)
+2098.6644 	DATA 	Mouse: wheel shift=(0,0), pos=(614,631)
+2099.7047 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+2099.7047 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+2102.6982 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+2102.6982 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+2105.6983 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+2105.6983 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+2108.6995 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+2108.6995 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+2111.7062 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+2111.7062 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+2114.7044 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+2114.7044 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+2117.6992 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach1.jpg'
+2117.6992 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object11.jpg'
+2119.6990 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+2119.6990 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+2122.6994 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+2122.6994 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+2125.6984 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach0.jpg'
+2125.6984 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object42.jpg'
+2127.6983 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach20.jpg'
+2127.6983 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object6.jpg'
+2129.7038 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+2129.7038 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+2132.7033 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+2132.7033 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+2135.7016 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+2135.7016 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+2138.7036 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+2138.7036 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+2141.7042 	EXP 	learn_scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+2141.7042 	EXP 	learn_obj: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+2144.6843 	EXP 	round_start_text: height = 0.05
+2144.6843 	EXP 	round_start_text: height = 0.05
+2144.6843 	EXP 	round_start_text: text = 'Testing 2\n\nSelect the correct object associated with the scene.\n\nPress g to start.'
+2154.0353 	DATA 	Keypress: g
+2156.0805 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo23.jpg'
+2156.0805 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object35.jpg'
+2156.0805 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+2156.0805 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+2157.8728 	DATA 	Keypress: k
+2159.9198 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach20.jpg'
+2159.9198 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+2159.9198 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object6.jpg'
+2159.9198 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object33.jpg'
+2164.4016 	DATA 	Keypress: k
+2165.4487 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo21.jpg'
+2165.4487 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+2165.4487 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+2165.4487 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object6.jpg'
+2167.7006 	DATA 	Keypress: j
+2169.7446 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach0.jpg'
+2169.7446 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+2169.7446 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object42.jpg'
+2169.7446 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object25.jpg'
+2172.6324 	DATA 	Keypress: k
+2173.6907 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo22.jpg'
+2173.6907 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object4.jpg'
+2173.6907 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+2173.6907 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+2175.6082 	DATA 	Keypress: l
+2177.6622 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach9.jpg'
+2177.6622 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+2177.6622 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object47.jpg'
+2177.6622 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object32.jpg'
+2180.0162 	DATA 	Keypress: k
+2181.0610 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach4.jpg'
+2181.0610 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+2181.0610 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object12.jpg'
+2181.0610 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object38.jpg'
+2184.6635 	DATA 	Keypress: k
+2185.7092 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo17.jpg'
+2185.7092 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object25.jpg'
+2185.7092 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+2185.7092 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+2187.3858 	DATA 	Keypress: k
+2189.4296 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach2.jpg'
+2189.4296 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+2189.4296 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object32.jpg'
+2189.4296 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object29.jpg'
+2193.1107 	DATA 	Keypress: l
+2194.1591 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo4.jpg'
+2194.1591 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object47.jpg'
+2194.1591 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+2194.1591 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+2196.1425 	DATA 	Keypress: l
+2198.1903 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo13.jpg'
+2198.1903 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+2198.1903 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+2198.1903 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object30.jpg'
+2200.8072 	DATA 	Keypress: j
+2202.8528 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach18.jpg'
+2202.8528 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+2202.8528 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object23.jpg'
+2202.8528 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object26.jpg'
+2208.7216 	DATA 	Keypress: k
+2209.7694 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo12.jpg'
+2209.7694 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+2209.7694 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object9.jpg'
+2209.7694 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+2212.2152 	DATA 	Keypress: l
+2214.2597 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach6.jpg'
+2214.2597 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object15.jpg'
+2214.2597 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+2214.2597 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object40.jpg'
+2217.6535 	DATA 	Mouse: Left button down, pos=(1004,323)
+2217.6700 	DATA 	Mouse:  Left button up, pos=(1004,323)
+2219.7219 	DATA 	Keypress: k
+2220.7693 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach8.jpg'
+2220.7693 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object29.jpg'
+2220.7693 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object31.jpg'
+2220.7693 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+2228.2926 	DATA 	Keypress: j
+2229.3371 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach22.jpg'
+2229.3371 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+2229.3371 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object25.jpg'
+2229.3371 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object40.jpg'
+2235.2425 	DATA 	Keypress: k
+2236.2896 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo0.jpg'
+2236.2896 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+2236.2896 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object46.jpg'
+2236.2896 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+2240.6707 	DATA 	Keypress: l
+2242.7198 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo1.jpg'
+2242.7198 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object33.jpg'
+2242.7198 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+2242.7198 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+2244.4731 	DATA 	Keypress: l
+2246.5183 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach10.jpg'
+2246.5183 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object8.jpg'
+2246.5183 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object9.jpg'
+2246.5183 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object22.jpg'
+2249.2431 	DATA 	Keypress: k
+2250.2892 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach17.jpg'
+2250.2892 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+2250.2892 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object4.jpg'
+2250.2892 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object31.jpg'
+2260.2906 	DATA 	No keypress (maxWait exceeded)
+2261.3386 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo15.jpg'
+2261.3386 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object27.jpg'
+2261.3386 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+2261.3386 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+2262.0026 	DATA 	Mouse: Left button down, pos=(1004,323)
+2262.0030 	DATA 	Mouse:  Left button up, pos=(1004,323)
+2262.7623 	DATA 	Keypress: k
+2264.8062 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach3.jpg'
+2264.8062 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object11.jpg'
+2264.8062 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object10.jpg'
+2264.8062 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+2267.8499 	DATA 	Keypress: k
+2268.9010 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach1.jpg'
+2268.9010 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object44.jpg'
+2268.9010 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object11.jpg'
+2268.9010 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+2271.4973 	DATA 	Keypress: j
+2272.5425 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo6.jpg'
+2272.5425 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object2.jpg'
+2272.5425 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object23.jpg'
+2272.5425 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+2275.7604 	DATA 	Keypress: j
+2277.8071 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo7.jpg'
+2277.8071 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+2277.8071 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+2277.8071 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object11.jpg'
+2280.3432 	DATA 	Keypress: k
+2282.3875 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach13.jpg'
+2282.3875 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object23.jpg'
+2282.3875 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+2282.3875 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object4.jpg'
+2286.5754 	DATA 	Keypress: l
+2287.6180 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach21.jpg'
+2287.6180 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object24.jpg'
+2287.6180 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object22.jpg'
+2287.6180 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object30.jpg'
+2289.6899 	DATA 	Keypress: k
+2290.7380 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach12.jpg'
+2290.7380 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object46.jpg'
+2290.7380 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object42.jpg'
+2290.7380 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+2295.1847 	DATA 	Keypress: j
+2296.2321 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo3.jpg'
+2296.2321 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object1.jpg'
+2296.2321 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object5.jpg'
+2296.2321 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object40.jpg'
+2298.3080 	DATA 	Keypress: j
+2300.3529 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo18.jpg'
+2300.3529 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+2300.3529 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object22.jpg'
+2300.3529 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+2302.5217 	DATA 	Keypress: j
+2304.5694 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo19.jpg'
+2304.5694 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object42.jpg'
+2304.5694 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+2304.5694 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+2309.1857 	DATA 	Keypress: l
+2311.2331 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach14.jpg'
+2311.2331 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object30.jpg'
+2311.2331 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object34.jpg'
+2311.2331 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object35.jpg'
+2315.1190 	DATA 	Keypress: l
+2316.1680 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo8.jpg'
+2316.1680 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object31.jpg'
+2316.1680 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+2316.1680 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+2319.2926 	DATA 	Keypress: k
+2321.3393 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo10.jpg'
+2321.3393 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object7.jpg'
+2321.3393 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+2321.3393 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object15.jpg'
+2323.3306 	DATA 	Keypress: k
+2325.3761 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach15.jpg'
+2325.3761 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object47.jpg'
+2325.3761 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object37.jpg'
+2325.3761 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object38.jpg'
+2328.3410 	DATA 	Keypress: l
+2329.3851 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo14.jpg'
+2329.3851 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object19.jpg'
+2329.3851 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+2329.3851 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object32.jpg'
+2330.8766 	DATA 	Keypress: k
+2332.9201 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach7.jpg'
+2332.9201 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object46.jpg'
+2332.9201 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object39.jpg'
+2332.9201 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object27.jpg'
+2335.4254 	DATA 	Keypress: l
+2336.4698 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach11.jpg'
+2336.4698 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+2336.4698 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object27.jpg'
+2336.4698 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object44.jpg'
+2343.6057 	DATA 	Keypress: l
+2344.6524 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach19.jpg'
+2344.6524 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object9.jpg'
+2344.6524 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+2344.6524 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object15.jpg'
+2351.1430 	DATA 	Keypress: j
+2352.1889 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo9.jpg'
+2352.1889 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object44.jpg'
+2352.1889 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object36.jpg'
+2352.1889 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object13.jpg'
+2357.1437 	DATA 	Keypress: l
+2359.1885 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo2.jpg'
+2359.1885 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object21.jpg'
+2359.1885 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object17.jpg'
+2359.1885 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object38.jpg'
+2360.4632 	DATA 	Keypress: k
+2362.5130 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo16.jpg'
+2362.5130 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object29.jpg'
+2362.5130 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object28.jpg'
+2362.5130 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object45.jpg'
+2364.9494 	DATA 	Keypress: k
+2366.9981 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo11.jpg'
+2366.9981 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object43.jpg'
+2366.9981 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object10.jpg'
+2366.9981 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object14.jpg'
+2369.1475 	DATA 	Keypress: j
+2371.1975 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach16.jpg'
+2371.1975 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object35.jpg'
+2371.1975 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object26.jpg'
+2371.1975 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object0.jpg'
+2374.2877 	DATA 	Keypress: j
+2375.3344 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo5.jpg'
+2375.3344 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object41.jpg'
+2375.3344 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+2375.3344 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object12.jpg'
+2377.5512 	DATA 	Keypress: j
+2379.5968 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach23.jpg'
+2379.5968 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object33.jpg'
+2379.5968 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object20.jpg'
+2379.5968 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object6.jpg'
+2384.7122 	DATA 	Keypress: j
+2385.7551 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/beach5.jpg'
+2385.7551 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object12.jpg'
+2385.7551 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object3.jpg'
+2385.7551 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object10.jpg'
+2390.5929 	DATA 	Keypress: j
+2391.6402 	EXP 	scene: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/gazebo20.jpg'
+2391.6402 	EXP 	choice1: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object26.jpg'
+2391.6402 	EXP 	choice2: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object18.jpg'
+2391.6402 	EXP 	choice3: image = '/Users/kuhllabmanager/Desktop/Glacier/fMRI-scan/behavioral-code/stimuli/object16.jpg'
+2393.9986 	DATA 	Keypress: l
+2396.0271 	EXP 	round_start_text: height = 0.05
+2396.0271 	EXP 	round_start_text: height = 0.05
+2396.0271 	EXP 	round_start_text: text = 'End of Training.'
+2406.9530 	DATA 	Keypress: space
+2407.5028 	EXP 	window1: mouseVisible = True

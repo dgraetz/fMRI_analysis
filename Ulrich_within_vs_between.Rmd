@@ -1,0 +1,78 @@
+---
+title: "Ulrich_within_vs_between"
+output: html_document
+date: "2025-11-09"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(tidyverse)
+```
+
+
+
+```{r}
+
+brain_sim_raw <- get_all_roi(data, "evc", "evc_all") %>%
+  select(-M_z_baselined) %>%
+  rename(evc = M_z) %>% 
+  left_join(get_all_roi(data, "ppa", "ppa_all")) %>%
+  select(-M_z_baselined) %>%
+  rename(ppa = M_z) %>% 
+  left_join(get_all_roi(data, "ca23dg", "ca23dg_all")) %>%
+  select(-M_z_baselined) %>%
+  rename(ca23dg = M_z) %>% 
+  left_join(get_all_roi(data, "ca23dg_body", "ca23dg_body_all")) %>%
+  select(-M_z_baselined) %>%
+  rename(ca23dg_body = M_z) %>% 
+  left_join(get_all_roi(data, "ca1", "ca1_all")) %>%
+  select(-M_z_baselined) %>%
+  rename(ca1 = M_z) %>% 
+  left_join(get_all_roi(data, "ca1_body", "ca1_body_all")) %>%
+  select(-M_z_baselined) %>%
+  rename(ca1_body = M_z) %>% 
+  mutate(ID = factor(ID)) %>%
+  relocate(ID) 
+
+brain_sim_raw <- brain_sim_raw %>%
+  mutate(#is_old = ifelse(ID %in% old_subs, 1, 0),
+         is_same_cat = ifelse(cat1 == cat2, 1, 0)) %>%
+  left_join(id_info %>%
+              select(ID, cat, training, is_old, high_training_cat, high_training_cat_contr),
+            by = c("ID" = "ID",
+                   "cat1" = "cat"))
+
+brain_sim_raw_agg_ID <- brain_sim_raw %>%
+  group_by(ID, high_training_cat, is_old, is_same_cat) %>%
+  summarize(ca23dg_body_M = mean(ca23dg_body),
+            ca23dg_body_var = var(ca23dg_body))
+
+brain_sim_raw_agg <- brain_sim_raw_agg_ID %>%
+  group_by(high_training_cat, is_old, is_same_cat) %>%
+  summarize(ca23dg_body_M = mean(ca23dg_body_M),
+            ca23dg_body_var = mean(ca23dg_body_var)) %>%
+  group_by(is_old, is_same_cat) %>%
+  summarize(ca23dg_body_M = mean(ca23dg_body_M),
+            ca23dg_body_var = mean(ca23dg_body_var))
+
+
+ggplot(brain_sim_raw_agg, aes(x = factor(is_same_cat), y = ca23dg_body_M, group = is_old, color = is_old))+
+         geom_line()
+
+
+ggplot(brain_sim_raw_agg, aes(x = factor(is_same_cat), y = ca23dg_body_var, group = is_old, color = is_old))+
+         geom_line()
+
+ggplot(brain_sim_raw_agg_ID, aes(x = factor(is_same_cat), y = ca23dg_body_var, group = interaction(ID, is_old), color = is_old))+
+         geom_line()+
+  facet_wrap(~high_training_cat)
+
+ggplot(brain_sim_raw_agg_ID, aes(x = factor(is_same_cat), y = ca23dg_body_M, group = interaction(ID, is_old), color = is_old))+
+         geom_line()+
+  facet_wrap(~high_training_cat)
+
+```
+

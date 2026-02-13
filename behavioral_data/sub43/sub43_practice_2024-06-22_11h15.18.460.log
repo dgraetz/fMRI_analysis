@@ -1,0 +1,58 @@
+20.9184 	WARNING 	Monitor specification not found. Creating a temporary one...
+20.9277 	WARNING 	User requested fullscreen with size [1200  800], but screen is actually [1680, 1050]. Using actual size
+22.2582 	WARNING 	Couldn't measure a consistent frame rate!
+  - Is your graphics card set to sync to vertical blank?
+  - Are you running other processes on your computer?
+
+22.2588 	EXP 	Created window1 = Window(allowGUI=True, allowStencil=False, autoLog=True, backendConf=UNKNOWN, bitsMode=UNKNOWN, blendMode='avg', bpc=(8, 8, 8), color=array([0, 0, 0]), colorSpace='rgb', depthBits=8, fullscr=<method-wrapper '__getattribute__' of attributeSetter object at 0x7feccb71e828>, gamma=None, gammaErrorPolicy='raise', lms=UNKNOWN, monitor=<psychopy.monitors.calibTools.Monitor object at 0x7feccadce518>, multiSample=False, name='window1', numSamples=2, pos=[420.0, 262.5], screen=0, size=array([3360, 2100]), stencilBits=0, stereo=False, units='height', useFBO=False, useRetina=True, viewOri=0.0, viewPos=None, viewScale=None, waitBlanking=True, winType='pyglet')
+22.2590 	EXP 	window1: mouseVisible = True
+22.2602 	EXP 	window1: mouseVisible = False
+22.2654 	EXP 	Created start_fixation = ShapeStim(__class__=<class 'psychopy.visual.shape.ShapeStim'>, anchor=('center', 'center'), autoDraw=False, autoLog=True, closeShape=True, color=method-wrapper(...), colorSpace='rgb', contrast=None, depth=0.0, fillColor=array([1, 1, 1]), fillColorSpace='rgb', fillRGB=array([1, 1, 1]), interpolate=True, lineColor=array([1., 1., 1.]), lineColorSpace='rgb', lineRGB=array([1, 1, 1]), lineWidth=1, name='start_fixation', opacity=1, ori=0.0, pos=array([0., 0.]), size=array([0.05, 0.05]), units='height', vertices=ndarray(...), win=Window(...), windingRule=None)
+22.3106 	EXP 	Created round_start_text = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoLog=True, bold=False, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=-1.0, flipHoriz=False, flipVert=False, font='Open Sans', fontFiles=[], height=0.05, italic=False, languageStyle='LTR', name='round_start_text', opacity=1, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='Hello World', units='height', win=Window(...), wrapWidth=1)
+22.3177 	EXP 	Created route_img = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, image='sin', interpolate=True, mask=None, maskParams=None, name='route_img', opacity=1, ori=0.0, pos=array([0., 0.]), size=array([0.6, 0.6]), texRes=512, units='height', win=Window(...))
+22.3245 	EXP 	Created scene = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, image='sin', interpolate=True, mask=None, maskParams=None, name='scene', opacity=1, ori=0.0, pos=array([0. , 0.2]), size=array([0.4, 0.4]), texRes=512, units='height', win=Window(...))
+22.3309 	EXP 	Created choice1 = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, image='sin', interpolate=True, mask=None, maskParams=None, name='choice1', opacity=1, ori=0.0, pos=array([-0.35, -0.2 ]), size=array([0.3, 0.3]), texRes=512, units='height', win=Window(...))
+22.3373 	EXP 	Created choice2 = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, image='sin', interpolate=True, mask=None, maskParams=None, name='choice2', opacity=1, ori=0.0, pos=array([ 0. , -0.2]), size=array([0.3, 0.3]), texRes=512, units='height', win=Window(...))
+22.3437 	EXP 	Created choice3 = ImageStim(__class__=<class 'psychopy.visual.image.ImageStim'>, anchor=('center', 'center'), autoLog=True, color=array([1., 1., 1.]), colorSpace='rgb', contrast=1.0, depth=0.0, flipHoriz=False, flipVert=False, image='sin', interpolate=True, mask=None, maskParams=None, name='choice3', opacity=1, ori=0.0, pos=array([ 0.35, -0.2 ]), size=array([0.3, 0.3]), texRes=512, units='height', win=Window(...))
+22.3814 	WARNING 	t of last frame was 123.41ms (=1/8)
+22.3814 	EXP 	round_start_text: height = 0.05
+22.3814 	EXP 	round_start_text: height = 0.05
+22.3814 	EXP 	round_start_text: text = 'Practice Exposure\n\nPress the index button when "NEW" appears\n\nDo not press anything when "OLD" appears \n\nPress g to start.'
+131.5604 	DATA 	Keypress: g
+131.5965 	WARNING 	t of last frame was 109215.02ms (=1/0)
+137.5855 	WARNING 	t of last frame was 5989.07ms (=1/0)
+137.5855 	EXP 	round_start_text: height = 0.05
+137.5855 	EXP 	round_start_text: height = 0.05
+137.5855 	EXP 	round_start_text: text = 'NEW'
+139.5832 	WARNING 	t of last frame was 1997.70ms (=1/0)
+142.6932 	DATA 	Keypress: j
+142.7065 	WARNING 	Multiple dropped frames have occurred - I'll stop bothering you about them!
+143.5880 	EXP 	round_start_text: text = 'NEW'
+144.0201 	DATA 	Keypress: j
+149.5890 	EXP 	round_start_text: height = 0.05
+149.5890 	EXP 	round_start_text: height = 0.05
+149.5890 	EXP 	round_start_text: text = 'OLD'
+155.5869 	EXP 	round_start_text: text = 'OLD'
+161.5867 	EXP 	round_start_text: text = 'OLD'
+167.5866 	EXP 	round_start_text: text = 'OLD'
+173.5887 	EXP 	round_start_text: height = 0.05
+173.5887 	EXP 	round_start_text: height = 0.05
+173.5887 	EXP 	round_start_text: text = 'NEW'
+173.9562 	DATA 	Keypress: j
+179.5883 	EXP 	round_start_text: height = 0.05
+179.5883 	EXP 	round_start_text: height = 0.05
+179.5883 	EXP 	round_start_text: text = 'OLD'
+185.5884 	EXP 	round_start_text: height = 0.05
+185.5884 	EXP 	round_start_text: height = 0.05
+185.5884 	EXP 	round_start_text: text = 'NEW'
+185.9872 	DATA 	Keypress: j
+191.5866 	EXP 	round_start_text: text = 'NEW'
+192.3875 	DATA 	Keypress: j
+197.5923 	EXP 	round_start_text: height = 0.05
+197.5923 	EXP 	round_start_text: height = 0.05
+197.5923 	EXP 	round_start_text: text = 'Accuracy: 1.0'
+203.5936 	EXP 	round_start_text: height = 0.05
+203.5936 	EXP 	round_start_text: height = 0.05
+203.5936 	EXP 	round_start_text: text = 'End of Exposure Practice.'
+208.7206 	DATA 	Keypress: space
+209.2528 	EXP 	window1: mouseVisible = True
